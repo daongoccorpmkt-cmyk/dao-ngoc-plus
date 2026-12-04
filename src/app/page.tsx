@@ -90,68 +90,107 @@ export default function HomePage() {
       <HomeMarquee />
 
       {/* 3. Intro + story */}
-      <section id="gioi-thieu" className="section-space">
-        <div className="shell grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div>
-            <p className="eyebrow">Về chúng tôi</p>
-            <h2 className="mt-4 max-w-xl font-display text-4xl leading-tight md:text-5xl lg:text-6xl">
-              Đem giá trị chân thật.
-              <br />
-              Chạm cảm hứng trong{" "}
-              <em className="italic text-jade">từng công trình.</em>
-            </h2>
-            <p className="mt-7 max-w-lg text-lg leading-relaxed text-ink/75">
-              Mỗi công trình bắt đầu từ việc thấu hiểu con người và bối cảnh nơi
-              nó hiện diện. Chúng tôi theo đuổi cách làm nghề chỉn chu, minh bạch
-              và giàu trách nhiệm — từ nét phác đầu tiên đến ngày bàn giao.
-            </p>
-            <Link
-              href="/gioi-thieu"
-              className="mt-8 inline-flex rounded-full bg-jade px-6 py-3 text-sm font-semibold text-foam transition hover:bg-jade-deep"
-            >
-              Câu chuyện của chúng tôi ↗
-            </Link>
-          </div>
+      <section id="gioi-thieu" className="relative overflow-hidden section-space">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-jade/10 blur-3xl" />
+          <div className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-brass/15 blur-3xl" />
+        </div>
 
-          <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-              <Image
-                src="/images/hero/project-courtyard.png"
-                alt="Không gian đại diện cho triết lý thiết kế Đảo Ngọc Plus"
-                fill
-                className="object-cover"
-                sizes="(max-width:1024px) 100vw, 45vw"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-4 max-w-[240px] rounded-2xl bg-ink p-5 text-foam shadow-xl md:-left-8">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-foam/50">
-                Design philosophy
-              </p>
-              <p className="mt-2 font-display text-lg leading-snug">
-                Đẹp để sống. Thông minh để đầu tư.
-              </p>
+        <div className="shell relative">
+          <div className="overflow-hidden rounded-[2rem] border border-ink/8 bg-foam/70 shadow-[0_30px_80px_-40px_rgba(12,31,26,0.35)] backdrop-blur-sm md:rounded-[2.5rem]">
+            <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
+              <div className="relative order-2 min-h-[420px] lg:order-1 lg:min-h-full">
+                <Image
+                  src="/images/hero/project-courtyard.png"
+                  alt="Không gian đại diện cho triết lý thiết kế Đảo Ngọc Plus"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:1024px) 100vw, 55vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-ink/10" />
+
+                <div className="absolute left-5 top-5 rounded-full bg-foam/95 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink md:left-7 md:top-7">
+                  Architecture & Build
+                </div>
+
+                <div className="absolute bottom-5 left-5 right-5 md:bottom-7 md:left-7 md:right-auto md:max-w-xs">
+                  <div className="rounded-2xl bg-ink/90 p-5 text-foam backdrop-blur-md">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-brass">
+                      Design philosophy
+                    </p>
+                    <p className="mt-2 font-display text-xl leading-snug">
+                      Đẹp để sống.
+                      <br />
+                      Thông minh để đầu tư.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="absolute -bottom-5 right-6 hidden overflow-hidden rounded-2xl border-4 border-foam shadow-xl md:block md:h-40 md:w-32 lg:h-48 lg:w-36">
+                  <Image
+                    src="/images/projects/yen-khe-cover.jpg"
+                    alt="Chi tiết công trình Villa Yên Khê"
+                    fill
+                    className="object-cover"
+                    sizes="144px"
+                  />
+                </div>
+              </div>
+
+              <div className="order-1 flex flex-col justify-center px-6 py-10 sm:px-10 lg:order-2 lg:px-12 lg:py-16 xl:px-14">
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-8 bg-jade" />
+                  <p className="eyebrow">Về chúng tôi</p>
+                </div>
+
+                <h2 className="mt-5 max-w-xl font-display text-4xl leading-[1.12] md:text-5xl">
+                  Đem giá trị chân thật.
+                  <br />
+                  Chạm cảm hứng trong{" "}
+                  <em className="italic text-jade">từng công trình.</em>
+                </h2>
+
+                <p className="mt-6 max-w-md text-base leading-relaxed text-ink/70 md:text-lg">
+                  Mỗi công trình bắt đầu từ việc thấu hiểu con người và bối cảnh
+                  nơi nó hiện diện. Chúng tôi theo đuổi cách làm nghề chỉn chu,
+                  minh bạch và giàu trách nhiệm — từ nét phác đầu tiên đến ngày
+                  bàn giao.
+                </p>
+
+                <div className="mt-8 grid grid-cols-3 gap-3 border-y border-ink/10 py-5">
+                  {stats.map((s) => (
+                    <div key={s.label}>
+                      <p className="font-display text-2xl text-jade md:text-3xl">
+                        {s.value}
+                      </p>
+                      <p className="mt-1 text-[10px] uppercase leading-snug tracking-[0.12em] text-ink/50 md:text-[11px]">
+                        {s.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/gioi-thieu"
+                    className="inline-flex rounded-full bg-jade px-6 py-3 text-sm font-semibold text-foam transition hover:bg-jade-deep"
+                  >
+                    Câu chuyện của chúng tôi ↗
+                  </Link>
+                  <Link
+                    href="/du-an"
+                    className="text-sm font-medium text-ink/60 underline-offset-4 transition hover:text-jade hover:underline"
+                  >
+                    Xem dự án tiêu biểu
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Stats band */}
-      <section className="bg-jade-deep text-foam">
-        <div className="shell grid gap-10 py-14 md:grid-cols-3 md:gap-6 md:py-16">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center md:text-left">
-              <p className="font-display text-5xl font-bold tracking-tight text-brass md:text-6xl">
-                {s.value}
-              </p>
-              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-foam/55">
-                {s.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. Journey strip — new */}
+      {/* 4. Journey strip */}
       <section className="section-space">
         <div className="shell">
           <div className="mb-12 max-w-2xl">
