@@ -22,9 +22,9 @@ export default {
         paper: "rgb(var(--paper-rgb) / <alpha-value>)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "serif"],
-        sans: ["var(--font-sans)", "sans-serif"],
-        serif: ["var(--font-serif)", "serif"],
+        sans: ["var(--font-nunito)", "ui-rounded", "system-ui", "sans-serif"],
+        display: ["var(--font-nunito)", "ui-rounded", "system-ui", "sans-serif"],
+        serif: ["var(--font-nunito)", "ui-rounded", "system-ui", "sans-serif"],
       },
       transitionDuration: {
         "400": "400ms",

@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
-import { Figtree, Syne, Instrument_Serif } from "next/font/google";
+import { Nunito } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const sans = Figtree({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-sans",
-});
-
-const display = Syne({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
-});
-
-const serif = Instrument_Serif({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-serif",
+const nunito = Nunito({
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-nunito",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -36,9 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi">
-      <body
-        className={`${sans.variable} ${display.variable} ${serif.variable} font-sans`}
-      >
+      <body className={`${nunito.variable} font-sans`}>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
