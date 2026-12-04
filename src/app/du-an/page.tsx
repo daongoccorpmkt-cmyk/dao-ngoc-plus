@@ -34,7 +34,9 @@ export default function ProjectsPage() {
               key={project.slug}
               href={`/du-an/${project.slug}`}
               className={`group relative overflow-hidden rounded-2xl ${
-                index === 0 ? "md:col-span-2 md:aspect-[21/9]" : "aspect-[4/5]"
+                index === 0
+                  ? "aspect-[4/5] md:col-span-2 md:aspect-[21/9]"
+                  : "aspect-[4/5]"
               }`}
             >
               <Image

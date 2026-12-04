@@ -23,6 +23,8 @@ export function SiteHeader() {
     setOpen(false);
   }, [pathname]);
 
+  const onHero = pathname === "/" && !scrolled && !open;
+
   return (
     <header
       className={cn(
@@ -38,33 +40,59 @@ export function SiteHeader() {
             {site.mark}
           </span>
           <span className="flex flex-col leading-tight">
-            <strong className="font-display text-base font-semibold tracking-tight text-ink md:text-lg">
+            <strong
+              className={cn(
+                "font-display text-base font-semibold tracking-tight md:text-lg",
+                onHero ? "text-foam" : "text-ink"
+              )}
+            >
               {site.name}
             </strong>
-            <small className="text-[10px] uppercase tracking-[0.22em] text-ink/55">
+            <small
+              className={cn(
+                "text-[10px] uppercase tracking-[0.22em]",
+                onHero ? "text-foam/70" : "text-ink/55"
+              )}
+            >
               {site.tagline}
             </small>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "text-sm tracking-wide transition-colors",
-                pathname === item.href || pathname.startsWith(`${item.href}/`)
-                  ? "text-jade"
-                  : "text-ink/70 hover:text-jade"
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav
+          className="hidden items-center gap-7 lg:flex"
+          aria-label="Điều hướng chính"
+        >
+          {nav.map((item) => {
+            const active =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "text-sm tracking-wide transition-colors",
+                  onHero
+                    ? active
+                      ? "text-brass"
+                      : "text-foam/80 hover:text-foam"
+                    : active
+                      ? "text-jade"
+                      : "text-ink/70 hover:text-jade"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
             href="/lien-he"
-            className="rounded-full bg-jade px-4 py-2 text-sm text-foam transition-colors hover:bg-jade-deep"
+            className={cn(
+              "rounded-full px-4 py-2 text-sm transition-colors",
+              onHero
+                ? "bg-foam text-ink hover:bg-mist"
+                : "bg-jade text-foam hover:bg-jade-deep"
+            )}
           >
             Bắt đầu dự án ↗
           </Link>
@@ -72,7 +100,12 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink lg:hidden"
+          className={cn(
+            "inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden",
+            onHero
+              ? "border-foam/35 text-foam"
+              : "border-ink/15 text-ink"
+          )}
           aria-label={open ? "Đóng menu" : "Mở menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -87,7 +120,10 @@ export function SiteHeader() {
           open ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0"
         )}
       >
-        <nav className="shell flex flex-col gap-1 py-4" aria-label="Điều hướng di động">
+        <nav
+          className="shell flex flex-col gap-1 py-4"
+          aria-label="Điều hướng di động"
+        >
           {nav.map((item) => (
             <Link
               key={item.href}
