@@ -23,7 +23,11 @@ export function SiteHeader() {
     setOpen(false);
   }, [pathname]);
 
-  const onHero = pathname === "/" && !scrolled && !open;
+  const onDarkHero =
+    (pathname === "/" || /^\/du-an\/[^/]+$/.test(pathname)) &&
+    !scrolled &&
+    !open;
+  const onHero = onDarkHero;
 
   return (
     <header

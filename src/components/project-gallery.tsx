@@ -116,7 +116,7 @@ export function ProjectGallery({
 
       {active !== null && (
         <div
-          className="fixed inset-0 z-[80] flex flex-col bg-ink/96 p-4 text-foam md:p-8"
+          className="fixed inset-0 z-[80] flex flex-col bg-ink/95 p-4 text-foam md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={`Thư viện ảnh ${title}`}
