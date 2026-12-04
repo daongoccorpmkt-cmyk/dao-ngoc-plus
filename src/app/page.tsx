@@ -215,10 +215,10 @@ export default function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/10" />
                 <div className="absolute inset-0 flex flex-col justify-end p-7 md:p-8">
-                  <span className="text-sm tracking-[0.2em] text-brass">
+                  <span className="inline-flex w-fit rounded-full bg-foam/95 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-ink">
                     {service.number}
                   </span>
-                  <h3 className="mt-3 font-display text-2xl md:text-3xl">
+                  <h3 className="mt-4 font-display text-2xl md:text-3xl">
                     {service.title}
                   </h3>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-foam/70 opacity-90 transition md:translate-y-1 md:opacity-80 md:group-hover:translate-y-0 md:group-hover:opacity-100">
@@ -296,23 +296,19 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="shell grid gap-5 md:grid-cols-3">
-          {restProjects.map((project, index) => (
+        <div className="shell grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {restProjects.map((project) => (
             <Link
               key={project.slug}
               href={`/du-an/${project.slug}`}
-              className={`group relative overflow-hidden rounded-[1.75rem] ${
-                index === 0
-                  ? "aspect-[4/5] md:col-span-2 md:aspect-[16/10]"
-                  : "aspect-[4/5]"
-              }`}
+              className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem]"
             >
               <Image
                 src={project.cover}
                 alt={project.title}
                 fill
                 className="object-cover transition duration-700 group-hover:scale-105"
-                sizes="(max-width:768px) 100vw, 50vw"
+                sizes="(max-width:768px) 100vw, 33vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-foam">
