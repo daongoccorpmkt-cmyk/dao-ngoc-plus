@@ -99,7 +99,7 @@ export default function HomePage() {
         <div className="shell relative">
           <div className="overflow-hidden rounded-[2rem] border border-ink/8 bg-foam/70 shadow-[0_30px_80px_-40px_rgba(12,31,26,0.35)] backdrop-blur-sm md:rounded-[2.5rem]">
             <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="relative order-2 min-h-[420px] lg:order-1 lg:min-h-full">
+              <div className="relative order-2 min-h-[420px] overflow-hidden lg:order-1 lg:min-h-full">
                 <Image
                   src="/images/hero/project-courtyard.png"
                   alt="Không gian đại diện cho triết lý thiết kế Đảo Ngọc Plus"
@@ -113,8 +113,8 @@ export default function HomePage() {
                   Architecture & Build
                 </div>
 
-                <div className="absolute bottom-5 left-5 right-5 md:bottom-7 md:left-7 md:right-auto md:max-w-xs">
-                  <div className="rounded-2xl bg-ink/90 p-5 text-foam backdrop-blur-md">
+                <div className="absolute bottom-5 left-5 right-5 flex items-end gap-4 md:bottom-7 md:left-7 md:right-7">
+                  <div className="max-w-xs flex-1 rounded-2xl bg-ink/90 p-5 text-foam backdrop-blur-md">
                     <p className="text-[10px] uppercase tracking-[0.2em] text-brass">
                       Design philosophy
                     </p>
@@ -124,16 +124,15 @@ export default function HomePage() {
                       Thông minh để đầu tư.
                     </p>
                   </div>
-                </div>
-
-                <div className="absolute -bottom-5 right-6 hidden overflow-hidden rounded-2xl border-4 border-foam shadow-xl md:block md:h-40 md:w-32 lg:h-48 lg:w-36">
-                  <Image
-                    src="/images/projects/yen-khe-cover.jpg"
-                    alt="Chi tiết công trình Villa Yên Khê"
-                    fill
-                    className="object-cover"
-                    sizes="144px"
-                  />
+                  <div className="relative hidden h-36 w-28 shrink-0 overflow-hidden rounded-2xl border-4 border-foam shadow-xl md:block lg:h-40 lg:w-32">
+                    <Image
+                      src="/images/projects/yen-khe-cover.jpg"
+                      alt="Chi tiết công trình Villa Yên Khê"
+                      fill
+                      className="object-cover"
+                      sizes="128px"
+                    />
+                  </div>
                 </div>
               </div>
 
