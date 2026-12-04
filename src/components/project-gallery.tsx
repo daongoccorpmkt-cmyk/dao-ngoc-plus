@@ -32,38 +32,91 @@ export function ProjectGallery({
     };
   }, [active, images.length]);
 
+  const [hero, ...rest] = images;
+
   return (
     <>
-      <p className="mb-4 text-sm text-ink/55">
-        Nhấn vào ảnh để xem phóng lớn · {images.length} ảnh
-      </p>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {images.map((src, index) => (
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="eyebrow">Thư viện ảnh</p>
+          <h2 className="mt-2 font-display text-3xl md:text-4xl">
+            Không gian chi tiết
+          </h2>
+        </div>
+        <p className="text-sm text-ink/55">
+          Nhấn vào ảnh để xem phóng lớn · {images.length} ảnh
+        </p>
+      </div>
+
+      <div className="grid gap-3 md:grid-cols-12 md:gap-4">
+        <button
+          type="button"
+          onClick={() => setActive(0)}
+          className="group relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-mist text-left md:col-span-8 md:aspect-auto md:min-h-[420px]"
+          aria-label="Xem ảnh 1"
+        >
+          <Image
+            src={hero}
+            alt={`${title} — ảnh 1`}
+            fill
+            className="object-cover transition duration-700 group-hover:scale-105"
+            sizes="(max-width:768px) 100vw, 66vw"
+          />
+          <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/15" />
+          <span className="absolute bottom-4 left-4 rounded-full bg-foam/95 px-3 py-1.5 text-xs font-medium text-ink opacity-0 transition group-hover:opacity-100">
+            ↗ Phóng lớn
+          </span>
+        </button>
+
+        <div className="grid gap-3 sm:grid-cols-2 md:col-span-4 md:grid-cols-1 md:gap-4">
+          {rest.slice(0, 2).map((src, index) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setActive(index + 1)}
+              className="group relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-mist text-left md:aspect-auto md:min-h-[200px]"
+              aria-label={`Xem ảnh ${index + 2}`}
+            >
+              <Image
+                src={src}
+                alt={`${title} — ảnh ${index + 2}`}
+                fill
+                className="object-cover transition duration-700 group-hover:scale-105"
+                sizes="(max-width:768px) 50vw, 33vw"
+              />
+              <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/15" />
+            </button>
+          ))}
+        </div>
+
+        {rest.slice(2).map((src, index) => (
           <button
             key={src}
             type="button"
-            onClick={() => setActive(index)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-mist text-left"
-            aria-label={`Xem ảnh ${index + 1}`}
+            onClick={() => setActive(index + 3)}
+            className="group relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-mist text-left md:col-span-4"
+            aria-label={`Xem ảnh ${index + 4}`}
           >
             <Image
               src={src}
-              alt={`${title} — ảnh ${index + 1}`}
+              alt={`${title} — ảnh ${index + 4}`}
               fill
               className="object-cover transition duration-700 group-hover:scale-105"
               sizes="(max-width:768px) 100vw, 33vw"
             />
-            <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/20" />
-            <span className="absolute bottom-3 right-3 rounded-full bg-foam/90 px-3 py-1 text-xs text-ink opacity-0 transition group-hover:opacity-100">
-              ↗ Xem ảnh
-            </span>
+            <span className="absolute inset-0 bg-ink/0 transition group-hover:bg-ink/15" />
+            {index === rest.slice(2).length - 1 && images.length > 6 && (
+              <span className="absolute inset-0 flex items-center justify-center bg-ink/45 text-sm font-medium text-foam opacity-0 transition group-hover:opacity-100">
+                +{images.length - 6} ảnh
+              </span>
+            )}
           </button>
         ))}
       </div>
 
       {active !== null && (
         <div
-          className="fixed inset-0 z-[80] flex flex-col bg-ink/95 p-4 text-foam md:p-8"
+          className="fixed inset-0 z-[80] flex flex-col bg-ink/96 p-4 text-foam md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={`Thư viện ảnh ${title}`}

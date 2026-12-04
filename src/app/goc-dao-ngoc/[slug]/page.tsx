@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/contact-cta";
-import { getInsight, insights } from "@/data/site";
+import { RelatedInsights } from "@/components/related-insights";
+import { getInsight, insights, site } from "@/data/site";
 
 export function generateStaticParams() {
   return insights.map((i) => ({ slug: i.slug }));
@@ -34,41 +35,125 @@ export default async function InsightDetailPage({
 
   return (
     <>
-      <article className="pt-28 md:pt-36">
-        <div className="shell max-w-3xl pb-8">
-          <Link
-            href="/goc-dao-ngoc"
-            className="text-sm text-ink/55 transition hover:text-jade"
-          >
-            ← Góc Đảo Ngọc
-          </Link>
-          <p className="eyebrow mt-8">{article.category}</p>
-          <h1 className="mt-4 font-display text-4xl leading-tight md:text-5xl">
-            {article.title}
-          </h1>
-          <p className="mt-6 text-lg text-ink/70">{article.summary}</p>
-        </div>
+      <article>
+        {/* Hero */}
+        <section className="relative overflow-hidden pt-28 md:pt-32">
+          <div className="shell max-w-4xl pb-10">
+            <Link
+              href="/goc-dao-ngoc"
+              className="inline-flex text-sm text-ink/55 transition hover:text-jade"
+            >
+              ← Góc Đảo Ngọc
+            </Link>
 
-        <div className="shell">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
-            <Image
-              src={article.image}
-              alt={article.title}
-              fill
-              priority
-              className="object-cover"
-              sizes="100vw"
-            />
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-jade/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-jade">
+                {article.category}
+              </span>
+              <span className="text-sm text-ink/45">{site.name}</span>
+            </div>
+
+            <h1 className="mt-5 font-display text-4xl leading-tight md:text-5xl lg:text-6xl">
+              {article.title}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/65 md:text-xl">
+              {article.summary}
+            </p>
           </div>
-        </div>
 
-        <div className="shell max-w-3xl space-y-5 py-14 text-ink/75 leading-relaxed">
-          {article.body.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-          ))}
-        </div>
+          <div className="shell">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] md:aspect-[21/9]">
+              <Image
+                src={article.image}
+                alt={article.title}
+                fill
+                priority
+                className="object-cover"
+                sizes="100vw"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Body */}
+        <section className="section-space">
+          <div className="shell">
+            <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
+              <aside className="hidden lg:block">
+                <div className="sticky top-28 rounded-[1.25rem] border border-ink/10 bg-mist/40 p-5">
+                  <p className="text-xs uppercase tracking-[0.16em] text-ink/45">
+                    Chuyên mục
+                  </p>
+                  <p className="mt-2 font-medium text-jade">{article.category}</p>
+                  <div className="my-5 h-px bg-ink/10" />
+                  <p className="text-xs uppercase tracking-[0.16em] text-ink/45">
+                    Liên hệ tư vấn
+                  </p>
+                  <a
+                    href={`tel:${site.phoneHref}`}
+                    className="mt-2 block text-sm font-medium hover:text-jade"
+                  >
+                    {site.phone}
+                  </a>
+                  <Link
+                    href="/lien-he"
+                    className="mt-5 inline-flex text-sm text-jade underline-offset-4 hover:underline"
+                  >
+                    Gửi yêu cầu ↗
+                  </Link>
+                </div>
+              </aside>
+
+              <div className="space-y-6 text-[1.08rem] leading-[1.9] text-ink/75">
+                {article.body.map((paragraph, index) => {
+                  const isNumbered = /^\d+\.\s/.test(paragraph);
+                  if (isNumbered) {
+                    return (
+                      <p
+                        key={paragraph.slice(0, 48)}
+                        className="rounded-2xl bg-mist/50 px-5 py-4 text-ink/80"
+                      >
+                        {paragraph}
+                      </p>
+                    );
+                  }
+                  return (
+                    <p
+                      key={paragraph.slice(0, 48)}
+                      className={
+                        index === 0
+                          ? "font-display text-xl leading-relaxed text-ink md:text-2xl"
+                          : undefined
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  );
+                })}
+
+                <div className="mt-12 flex flex-wrap items-center gap-4 rounded-[1.5rem] bg-jade-deep px-6 py-6 text-foam">
+                  <div className="flex-1">
+                    <p className="font-display text-xl">
+                      Cần tư vấn cho công trình của bạn?
+                    </p>
+                    <p className="mt-1 text-sm text-foam/70">
+                      Đội ngũ Đảo Ngọc Plus sẵn sàng lắng nghe ý tưởng của bạn.
+                    </p>
+                  </div>
+                  <Link
+                    href="/lien-he"
+                    className="rounded-full bg-foam px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-mist"
+                  >
+                    Liên hệ ngay ↗
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </article>
 
+      <RelatedInsights currentSlug={article.slug} />
       <ContactCta />
     </>
   );
