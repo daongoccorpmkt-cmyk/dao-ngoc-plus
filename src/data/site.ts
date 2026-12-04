@@ -1,0 +1,344 @@
+export const site = {
+  name: "Đảo Ngọc Plus",
+  mark: "TL",
+  tagline: "ARCHITECTURE & BUILD",
+  description:
+    "Thiết kế kiến trúc, nội thất và thi công trọn gói với giải pháp phù hợp cho từng công trình.",
+  phone: "0905 123 456",
+  phoneHref: "0905123456",
+  email: "sonnguyen@gmail.com",
+  address: "Đà Nẵng, Việt Nam",
+  footerBlurb: "Kiến tạo không gian sống có chiều sâu và bền vững.",
+  copyright: "© 2026 Đảo Ngọc Plus",
+  footerNote: "Thiết kế với sự quan tâm đến từng chi tiết.",
+};
+
+export const nav = [
+  { href: "/gioi-thieu", label: "Giới thiệu" },
+  { href: "/dich-vu", label: "Dịch vụ" },
+  { href: "/du-an", label: "Dự án" },
+  { href: "/quy-trinh", label: "Quy trình" },
+  { href: "/goc-dao-ngoc", label: "Góc Đảo Ngọc" },
+  { href: "/lien-he", label: "Liên hệ" },
+];
+
+export const stats = [
+  { value: "10+", label: "Năm kinh nghiệm" },
+  { value: "80+", label: "Công trình hoàn thiện" },
+  { value: "96%", label: "Khách hàng hài lòng" },
+];
+
+export const services = [
+  {
+    slug: "thiet-ke-kien-truc",
+    number: "01",
+    title: "Thiết kế kiến trúc",
+    summary:
+      "Tổ chức không gian, hình khối và vật liệu theo khí hậu, thói quen sống và ngân sách thực tế.",
+    image: "/images/services/architecture.png",
+    points: [
+      "Khảo sát và phân tích nhu cầu",
+      "Đề xuất giải pháp và dự toán rõ ràng",
+      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+    ],
+  },
+  {
+    slug: "thiet-ke-noi-that",
+    number: "02",
+    title: "Thiết kế nội thất",
+    summary:
+      "Phát triển trải nghiệm đồng nhất từ kiến trúc đến từng chi tiết nội thất, ánh sáng và đồ rời.",
+    image: "/images/services/interior.png",
+    points: [
+      "Khảo sát và phân tích nhu cầu",
+      "Đề xuất giải pháp và dự toán rõ ràng",
+      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+    ],
+  },
+  {
+    slug: "thi-cong-tron-goi",
+    number: "03",
+    title: "Thi công trọn gói",
+    summary:
+      "Quản lý tiến độ, chất lượng và chi phí xuyên suốt với một đầu mối chịu trách nhiệm.",
+    image: "/images/services/construction.png",
+    points: [
+      "Khảo sát và phân tích nhu cầu",
+      "Đề xuất giải pháp và dự toán rõ ràng",
+      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+    ],
+  },
+  {
+    slug: "cai-tao-cong-trinh",
+    number: "04",
+    title: "Cải tạo công trình",
+    summary:
+      "Đánh giá hiện trạng, giữ lại giá trị tốt và tái cấu trúc không gian cho nhu cầu sử dụng mới.",
+    image: "/images/services/renovation.png",
+    points: [
+      "Khảo sát và phân tích nhu cầu",
+      "Đề xuất giải pháp và dự toán rõ ràng",
+      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+    ],
+  },
+];
+
+export const reasons = [
+  {
+    number: "01",
+    category: "Tư duy thiết kế",
+    title: "Công năng trước hình thức",
+    body: "Mỗi không gian bắt đầu từ thói quen sống, nhu cầu thực tế và bài toán ngân sách của gia chủ.",
+  },
+  {
+    number: "02",
+    category: "Giá trị tài sản",
+    title: "Tối ưu hôm nay, bền vững ngày mai",
+    body: "Định hướng vật liệu, thiết kế và khai thác để công trình vừa đẹp vừa có giá trị lâu dài.",
+  },
+  {
+    number: "03",
+    category: "Sự tỉ mỉ trong dự án",
+    title: "Chỉn chu trong từng chi tiết",
+    body: "Mỗi nút giao vật liệu, đường điện nước và hạng mục hoàn thiện đều được kiểm soát bằng tiêu chuẩn rõ ràng.",
+  },
+  {
+    number: "04",
+    category: "Trách nhiệm trọn đời",
+    title: "Đồng hành sau ngày bàn giao",
+    body: "Chúng tôi lưu trữ hồ sơ, bảo hành và tiếp tục hỗ trợ khi công trình bước vào quá trình vận hành.",
+  },
+];
+
+export const processSteps = [
+  {
+    number: "01",
+    title: "Lắng nghe",
+    body: "Gặp gỡ, khảo sát hiện trạng và làm rõ nhu cầu, ngân sách, kỳ vọng.",
+    image: "/images/hero/project-courtyard.png",
+  },
+  {
+    number: "02",
+    title: "Định hình",
+    body: "Đề xuất ý tưởng, mặt bằng, ngôn ngữ vật liệu và kế hoạch triển khai.",
+    image: "/images/services/architecture.png",
+  },
+  {
+    number: "03",
+    title: "Phát triển",
+    body: "Hoàn thiện hồ sơ kỹ thuật, dự toán và tiến độ trước khi thi công.",
+    image: "/images/services/construction.png",
+  },
+  {
+    number: "04",
+    title: "Hiện thực hóa",
+    body: "Thi công, giám sát chất lượng, nghiệm thu và đồng hành sau bàn giao.",
+    image: "/images/hero/hero-residence.png",
+  },
+];
+
+export const processAssurances = [
+  "Báo cáo tiến độ định kỳ",
+  "Dự toán minh bạch theo hạng mục",
+  "Nghiệm thu theo tiêu chuẩn thống nhất",
+  "Bảo hành và hỗ trợ sau bàn giao",
+];
+
+export const values = [
+  {
+    number: "01",
+    title: "Chân thật",
+    body: "Chân thật trong vật liệu, giải pháp và mọi trao đổi với khách hàng.",
+  },
+  {
+    number: "02",
+    title: "Vừa vặn",
+    body: "Thiết kế đúng nhu cầu, bối cảnh và nguồn lực thay vì chạy theo xu hướng.",
+  },
+  {
+    number: "03",
+    title: "Bền vững",
+    body: "Cân nhắc khí hậu, năng lượng, tuổi thọ và khả năng thích nghi theo thời gian.",
+  },
+];
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  location: string;
+  year: string;
+  cover: string;
+  gallery: string[];
+  excerpt: string;
+  body: string[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: "to-hieu-apartment",
+    title: "Tô Hiệu Apartment",
+    category: "Căn hộ, biệt thự",
+    location: "Đà Nẵng",
+    year: "2026",
+    cover: "/images/projects/to-hieu-cover.jpg",
+    gallery: [
+      "/images/projects/to-hieu-cover.jpg",
+      "/images/projects/to-hieu-01M726NQWM1D8R0VG8VXX1Z35C.jpg",
+      "/images/projects/to-hieu-01M726NQWN90TRMYYM15G7SXJ0.jpg",
+      "/images/projects/to-hieu-01M726NQWN90TRMYYM15G7SXJ1.jpg",
+      "/images/projects/to-hieu-01M726NQWN90TRMYYM15G7SXJ2.jpg",
+      "/images/projects/to-hieu-01M726NQWPWHEKHRP6S38CEFJQ.jpg",
+      "/images/projects/to-hieu-01M726NQWPWHEKHRP6S38CEFJR.jpg",
+      "/images/projects/to-hieu-01M726NQWQ0W60SX1W74KA07C3.jpg",
+    ],
+    excerpt:
+      "Không chỉ là một công trình căn hộ, Tô Hiệu Apartment còn là sự kết hợp giữa tư duy kiến trúc hiện đại và giải pháp không gian hướng đến nhu cầu sống tiện nghi.",
+    body: [
+      "Ngay từ mặt tiền, công trình gây ấn tượng với bố cục hình khối vuông vức, gam màu trắng – be – nâu gỗ hài hòa. Những ô cửa kính được sắp xếp theo nhịp điệu đồng nhất, kết hợp cùng hệ đèn trang trí và mảng vật liệu tạo điểm nhấn, mang đến diện mạo thanh lịch, hiện đại nhưng không kém phần ấm áp.",
+      "Điểm đặc biệt của công trình nằm ở cách tổ chức không gian bên trong. Thay vì giới hạn bởi những bố cục quen thuộc, thiết kế căn hộ tận dụng giải pháp gác lửng để mở rộng diện tích sử dụng theo chiều cao. Khu vực sinh hoạt, tiếp khách và nghỉ ngơi được kết nối khéo léo, tạo nên một không gian đa năng, thông thoáng và đầy tính sáng tạo.",
+      "Chất liệu gỗ được sử dụng xuyên suốt trong nội thất, từ cầu thang, sàn nhà đến hệ bàn ghế và các chi tiết trang trí. Kết hợp cùng gam màu sáng và ánh sáng tự nhiên, tổng thể mang đến cảm giác gần gũi, nhẹ nhàng và thư thái. Mỗi mét vuông đều được tính toán để phát huy tối đa công năng, vừa đảm bảo sự tiện nghi trong sinh hoạt, vừa giữ được tính thẩm mỹ cho toàn bộ không gian.",
+      "Với Tô Hiệu Apartment, Đảo Ngọc Plus hướng đến một công trình không chỉ đẹp về kiến trúc mà còn có giá trị sử dụng lâu dài, đáp ứng nhu cầu sống hiện đại.",
+      "ĐẢO NGỌC PLUS – Từ ý tưởng thiết kế đến công trình hoàn thiện, kiến tạo những không gian sống mang dấu ấn riêng.",
+    ],
+  },
+  {
+    slug: "villa-yen-khe",
+    title: "Villa Yên Khê 2",
+    category: "Nhà ở đô thị",
+    location: "Đà Nẵng",
+    year: "2026",
+    cover: "/images/projects/yen-khe-cover.jpg",
+    gallery: [
+      "/images/projects/yen-khe-cover.jpg",
+      "/images/projects/yen-khe-01M6D2GGK1SPZ4YZJFSAB8ER2D.jpg",
+      "/images/projects/yen-khe-01M6D2GGK2C5R45YHWCS5TGW05.jpg",
+      "/images/projects/yen-khe-01M6D2GGK2C5R45YHWCS5TGW06.jpg",
+      "/images/projects/yen-khe-01M6D2GGK3VG0N363J7GC0SQ55.jpg",
+      "/images/projects/yen-khe-01M6D2GGK3VG0N363J7GC0SQ56.jpg",
+      "/images/projects/yen-khe-01M6D2GGK4911RNEPRTG070B9D.jpg",
+      "/images/projects/yen-khe-01M6D2GGK4911RNEPRTG070B9E.jpg",
+    ],
+    excerpt:
+      "Villa Yên Khê 2 là công trình biệt thự mang phong cách kiến trúc hiện đại, nổi bật với đường nét thiết kế tinh tế, không gian sống xanh và sự kết hợp hài hòa giữa kiến trúc ngoại thất với nội thất.",
+    body: [
+      "Công trình thể hiện định hướng kiến tạo không gian sống tiện nghi, thẩm mỹ và mang dấu ấn riêng của gia chủ. Với sự đồng hành của Công ty Đảo Ngọc Plus, Villa Yên Khê 2 là hình ảnh tiêu biểu cho xu hướng thiết kế biệt thự hiện đại tại Đà Nẵng, nơi giá trị thẩm mỹ được kết hợp cùng công năng sử dụng và trải nghiệm sống.",
+      "1. Kiến trúc biệt thự hiện đại với đường nét độc đáo — Điểm nhấn nổi bật của Villa Yên Khê 2 nằm ở tổng thể kiến trúc hiện đại, được tạo nên từ những hình khối mạnh mẽ, đường nét dứt khoát và hệ mái cách điệu đầy cá tính.",
+      "Công trình sử dụng bảng màu trắng, xám và các chi tiết màu gỗ, tạo nên sự tương phản tinh tế nhưng vẫn giữ được vẻ đẹp sang trọng, gần gũi. Hệ cửa kính rộng giúp tăng khả năng đón ánh sáng tự nhiên, đồng thời tạo sự kết nối giữa không gian bên trong và cảnh quan bên ngoài.",
+      "Bên cạnh đó, hệ ban công được bố trí cây xanh cùng các mảng xanh rủ xuống mặt tiền, mang đến cảm giác mềm mại cho kiến trúc. Sự kết hợp giữa vật liệu hiện đại, ánh sáng và thiên nhiên góp phần tạo nên diện mạo riêng biệt cho Villa Yên Khê 2.",
+      "2. Không gian sống xanh, hài hòa với thiên nhiên — Không chỉ chú trọng hình thức kiến trúc, Villa Yên Khê 2 còn hướng đến việc tạo dựng môi trường sống gần gũi với thiên nhiên. Cây xanh được bố trí tại ban công, khu vực hàng rào và các khoảng không gian xung quanh nhà.",
+      "Cách tổ chức cảnh quan này giúp tăng tính thẩm mỹ cho tổng thể công trình, tạo cảm giác thư thái và góp phần cải thiện trải nghiệm sinh hoạt hằng ngày. Hệ ban công rộng kết hợp với các khoảng mở mang đến sự thông thoáng cho không gian.",
+      "3. Thiết kế nội thất biệt thự tinh tế và tiện nghi — Đây cũng là xu hướng được nhiều gia chủ quan tâm khi lựa chọn thiết kế biệt thự tại Đà Nẵng, nơi việc cân bằng giữa kiến trúc, cảnh quan và nhu cầu sử dụng đóng vai trò quan trọng.",
+    ],
+  },
+  {
+    slug: "villa-son-thuy-dong",
+    title: "Villa Sơn Thủy Đông",
+    category: "Villa, biệt thự",
+    location: "Đà Nẵng",
+    year: "2025",
+    cover: "/images/projects/son-thuy-cover.png",
+    gallery: [
+      "/images/projects/son-thuy-cover.png",
+      "/images/projects/son-thuy-01M6J5HGGBK6SF4YXZZJDYH6EE.png",
+      "/images/projects/son-thuy-01M6J5HGGBK6SF4YXZZJDYH6EF.png",
+      "/images/projects/son-thuy-01M6J5HGGCA6J6Y57P4GQTMQ5E.png",
+      "/images/projects/son-thuy-01M6J5HGGCA6J6Y57P4GQTMQ5F.png",
+      "/images/projects/son-thuy-01M6J5HGGDWA7RZKK6QCB1FB3J.png",
+    ],
+    excerpt:
+      "Một ngôi nhà đẹp không chỉ nằm ở vẻ ngoài ấn tượng, mà còn ở cách mỗi không gian được chăm chút để mang đến sự tiện nghi và cảm giác thư thái cho gia chủ.",
+    body: [
+      "Tại Villa Sơn Thủy Đông, Đảo Ngọc Plus lựa chọn ngôn ngữ kiến trúc hiện đại, kết hợp hài hòa giữa những đường nét hình khối mạnh mẽ, gam màu trung tính và hệ vật liệu cao cấp. Ngoại thất gây ấn tượng với thiết kế cao tầng thanh thoát, những mảng khối vuông vức cùng hệ lam trang trí chạy dọc mặt tiền.",
+      "Không gian xanh được bố trí khéo léo tại các tầng, vừa tạo điểm nhấn mềm mại cho kiến trúc, vừa mang thiên nhiên đến gần hơn với cuộc sống thường ngày.",
+      "Bước vào bên trong, không gian tiếp tục thể hiện tinh thần sang trọng và tinh tế. Phòng khách nổi bật với sự kết hợp giữa đá vân tự nhiên, gam màu đen – trắng tương phản và hệ ánh sáng được bố trí có chủ đích. Tất cả tạo nên một tổng thể hiện đại, có chiều sâu và đầy cuốn hút.",
+      "Phòng ngủ lại mang đến cảm giác ấm áp, riêng tư với bảng màu nhẹ nhàng, nội thất tối giản, hệ tủ kính kết hợp đèn LED trang trí và cách xử lý ánh sáng tinh tế. Mỗi chi tiết đều hướng đến sự thoải mái trong sinh hoạt và nghỉ ngơi.",
+      "Không phô trương bằng những chi tiết cầu kỳ, Villa Sơn Thủy Đông chinh phục bằng sự chỉn chu trong từng đường nét, sự hài hòa giữa thẩm mỹ và công năng.",
+      "Đảo Ngọc Plus – Đơn vị thi công, hiện thực hóa không gian sống từ bản vẽ đến công trình thực tế. Chúng tôi tin rằng, giá trị của một ngôi nhà không chỉ được nhìn thấy qua kiến trúc, mà còn được cảm nhận trong từng khoảnh khắc sống của gia chủ.",
+    ],
+  },
+  {
+    slug: "villa-my-khe-7",
+    title: "Villa Mỹ Khê 7",
+    category: "Villa, biệt thự",
+    location: "Đà Nẵng",
+    year: "2025",
+    cover: "/images/projects/my-khe-cover.png",
+    gallery: [
+      "/images/projects/my-khe-cover.png",
+      "/images/projects/my-khe-01M6MTZSRNRA1FENR67K8K026V.jpg",
+      "/images/projects/my-khe-01M6MTZSRNRA1FENR67K8K026W.jpg",
+      "/images/projects/my-khe-01M6MTZSRPT0JREKBBQWFQF750.jpg",
+      "/images/projects/my-khe-01M6MTZSRPT0JREKBBQWFQF751.jpg",
+      "/images/projects/my-khe-01M6MTZSRPT0JREKBBQWFQF752.jpg",
+      "/images/projects/my-khe-01M6MTZSRQGDKPDGX3FRP8FFE6.jpg",
+    ],
+    excerpt:
+      "Có những ngôi nhà gây ấn tượng ngay từ ánh nhìn đầu tiên, nhưng cũng có những không gian càng khám phá càng cảm nhận được sự tinh tế trong từng chi tiết. Villa Mỹ Khê 7 là sự kết hợp hài hòa giữa hai giá trị ấy.",
+    body: [
+      "Mang phong cách kiến trúc hiện đại, công trình nổi bật với những hình khối vuông vức, đường nét khỏe khoắn cùng cách phối hợp vật liệu đầy dụng ý. Hệ ban công kính rộng mở, mái lam hiện đại và những khoảng xanh đan xen giữa các tầng tạo nên diện mạo thanh thoát, đồng thời mang thiên nhiên đến gần hơn với không gian sống.",
+      "Điểm nhấn của mặt tiền nằm ở hệ trần ốp gỗ với ánh sáng LED âm tinh tế, kết hợp cùng các mảng đá và gam màu trung tính. Khi ánh đèn lên, tổng thể công trình trở nên ấm áp, sang trọng nhưng vẫn giữ được nét phóng khoáng đặc trưng của kiến trúc đương đại.",
+      "Bên trong, không gian phòng khách được thiết kế theo tinh thần sang trọng và tối giản. Sự kết hợp giữa gam màu trầm, chất liệu gỗ, đá tự nhiên cùng bộ sofa tông nâu ấm tạo nên cảm giác gần gũi mà vẫn đẳng cấp. Thiết kế mở kết nối phòng khách với khu vực bếp và bàn ăn, giúp các thành viên dễ dàng tương tác, gắn kết trong sinh hoạt thường ngày.",
+      "Không chỉ chú trọng vẻ đẹp thẩm mỹ, từng khu vực còn được tính toán để đảm bảo sự tiện nghi, thông thoáng và tối ưu trải nghiệm sử dụng. Villa Mỹ Khê 7 – nơi kiến trúc không chỉ tạo nên một ngôi nhà đẹp, mà còn kiến tạo phong cách sống riêng.",
+      "Với Đảo Ngọc Plus, mỗi công trình là một hành trình hiện thực hóa ý tưởng, gửi gắm sự chỉn chu và tâm huyết vào từng chi tiết.",
+    ],
+  },
+];
+
+export const insights = [
+  {
+    slug: "kinh-nghiem-lua-chon-cong-ty-xay-dung",
+    category: "Góc chuyên môn",
+    title: "Kinh Nghiệm Lựa Chọn Công Ty Xây Dựng Uy Tín Tại Đà Nẵng",
+    summary:
+      "Chia sẻ 7 kinh nghiệm lựa chọn công ty xây dựng uy tín tại Đà Nẵng. Cùng Đảo Ngọc Plus tìm hiểu cách chọn nhà thầu phù hợp.",
+    image: "/images/insights/chon-nha-thau.png",
+    body: [
+      "Chọn đúng đơn vị thi công quyết định phần lớn chất lượng, tiến độ và ngân sách của công trình. Tại Đà Nẵng, thị trường xây dựng đa dạng — vì vậy gia chủ cần một bộ tiêu chí rõ ràng trước khi ký hợp đồng.",
+      "1. Kiểm tra năng lực pháp lý và hồ sơ năng lực: công ty nên có giấy phép kinh doanh, hồ sơ năng lực và danh mục công trình đã hoàn thành có thể kiểm chứng.",
+      "2. Xem công trình thực tế: ưu tiên đơn vị sẵn sàng đưa bạn đến hiện trường hoặc công trình đã bàn giao để cảm nhận chất lượng hoàn thiện.",
+      "3. Minh bạch dự toán: báo giá cần tách hạng mục, vật liệu và phần phát sinh — tránh gói “trọn gói mơ hồ”.",
+      "4. Quy trình giám sát: hỏi rõ ai chịu trách nhiệm tiến độ, nghiệm thu và báo cáo định kỳ.",
+      "5. Bảo hành sau bàn giao: một nhà thầu uy tín luôn có chính sách bảo hành và hỗ trợ vận hành rõ ràng.",
+      "6. Trao đổi trực tiếp với đội ngũ phụ trách: thái độ lắng nghe và khả năng giải thích kỹ thuật là tín hiệu quan trọng.",
+      "7. Hợp đồng chi tiết: phạm vi công việc, tiến độ thanh toán, điều kiện nghiệm thu và xử lý phát sinh phải được ghi rõ.",
+      "Đảo Ngọc Plus đồng hành với gia chủ từ khảo sát đến bàn giao, với một đầu mối chịu trách nhiệm xuyên suốt — giúp bạn an tâm hơn khi chọn đối tác xây dựng tại Đà Nẵng.",
+    ],
+  },
+  {
+    slug: "chi-phi-xay-nha-tron-goi",
+    category: "Góc chuyên môn",
+    title: "Chi Phí Xây Nhà Trọn Gói - Đảo Ngọc Plus",
+    summary:
+      "Tìm hiểu chi phí xây nhà trọn gói tại Đà Nẵng, các yếu tố ảnh hưởng ngân sách và kinh nghiệm tối ưu chi phí cùng Đảo Ngọc Plus.",
+    image: "/images/insights/chi-phi.png",
+    body: [
+      "Chi phí xây nhà trọn gói tại Đà Nẵng phụ thuộc vào nhiều yếu tố: quy mô đất, loại hình công trình, tiêu chuẩn vật liệu, độ phức tạp kiến trúc và mức độ hoàn thiện nội thất.",
+      "Các hạng mục thường gồm thiết kế kiến trúc – nội thất, phần thô, phần hoàn thiện, hệ thống kỹ thuật và giám sát thi công. Ngân sách hợp lý luôn bắt đầu từ việc làm rõ nhu cầu sử dụng và thứ tự ưu tiên của gia chủ.",
+      "Để tối ưu chi phí mà không đánh đổi chất lượng, Đảo Ngọc Plus khuyến nghị: định hình công năng trước khi chọn hình thức; chọn vật liệu phù hợp khí hậu miền Trung; khóa dự toán theo từng giai đoạn; và giữ một đầu mối quản lý để hạn chế phát sinh.",
+      "Mỗi công trình có bài toán ngân sách riêng. Hãy trao đổi sớm với đội ngũ tư vấn để nhận định hướng chi phí phù hợp với đất và nhu cầu thực tế của bạn.",
+    ],
+  },
+  {
+    slug: "xay-dung-tron-goi-da-nang",
+    category: "Góc chuyên môn",
+    title: "Xây Dựng Trọn Gói Đà Nẵng – Đảo Ngọc Plus",
+    summary:
+      "Xây dựng trọn gói Đà Nẵng – Đảo Ngọc Plus, giải pháp xây nhà chuyên nghiệp, an tâm từng giai đoạn.",
+    image: "/images/insights/tron-goi.jpg",
+    body: [
+      "Xây dựng trọn gói là lựa chọn của nhiều gia chủ tại Đà Nẵng khi muốn một hành trình liền mạch: từ ý tưởng, thiết kế, dự toán đến thi công và bàn giao.",
+      "Với Đảo Ngọc Plus, mô hình trọn gói giúp kiểm soát chất lượng, tiến độ và chi phí qua một hệ tiêu chuẩn thống nhất. Bạn không phải điều phối nhiều bên; mọi thay đổi đều được trao đổi và xác nhận trước khi thực hiện.",
+      "Quy trình gồm lắng nghe nhu cầu, định hình giải pháp, phát triển hồ sơ kỹ thuật và hiện thực hóa trên công trường — kèm báo cáo tiến độ, nghiệm thu rõ ràng và hỗ trợ sau bàn giao.",
+      "Nếu bạn đang tìm giải pháp xây nhà chuyên nghiệp tại Đà Nẵng, hãy bắt đầu bằng một cuộc trao đổi ngắn với chúng tôi về mảnh đất và ý tưởng của bạn.",
+    ],
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+
+export function getInsight(slug: string) {
+  return insights.find((i) => i.slug === slug);
+}
