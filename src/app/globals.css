@@ -107,6 +107,44 @@
   animation: drift 1.8s ease-in-out infinite alternate;
 }
 
+.hero-kenburns {
+  animation: kenburns 18s ease-out both;
+  transform-origin: center center;
+}
+
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns,
+  .marquee-track,
+  .hero-scroll,
+  .reveal,
+  .reveal-delay,
+  .reveal-delay-2 {
+    animation: none !important;
+  }
+}
+
 .grain {
   position: relative;
 }
