@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ContactCta } from "@/components/contact-cta";
 import { processAssurances, processSteps } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -81,7 +80,6 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <ContactCta />
     </>
   );
 }

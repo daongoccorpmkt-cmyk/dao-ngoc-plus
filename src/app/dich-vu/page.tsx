@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ContactCta } from "@/components/contact-cta";
 import { services } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -76,7 +75,6 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <ContactCta />
     </>
   );
 }

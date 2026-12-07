@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContactCta } from "@/components/contact-cta";
 import { ProjectGallery } from "@/components/project-gallery";
 import { RelatedProjects } from "@/components/related-projects";
 import { getProject, projects } from "@/data/site";
@@ -191,7 +190,6 @@ export default async function ProjectDetailPage({
       </section>
 
       <RelatedProjects currentSlug={project.slug} projects={projects} />
-      <ContactCta />
     </>
   );
 }

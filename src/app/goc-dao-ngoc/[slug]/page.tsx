@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContactCta } from "@/components/contact-cta";
 import { RelatedInsights } from "@/components/related-insights";
 import { getInsight, insights, site } from "@/data/site";
 
@@ -154,7 +153,6 @@ export default async function InsightDetailPage({
       </article>
 
       <RelatedInsights currentSlug={article.slug} />
-      <ContactCta />
     </>
   );
 }

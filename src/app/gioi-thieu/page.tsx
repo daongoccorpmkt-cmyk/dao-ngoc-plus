@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ContactCta } from "@/components/contact-cta";
 import { stats, values } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -92,7 +91,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ContactCta />
     </>
   );
 }

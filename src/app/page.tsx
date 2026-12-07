@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ContactCta } from "@/components/contact-cta";
 import { HomeMarquee } from "@/components/home/marquee";
 import {
   insights,
@@ -613,7 +612,6 @@ export default function HomePage() {
       </section>
 
       {/* 14. Contact CTA */}
-      <ContactCta />
     </>
   );
 }
