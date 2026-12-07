@@ -11,6 +11,28 @@ export const site = {
   footerBlurb: "Kiến tạo không gian sống có chiều sâu và bền vững.",
   copyright: "© 2026 Đảo Ngọc Plus",
   footerNote: "Thiết kế với sự quan tâm đến từng chi tiết.",
+  socials: [
+    {
+      id: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/daongocplus",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: "https://www.instagram.com/daongocplus/",
+    },
+    {
+      id: "tiktok",
+      label: "TikTok",
+      href: "https://www.tiktok.com/@daongocplus",
+    },
+    {
+      id: "youtube",
+      label: "YouTube",
+      href: "https://www.youtube.com/@daongoc",
+    },
+  ] as const,
 };
 
 export const nav = [

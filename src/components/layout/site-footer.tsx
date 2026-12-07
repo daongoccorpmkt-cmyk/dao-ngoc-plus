@@ -1,7 +1,20 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { SiteLogo } from "@/components/site-logo";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  TikTokIcon,
+  YouTubeIcon,
+} from "@/components/social-icons";
 import { nav, site } from "@/data/site";
+
+const socialIcons = {
+  facebook: FacebookIcon,
+  instagram: InstagramIcon,
+  tiktok: TikTokIcon,
+  youtube: YouTubeIcon,
+} as const;
 
 const explore = nav.filter((item) => item.href !== "/lien-he");
 
@@ -62,6 +75,28 @@ export function SiteFooter() {
               <span className="rounded-full border border-foam/15 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-foam/55">
                 Thi công
               </span>
+            </div>
+            <div className="mt-7">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-brass">
+                Mạng xã hội
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {site.socials.map((item) => {
+                  const Icon = socialIcons[item.id];
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-foam/15 bg-foam/5 text-foam/80 transition hover:border-jade hover:bg-jade hover:text-foam"
+                    >
+                      <Icon className="h-[18px] w-[18px]" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
