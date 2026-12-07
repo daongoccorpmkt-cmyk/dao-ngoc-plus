@@ -7,7 +7,7 @@ export const site = {
   phone: "0901 956 222",
   phoneHref: "0901956222",
   email: "daongocplus@gmail.com",
-  address: "Đà Nẵng, Việt Nam",
+  address: "422 Đường 2/9, Đà Nẵng",
   footerBlurb: "Kiến tạo không gian sống có chiều sâu và bền vững.",
   copyright: "© 2026 Đảo Ngọc Plus",
   footerNote: "Thiết kế với sự quan tâm đến từng chi tiết.",
