@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HomeMarquee } from "@/components/home/marquee";
+import { ProjectSlider } from "@/components/home/project-slider";
 import {
   insights,
   processAssurances,
@@ -30,7 +31,6 @@ const journey = [
 
 export default function HomePage() {
   const featured = projects[0];
-  const restProjects = projects.slice(1);
 
   return (
     <>
@@ -315,8 +315,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Projects mosaic */}
-      <section className="pb-20 md:pb-28">
+      {/* 8. Projects slider */}
+      <section className="overflow-hidden pb-20 md:pb-28">
         <div className="shell mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Dự án tiêu biểu</p>
@@ -333,33 +333,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="shell grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {restProjects.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/du-an/${project.slug}`}
-              className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem]"
-            >
-              <Image
-                src={project.cover}
-                alt={project.title}
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-                sizes="(max-width:768px) 100vw, 33vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-foam">
-                <p className="text-xs uppercase tracking-[0.18em] text-foam/65">
-                  {project.category}
-                </p>
-                <h3 className="mt-2 font-display text-2xl">{project.title}</h3>
-                <p className="mt-1 text-sm text-foam/70">
-                  {project.location} · {project.year}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <ProjectSlider projects={projects} />
       </section>
 
       {/* 9. Why / ecosystem */}
