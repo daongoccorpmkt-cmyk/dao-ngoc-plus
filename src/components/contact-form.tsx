@@ -43,7 +43,7 @@ export function ContactForm() {
             name="phone"
             required
             inputMode="tel"
-            placeholder="0905 123 456"
+            placeholder="0901 956 222"
           />
         </div>
       </div>

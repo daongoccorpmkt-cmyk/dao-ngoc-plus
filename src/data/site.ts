@@ -4,9 +4,9 @@ export const site = {
   tagline: "ARCHITECTURE & BUILD",
   description:
     "Thiết kế kiến trúc, nội thất và thi công trọn gói với giải pháp phù hợp cho từng công trình.",
-  phone: "0905 123 456",
-  phoneHref: "0905123456",
-  email: "sonnguyen@gmail.com",
+  phone: "0901 956 222",
+  phoneHref: "0901956222",
+  email: "daongocplus@gmail.com",
   address: "Đà Nẵng, Việt Nam",
   footerBlurb: "Kiến tạo không gian sống có chiều sâu và bền vững.",
   copyright: "© 2026 Đảo Ngọc Plus",
