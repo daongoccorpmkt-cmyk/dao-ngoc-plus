@@ -1,69 +1,178 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
+import { nav, site } from "@/data/site";
+
+const explore = nav.filter((item) => item.href !== "/lien-he");
+
+const services = [
+  { href: "/dich-vu", label: "Thiết kế kiến trúc" },
+  { href: "/dich-vu", label: "Thiết kế nội thất" },
+  { href: "/dich-vu", label: "Thi công trọn gói" },
+  { href: "/dich-vu", label: "Cải tạo công trình" },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ink/10 bg-ink text-foam">
-      <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <Link href="/" className="inline-flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-jade text-xs font-semibold tracking-[0.18em]">
-              {site.mark}
-            </span>
-            <span className="flex flex-col leading-tight">
-              <strong className="font-display text-lg">{site.name}</strong>
-              <small className="text-[10px] uppercase tracking-[0.22em] text-foam/55">
-                {site.tagline}
-              </small>
-            </span>
-          </Link>
-          <p className="mt-5 max-w-sm text-foam/70 leading-relaxed">
-            {site.footerBlurb}
-          </p>
-        </div>
-
-        <div>
-          <h2 className="text-xs uppercase tracking-[0.22em] text-foam/45">
-            Khám phá
-          </h2>
-          <div className="mt-4 flex flex-col gap-2 text-sm text-foam/80">
-            <Link href="/gioi-thieu" className="hover:text-foam">
-              Giới thiệu
-            </Link>
-            <Link href="/dich-vu" className="hover:text-foam">
-              Dịch vụ
-            </Link>
-            <Link href="/du-an" className="hover:text-foam">
-              Dự án
-            </Link>
-            <Link href="/quy-trinh" className="hover:text-foam">
-              Quy trình
-            </Link>
-            <Link href="/goc-dao-ngoc" className="hover:text-foam">
-              Góc Đảo Ngọc
-            </Link>
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-xs uppercase tracking-[0.22em] text-foam/45">
-            Liên hệ
-          </h2>
-          <div className="mt-4 flex flex-col gap-2 text-sm text-foam/80">
-            <a href={`tel:${site.phoneHref}`} className="hover:text-foam">
-              {site.phone}
-            </a>
-            <a href={`mailto:${site.email}`} className="hover:text-foam">
-              {site.email}
-            </a>
-            <span>{site.address}</span>
-          </div>
-        </div>
+    <footer className="relative overflow-hidden bg-ink text-foam">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-jade/20 blur-3xl" />
+        <div className="absolute -right-20 top-0 h-64 w-64 rounded-full bg-brass/15 blur-3xl" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foam/20 to-transparent" />
       </div>
 
-      <div className="shell flex flex-col gap-2 border-t border-foam/10 py-5 text-xs text-foam/45 sm:flex-row sm:justify-between">
-        <span>{site.copyright}</span>
-        <span>{site.footerNote}</span>
+      <div className="shell relative">
+        {/* Top CTA strip */}
+        <div className="flex flex-col gap-6 border-b border-foam/10 py-12 md:flex-row md:items-end md:justify-between md:py-14">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brass">
+              Bắt đầu dự án
+            </p>
+            <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">
+              Sẵn sàng kiến tạo không gian của bạn?
+            </h2>
+            <p className="mt-3 text-foam/60">
+              Từ khảo sát đến bàn giao — một đầu mối đồng hành cùng bạn tại Đà
+              Nẵng.
+            </p>
+          </div>
+          <Link
+            href="/lien-he"
+            className="inline-flex items-center gap-2 rounded-full bg-jade px-6 py-3.5 text-sm font-semibold text-foam transition hover:bg-jade-deep"
+          >
+            Trao đổi với chúng tôi
+            <ArrowUpRight size={16} />
+          </Link>
+        </div>
+
+        {/* Main columns */}
+        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.15fr] lg:gap-10">
+          <div>
+            <Link href="/" className="group inline-flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-jade text-xs font-semibold tracking-[0.18em] transition group-hover:scale-105">
+                {site.mark}
+              </span>
+              <span className="flex flex-col leading-tight">
+                <strong className="font-display text-xl">{site.name}</strong>
+                <small className="text-[10px] uppercase tracking-[0.22em] text-foam/50">
+                  {site.tagline}
+                </small>
+              </span>
+            </Link>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-foam/65">
+              {site.footerBlurb}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <span className="rounded-full border border-foam/15 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-foam/55">
+                Kiến trúc
+              </span>
+              <span className="rounded-full border border-foam/15 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-foam/55">
+                Nội thất
+              </span>
+              <span className="rounded-full border border-foam/15 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-foam/55">
+                Thi công
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.22em] text-brass">
+              Khám phá
+            </h2>
+            <div className="mt-5 flex flex-col gap-3">
+              {explore.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group inline-flex w-fit items-center gap-2 text-sm text-foam/75 transition hover:text-foam"
+                >
+                  <span className="h-px w-0 bg-jade transition-all group-hover:w-4" />
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.22em] text-brass">
+              Dịch vụ
+            </h2>
+            <div className="mt-5 flex flex-col gap-3">
+              {services.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="group inline-flex w-fit items-center gap-2 text-sm text-foam/75 transition hover:text-foam"
+                >
+                  <span className="h-px w-0 bg-jade transition-all group-hover:w-4" />
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.22em] text-brass">
+              Liên hệ
+            </h2>
+            <ul className="mt-5 space-y-4">
+              <li>
+                <a
+                  href={`tel:${site.phoneHref}`}
+                  className="group flex items-start gap-3 text-sm text-foam/75 transition hover:text-foam"
+                >
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foam/5 text-jade group-hover:bg-jade group-hover:text-foam">
+                    <Phone size={15} />
+                  </span>
+                  <span>
+                    <span className="block text-[11px] uppercase tracking-[0.14em] text-foam/40">
+                      Điện thoại
+                    </span>
+                    <span className="mt-0.5 block font-medium text-foam">
+                      {site.phone}
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="group flex items-start gap-3 text-sm text-foam/75 transition hover:text-foam"
+                >
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foam/5 text-jade group-hover:bg-jade group-hover:text-foam">
+                    <Mail size={15} />
+                  </span>
+                  <span>
+                    <span className="block text-[11px] uppercase tracking-[0.14em] text-foam/40">
+                      Email
+                    </span>
+                    <span className="mt-0.5 block break-all font-medium text-foam">
+                      {site.email}
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li className="flex items-start gap-3 text-sm text-foam/75">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foam/5 text-jade">
+                  <MapPin size={15} />
+                </span>
+                <span>
+                  <span className="block text-[11px] uppercase tracking-[0.14em] text-foam/40">
+                    Văn phòng
+                  </span>
+                  <span className="mt-0.5 block font-medium text-foam">
+                    {site.address}
+                  </span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex flex-col gap-3 border-t border-foam/10 py-6 text-xs text-foam/45 sm:flex-row sm:items-center sm:justify-between">
+          <span>{site.copyright}</span>
+          <span className="sm:text-right">{site.footerNote}</span>
+        </div>
       </div>
     </footer>
   );
