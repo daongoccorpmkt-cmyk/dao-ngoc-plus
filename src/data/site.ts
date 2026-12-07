@@ -1,7 +1,7 @@
 export const site = {
   name: "Đảo Ngọc Plus",
   mark: "TL",
-  tagline: "ARCHITECTURE & BUILD",
+  tagline: "DESIGN & BUILDING",
   description:
     "Thiết kế kiến trúc, nội thất và thi công trọn gói với giải pháp phù hợp cho từng công trình.",
   phone: "0901 956 222",

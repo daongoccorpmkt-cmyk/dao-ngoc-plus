@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
+import { SiteLogo } from "@/components/site-logo";
 import { nav, site } from "@/data/site";
 
 const explore = nav.filter((item) => item.href !== "/lien-he");
@@ -47,17 +48,10 @@ export function SiteFooter() {
         {/* Main columns */}
         <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.15fr] lg:gap-10">
           <div>
-            <Link href="/" className="group inline-flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-jade text-xs font-semibold tracking-[0.18em] transition group-hover:scale-105">
-                {site.mark}
-              </span>
-              <span className="flex flex-col leading-tight">
-                <strong className="font-display text-xl">{site.name}</strong>
-                <small className="text-[10px] uppercase tracking-[0.22em] text-foam/50">
-                  {site.tagline}
-                </small>
-              </span>
-            </Link>
+            <SiteLogo
+              variant="light"
+              className="max-w-[220px] md:max-w-[260px]"
+            />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-foam/65">
               {site.footerBlurb}
             </p>

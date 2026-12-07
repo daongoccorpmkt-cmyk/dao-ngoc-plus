@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { nav, site } from "@/data/site";
+import { SiteLogo } from "@/components/site-logo";
+import { nav } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -41,29 +42,11 @@ export function SiteHeader() {
       )}
     >
       <div className="shell flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="group flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-jade text-xs font-semibold tracking-[0.18em] text-foam transition-transform duration-500 group-hover:rotate-6">
-            {site.mark}
-          </span>
-          <span className="flex flex-col leading-tight">
-            <strong
-              className={cn(
-                "font-display text-base font-semibold tracking-tight md:text-lg",
-                onHero ? "text-foam" : "text-ink"
-              )}
-            >
-              {site.name}
-            </strong>
-            <small
-              className={cn(
-                "text-[10px] uppercase tracking-[0.22em]",
-                onHero ? "text-foam/70" : "text-ink/55"
-              )}
-            >
-              {site.tagline}
-            </small>
-          </span>
-        </Link>
+        <SiteLogo
+          priority
+          variant={onHero ? "light" : "default"}
+          className="max-w-[180px] md:max-w-[220px]"
+        />
 
         <nav
           className="hidden items-center gap-7 lg:flex"
