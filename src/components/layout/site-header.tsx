@@ -24,7 +24,9 @@ export function SiteHeader() {
   }, [pathname]);
 
   const onDarkHero =
-    (pathname === "/" || /^\/du-an\/[^/]+$/.test(pathname)) &&
+    (pathname === "/" ||
+      pathname === "/gioi-thieu" ||
+      /^\/du-an\/[^/]+$/.test(pathname)) &&
     !scrolled &&
     !open;
   const onHero = onDarkHero;

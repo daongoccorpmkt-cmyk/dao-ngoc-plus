@@ -162,6 +162,50 @@ export const values = [
   },
 ];
 
+export const brandStory = {
+  eyebrow: "Câu chuyện thương hiệu",
+  title: "Đảo Ngọc Plus được tạo nên từ niềm tin vào không gian sống tốt.",
+  paragraphs: [
+    "Đảo Ngọc Plus bắt đầu từ một nhóm kiến trúc sư, kỹ sư và người làm nghề tại Đà Nẵng — những người cùng tin rằng một công trình đẹp phải đồng thời dùng tốt, minh bạch về chi phí và bền vững theo thời gian.",
+    "Chúng tôi chọn cách làm nghề chỉn chu: lắng nghe kỹ trước khi thiết kế, kiểm soát kỹ trước khi thi công, và đồng hành sau ngày bàn giao. Mỗi dự án là một lời giải riêng cho con người, mảnh đất và ngân sách thực tế của gia chủ.",
+    "Tên gọi Đảo Ngọc Plus mang ý nghĩa về một không gian được trau chuốt như viên ngọc — có chiều sâu, có giá trị, và có khả năng nâng tầm trải nghiệm sống cũng như giá trị tài sản.",
+  ],
+};
+
+export const missionVision = [
+  {
+    label: "Sứ mệnh",
+    title: "Kiến tạo không gian sống có chiều sâu và bền vững.",
+    body: "Đem đến giải pháp kiến trúc – nội thất – thi công đồng bộ, giúp gia chủ an tâm từ ý tưởng đến hiện thực, với tiêu chuẩn rõ ràng ở mọi giai đoạn.",
+  },
+  {
+    label: "Tầm nhìn",
+    title: "Trở thành đối tác kiến tạo không gian đáng tin cậy tại Đà Nẵng.",
+    body: "Xây dựng một hệ sinh thái nghề nghiệp nơi thẩm mỹ, công năng và giá trị tài sản được cân bằng — để mỗi công trình đều đẹp để sống và thông minh để đầu tư.",
+  },
+];
+
+export const testimonials = [
+  {
+    quote:
+      "Từ khảo sát đến bàn giao, đội ngũ luôn giải thích rõ từng hạng mục. Chúng tôi cảm thấy được lắng nghe và kiểm soát được ngân sách thực tế.",
+    name: "Anh Minh",
+    role: "Gia chủ Villa Yên Khê",
+  },
+  {
+    quote:
+      "Không gian căn hộ được tối ưu theo thói quen sống của gia đình. Hoàn thiện chỉn chu, ánh sáng và vật liệu hài hòa hơn kỳ vọng ban đầu.",
+    name: "Chị Hương",
+    role: "Gia chủ Tô Hiệu Apartment",
+  },
+  {
+    quote:
+      "Điểm chúng tôi đánh giá cao là một đầu mối chịu trách nhiệm xuyên suốt. Tiến độ báo cáo đều, phát sinh được trao đổi trước khi thực hiện.",
+    name: "Anh Tuấn",
+    role: "Gia chủ Villa Sơn Thủy Đông",
+  },
+];
+
 export type Project = {
   slug: string;
   title: string;
