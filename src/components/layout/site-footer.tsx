@@ -48,10 +48,7 @@ export function SiteFooter() {
         {/* Main columns */}
         <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.15fr] lg:gap-10">
           <div>
-            <SiteLogo
-              variant="light"
-              className="max-w-[220px] md:max-w-[260px]"
-            />
+            <SiteLogo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-foam/65">
               {site.footerBlurb}
             </p>

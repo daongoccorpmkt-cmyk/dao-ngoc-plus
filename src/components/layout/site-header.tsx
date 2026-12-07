@@ -42,11 +42,7 @@ export function SiteHeader() {
       )}
     >
       <div className="shell flex h-16 items-center justify-between md:h-20">
-        <SiteLogo
-          priority
-          variant={onHero ? "light" : "default"}
-          className="max-w-[180px] md:max-w-[220px]"
-        />
+        <SiteLogo variant={onHero ? "light" : "default"} />
 
         <nav
           className="hidden items-center gap-7 lg:flex"
