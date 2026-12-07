@@ -337,14 +337,14 @@ export default function HomePage() {
       </section>
 
       {/* 9. Why / ecosystem */}
-      <section className="bg-mist/80 section-space">
+      <section className="section-space bg-[#0a4235] text-foam">
         <div className="shell">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <p className="eyebrow">Vì sao Đảo Ngọc Plus</p>
+            <p className="eyebrow eyebrow-light">Vì sao Đảo Ngọc Plus</p>
             <h2 className="mt-3 font-display text-4xl leading-tight md:text-5xl">
               Một hệ sinh thái cho tài sản của bạn.
             </h2>
-            <p className="mt-5 text-ink/65">
+            <p className="mt-5 text-foam/70">
               Không chỉ tạo ra một căn nhà đẹp. Chúng tôi quan tâm đến giá trị sử
               dụng, khả năng khai thác và giá trị tài sản theo thời gian.
             </p>
@@ -354,9 +354,9 @@ export default function HomePage() {
             {reasons.map((reason) => (
               <article
                 key={reason.number}
-                className="flex gap-5 rounded-[1.5rem] bg-foam/90 p-6 md:p-8"
+                className="flex gap-5 rounded-[1.5rem] bg-foam p-6 text-ink md:p-8"
               >
-                <span className="font-display text-3xl text-jade/35 md:text-4xl">
+                <span className="font-display text-3xl text-jade/40 md:text-4xl">
                   {reason.number}
                 </span>
                 <div>
