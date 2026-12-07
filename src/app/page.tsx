@@ -190,7 +190,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Journey strip */}
-      <section className="section-space">
+      <section className="bg-mist section-space">
         <div className="shell">
           <div className="mb-12 max-w-2xl">
             <p className="eyebrow">Hành trình</p>
