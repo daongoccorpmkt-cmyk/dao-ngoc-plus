@@ -34,7 +34,7 @@ export function SiteLogo({
         priority={priority}
         aria-hidden
         className={cn(
-          "h-9 w-auto shrink-0 object-contain transition-transform duration-500 group-hover:scale-[1.03] md:h-10",
+          "h-9 w-auto shrink-0 bg-transparent object-contain transition-transform duration-500 group-hover:scale-[1.03] md:h-10",
           light && "brightness-0 invert"
         )}
       />
