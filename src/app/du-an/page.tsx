@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { ProjectsPagination } from "@/components/projects-pagination";
+import { SitePagination } from "@/components/site-pagination";
 import { getProjectsPage, projects, site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -153,7 +153,12 @@ export default async function ProjectsPage({
             </div>
           )}
 
-          <ProjectsPagination page={page} totalPages={totalPages} />
+          <SitePagination
+            page={page}
+            totalPages={totalPages}
+            basePath="/du-an"
+            label="Phân trang dự án"
+          />
         </div>
       </section>
     </>

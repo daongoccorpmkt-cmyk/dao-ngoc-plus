@@ -2,16 +2,20 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-function pageHref(page: number) {
-  return page <= 1 ? "/du-an" : `/du-an?page=${page}`;
+function pageHref(basePath: string, page: number) {
+  return page <= 1 ? basePath : `${basePath}?page=${page}`;
 }
 
-export function ProjectsPagination({
+export function SitePagination({
   page,
   totalPages,
+  basePath,
+  label = "Phân trang",
 }: {
   page: number;
   totalPages: number;
+  basePath: string;
+  label?: string;
 }) {
   if (totalPages <= 1) return null;
 
@@ -19,7 +23,7 @@ export function ProjectsPagination({
 
   return (
     <nav
-      aria-label="Phân trang dự án"
+      aria-label={label}
       className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-ink/10 pt-8 sm:flex-row"
     >
       <p className="text-sm text-ink/50">
@@ -32,7 +36,7 @@ export function ProjectsPagination({
 
       <div className="flex items-center gap-2">
         <Link
-          href={pageHref(page - 1)}
+          href={pageHref(basePath, page - 1)}
           aria-disabled={page <= 1}
           tabIndex={page <= 1 ? -1 : undefined}
           className={cn(
@@ -50,7 +54,7 @@ export function ProjectsPagination({
           {pages.map((n) => (
             <Link
               key={n}
-              href={pageHref(n)}
+              href={pageHref(basePath, n)}
               aria-current={n === page ? "page" : undefined}
               className={cn(
                 "inline-flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm transition",
@@ -65,7 +69,7 @@ export function ProjectsPagination({
         </div>
 
         <Link
-          href={pageHref(page + 1)}
+          href={pageHref(basePath, page + 1)}
           aria-disabled={page >= totalPages}
           tabIndex={page >= totalPages ? -1 : undefined}
           className={cn(

@@ -407,6 +407,7 @@ export const insights = [
 ];
 
 export const PROJECTS_PER_PAGE = 10;
+export const INSIGHTS_PER_PAGE = 10;
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
@@ -432,4 +433,22 @@ export function getProjectsPage(page: number) {
 
 export function getInsight(slug: string) {
   return insights.find((i) => i.slug === slug);
+}
+
+export function getInsightsPage(page: number) {
+  const safePage = Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
+  const total = insights.length;
+  const totalPages = Math.max(1, Math.ceil(total / INSIGHTS_PER_PAGE));
+  const currentPage = Math.min(safePage, totalPages);
+  const start = (currentPage - 1) * INSIGHTS_PER_PAGE;
+  const items = insights.slice(start, start + INSIGHTS_PER_PAGE);
+
+  return {
+    items,
+    page: currentPage,
+    totalPages,
+    total,
+    perPage: INSIGHTS_PER_PAGE,
+    startIndex: start,
+  };
 }
