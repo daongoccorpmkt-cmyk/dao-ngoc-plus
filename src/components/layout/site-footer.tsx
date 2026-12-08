@@ -105,16 +105,37 @@ export function SiteFooter() {
               Khám phá
             </h2>
             <div className="mt-5 flex flex-col gap-3">
-              {explore.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group inline-flex w-fit items-center gap-2 text-sm text-foam/75 transition hover:text-foam"
-                >
-                  <span className="h-px w-0 bg-jade transition-all group-hover:w-4" />
-                  {item.label}
-                </Link>
-              ))}
+              {explore.map((item) => {
+                const external = "external" in item && item.external;
+                const className =
+                  "group inline-flex w-fit items-center gap-2 text-sm text-foam/75 transition hover:text-foam";
+                const content = (
+                  <>
+                    <span className="h-px w-0 bg-jade transition-all group-hover:w-4" />
+                    {item.label}
+                  </>
+                );
+
+                if (external) {
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={className}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link key={item.href} href={item.href} className={className}>
+                    {content}
+                  </Link>
+                );
+              })}
             </div>
           </div>
 

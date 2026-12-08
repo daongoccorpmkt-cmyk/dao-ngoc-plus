@@ -50,23 +50,38 @@ export function SiteHeader() {
           aria-label="Điều hướng chính"
         >
           {nav.map((item) => {
+            const external = "external" in item && item.external;
             const active =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
+              !external &&
+              (pathname === item.href ||
+                pathname.startsWith(`${item.href}/`));
+            const className = cn(
+              "text-sm tracking-wide transition-colors",
+              onHero
+                ? active
+                  ? "text-brass"
+                  : "text-foam/80 hover:text-foam"
+                : active
+                  ? "text-jade"
+                  : "text-ink/70 hover:text-jade",
+            );
+
+            if (external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={className}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "text-sm tracking-wide transition-colors",
-                  onHero
-                    ? active
-                      ? "text-brass"
-                      : "text-foam/80 hover:text-foam"
-                    : active
-                      ? "text-jade"
-                      : "text-ink/70 hover:text-jade"
-                )}
-              >
+              <Link key={item.href} href={item.href} className={className}>
                 {item.label}
               </Link>
             );
@@ -103,25 +118,43 @@ export function SiteHeader() {
       <div
         className={cn(
           "overflow-hidden border-t border-ink/10 bg-foam transition-[max-height,opacity] duration-400 lg:hidden",
-          open ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[520px] opacity-100" : "max-h-0 opacity-0"
         )}
       >
         <nav
           className="shell flex flex-col gap-1 py-4"
           aria-label="Điều hướng di động"
         >
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "rounded-md px-3 py-3 text-base",
-                pathname === item.href ? "bg-mist text-jade" : "text-ink/80"
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {nav.map((item) => {
+            const external = "external" in item && item.external;
+            const className = cn(
+              "rounded-md px-3 py-3 text-base",
+              !external && pathname === item.href
+                ? "bg-mist text-jade"
+                : "text-ink/80",
+            );
+
+            if (external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={className}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+
+            return (
+              <Link key={item.href} href={item.href} className={className}>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>

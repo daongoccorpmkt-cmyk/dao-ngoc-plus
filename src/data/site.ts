@@ -41,6 +41,11 @@ export const nav = [
   { href: "/du-an", label: "Dự án" },
   { href: "/quy-trinh", label: "Quy trình" },
   { href: "/goc-dao-ngoc", label: "Góc Đảo Ngọc" },
+  {
+    href: "https://drive.google.com/file/d/19raObDlAOcu6vLYv-HL5SWf4t6vU-WBD/view?usp=sharing",
+    label: "Hồ sơ năng lực",
+    external: true,
+  },
   { href: "/lien-he", label: "Liên hệ" },
 ];
 
