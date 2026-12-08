@@ -110,10 +110,6 @@ export default function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-ink/10" />
 
-                <div className="absolute left-5 top-5 rounded-full bg-foam/95 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink md:left-7 md:top-7">
-                  Architecture & Build
-                </div>
-
                 <div className="absolute bottom-5 left-5 right-5 flex items-end gap-4 md:bottom-7 md:left-7 md:right-7">
                   <div className="max-w-xs flex-1 rounded-2xl bg-ink/90 p-5 text-foam backdrop-blur-md">
                     <p className="text-[10px] uppercase tracking-[0.2em] text-brass">
