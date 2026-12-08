@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HomeMarquee } from "@/components/home/marquee";
+import { InsightSlider } from "@/components/home/insight-slider";
 import { ProjectSlider } from "@/components/home/project-slider";
 import { TestimonialSlider } from "@/components/home/testimonial-slider";
 import {
@@ -486,61 +487,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-            <Link
-              href={`/goc-dao-ngoc/${insights[0].slug}`}
-              className="group relative min-h-[420px] overflow-hidden rounded-[1.75rem]"
-            >
-              <Image
-                src={insights[0].image}
-                alt={insights[0].title}
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-                sizes="(max-width:1024px) 100vw, 60vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-7 text-foam md:p-9">
-                <p className="text-xs uppercase tracking-[0.18em] text-foam/65">
-                  {insights[0].category}
-                </p>
-                <h3 className="mt-3 font-display text-2xl md:text-3xl">
-                  {insights[0].title}
-                </h3>
-                <p className="mt-3 max-w-xl text-sm text-foam/70">
-                  {insights[0].summary}
-                </p>
-              </div>
-            </Link>
-
-            <div className="flex flex-col gap-5">
-              {insights.slice(1).map((article) => (
-                <Link
-                  key={article.slug}
-                  href={`/goc-dao-ngoc/${article.slug}`}
-                  className="group grid flex-1 gap-4 overflow-hidden rounded-[1.5rem] bg-mist/60 sm:grid-cols-[140px_1fr]"
-                >
-                  <div className="relative min-h-[140px] sm:min-h-full">
-                    <Image
-                      src={article.image}
-                      alt={article.title}
-                      fill
-                      className="object-cover transition duration-700 group-hover:scale-105"
-                      sizes="140px"
-                    />
-                  </div>
-                  <div className="flex flex-col justify-center p-5 sm:pr-6">
-                    <p className="text-xs uppercase tracking-[0.18em] text-jade">
-                      {article.category}
-                    </p>
-                    <h3 className="mt-2 font-display text-lg leading-snug group-hover:text-jade">
-                      {article.title}
-                    </h3>
-                    <span className="mt-3 text-sm text-jade">Đọc bài →</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
+          <InsightSlider articles={insights} />
         </div>
       </section>
 
