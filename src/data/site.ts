@@ -64,9 +64,9 @@ export const services = [
       "Tổ chức không gian, hình khối và vật liệu theo khí hậu, thói quen sống và ngân sách thực tế.",
     image: "/images/services/architecture.png",
     points: [
-      "Khảo sát và phân tích nhu cầu",
-      "Đề xuất giải pháp và dự toán rõ ràng",
-      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+      "Khảo sát đất, khí hậu và nhu cầu sử dụng",
+      "Phương án kiến trúc kèm định hướng chi phí",
+      "Hồ sơ kỹ thuật đầy đủ để triển khai thi công",
     ],
   },
   {
@@ -77,9 +77,9 @@ export const services = [
       "Phát triển trải nghiệm đồng nhất từ kiến trúc đến từng chi tiết nội thất, ánh sáng và đồ rời.",
     image: "/images/services/interior.png",
     points: [
-      "Khảo sát và phân tích nhu cầu",
-      "Đề xuất giải pháp và dự toán rõ ràng",
-      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+      "Đồng bộ ngôn ngữ vật liệu với kiến trúc",
+      "Thiết kế ánh sáng, công năng và chi tiết hoàn thiện",
+      "Bản vẽ sản xuất và lựa chọn đồ rời phù hợp",
     ],
   },
   {
@@ -90,9 +90,9 @@ export const services = [
       "Quản lý tiến độ, chất lượng và chi phí xuyên suốt với một đầu mối chịu trách nhiệm.",
     image: "/images/services/construction.png",
     points: [
-      "Khảo sát và phân tích nhu cầu",
-      "Đề xuất giải pháp và dự toán rõ ràng",
-      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+      "Một đầu mối điều phối từ hiện trường đến bàn giao",
+      "Kiểm soát tiến độ, vật tư và nghiệm thu từng giai đoạn",
+      "Báo cáo rõ ràng, xử lý phát sinh trước khi thực hiện",
     ],
   },
   {
@@ -103,9 +103,9 @@ export const services = [
       "Đánh giá hiện trạng, giữ lại giá trị tốt và tái cấu trúc không gian cho nhu cầu sử dụng mới.",
     image: "/images/services/renovation.png",
     points: [
-      "Khảo sát và phân tích nhu cầu",
-      "Đề xuất giải pháp và dự toán rõ ràng",
-      "Hồ sơ bàn giao đầy đủ, có kiểm soát",
+      "Khảo sát kết cấu và đánh giá hiện trạng",
+      "Giữ giá trị tốt, tối ưu lại công năng sử dụng",
+      "Thi công cải tạo có kiểm soát chi phí và tiến độ",
     ],
   },
 ];
