@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { projects, site } from "@/data/site";
+import { ProjectsPagination } from "@/components/projects-pagination";
+import { getProjectsPage, projects, site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Dự án",
@@ -10,215 +11,154 @@ export const metadata: Metadata = {
     "Không gian mang dấu ấn riêng. Mỗi dự án là một câu trả lời khác nhau cho bối cảnh, con người và cách sống.",
 };
 
-export default function ProjectsPage() {
-  const featured = projects[0];
-  const rest = projects.slice(1);
+export default async function ProjectsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const raw = Array.isArray(params.page) ? params.page[0] : params.page;
+  const requested = Number.parseInt(raw ?? "1", 10);
+  const { items, page, totalPages, total, startIndex } =
+    getProjectsPage(Number.isFinite(requested) ? requested : 1);
+
+  const heroCover = projects[0]?.cover ?? "/images/hero/hero-residence.png";
 
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[78svh] overflow-hidden pt-20 md:min-h-[88svh]">
+      <section className="relative min-h-[62svh] overflow-hidden pt-20 md:min-h-[70svh]">
         <Image
-          src={featured.cover}
-          alt={featured.title}
+          src={heroCover}
+          alt="Dự án Đảo Ngọc Plus"
           fill
           priority
-          className="object-cover hero-kenburns"
+          className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/88 via-ink/55 to-ink/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-ink/40" />
 
-        <div className="shell relative flex min-h-[calc(78svh-5rem)] flex-col justify-end pb-14 pt-28 text-foam md:min-h-[calc(88svh-5rem)] md:pb-20">
-          <div className="reveal flex items-center gap-3">
+        <div className="shell relative flex min-h-[calc(62svh-5rem)] flex-col justify-end pb-12 pt-28 text-foam md:min-h-[calc(70svh-5rem)] md:pb-16">
+          <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-brass/80" />
-            <p className="eyebrow eyebrow-light">Dự án tiêu biểu</p>
+            <p className="eyebrow eyebrow-light">Portfolio</p>
           </div>
-          <h1 className="reveal reveal-delay mt-5 max-w-4xl font-display text-4xl leading-[1.06] tracking-tight md:text-6xl lg:text-7xl">
-            Không gian mang dấu ấn{" "}
-            <em className="italic text-brass">riêng.</em>
+          <h1 className="mt-5 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight md:text-6xl">
+            Dự án{" "}
+            <em className="italic text-brass">đã hoàn thiện</em>
           </h1>
-          <p className="reveal reveal-delay-2 mt-6 max-w-xl text-base leading-relaxed text-foam/72 md:text-lg">
-            Mỗi công trình là một câu trả lời cho bối cảnh, con người và cách
-            sống — được Đảo Ngọc Plus kiến tạo với sự chỉn chu từ ý tưởng đến
-            bàn giao.
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-foam/70 md:text-lg">
+            Bộ sưu tập công trình thiết kế và thi công của {site.name} tại Đà
+            Nẵng — mỗi không gian mang dấu ấn riêng của gia chủ.
           </p>
-          <div className="reveal reveal-delay-2 mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-foam/15 pt-8">
-            <div className="flex flex-wrap gap-8 md:gap-12">
-              <div>
-                <p className="font-display text-3xl text-brass md:text-4xl">
-                  {String(projects.length).padStart(2, "0")}
-                </p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-foam/50">
-                  Công trình
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-3xl text-brass md:text-4xl">
-                  ĐN
-                </p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-foam/50">
-                  Đà Nẵng
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-3xl text-brass md:text-4xl">
-                  01
-                </p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-foam/50">
-                  Đầu mối
-                </p>
-              </div>
-            </div>
-            <a
-              href="#danh-sach-du-an"
-              className="text-sm text-foam/70 transition hover:text-foam"
-            >
-              Khám phá bộ sưu tập ↓
-            </a>
+          <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-foam/15 pt-6 text-sm text-foam/55">
+            <p>
+              <span className="font-display text-2xl text-brass">
+                {String(total).padStart(2, "0")}
+              </span>
+              <span className="ml-2 uppercase tracking-[0.16em]">
+                công trình
+              </span>
+            </p>
+            <span className="hidden h-4 w-px bg-foam/20 sm:block" />
+            <p className="uppercase tracking-[0.16em]">
+              {totalPages > 1
+                ? `${total} dự án · ${totalPages} trang`
+                : "Cập nhật liên tục"}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Intro strip */}
-      <section className="border-b border-ink/8 bg-foam">
-        <div className="shell grid gap-8 py-12 md:grid-cols-[1fr_1.2fr] md:items-end md:py-16">
-          <div>
-            <p className="eyebrow">Bộ sưu tập</p>
-            <h2 className="mt-3 font-display text-3xl md:text-4xl">
-              Những không gian đã hiện thực hóa
-            </h2>
-          </div>
-          <p className="max-w-xl text-ink/65 leading-relaxed md:justify-self-end md:text-right">
-            Từ căn hộ đô thị đến villa ven biển — mỗi dự án giữ một ngôn ngữ vật
-            liệu, ánh sáng và công năng riêng, nhưng cùng một chuẩn mực nghề
-            của {site.name}.
-          </p>
-        </div>
-      </section>
-
-      {/* Featured project */}
+      {/* Listing */}
       <section id="danh-sach-du-an" className="section-space scroll-mt-24">
         <div className="shell">
-          <Link
-            href={`/du-an/${featured.slug}`}
-            className="group grid items-stretch gap-8 lg:grid-cols-[1.35fr_0.9fr] lg:gap-12"
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] md:aspect-[5/4] lg:aspect-auto lg:min-h-[560px]">
-              <Image
-                src={featured.cover}
-                alt={featured.title}
-                fill
-                className="object-cover transition duration-[1.1s] ease-out group-hover:scale-[1.04]"
-                sizes="(max-width:1024px) 100vw, 60vw"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-80 transition group-hover:opacity-90" />
-              <span className="absolute left-6 top-6 rounded-full border border-foam/25 bg-ink/35 px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-foam backdrop-blur-sm">
-                Nổi bật
-              </span>
-            </div>
-
-            <div className="flex flex-col justify-center lg:py-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-jade">
-                01 — {featured.category}
-              </p>
-              <h2 className="mt-4 font-display text-3xl leading-tight transition group-hover:text-jade md:text-5xl">
-                {featured.title}
+          <div className="mb-10 flex flex-col gap-4 border-b border-ink/10 pb-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow">Danh mục dự án</p>
+              <h2 className="mt-3 font-display text-3xl md:text-4xl">
+                Khám phá công trình
               </h2>
-              <p className="mt-3 text-sm uppercase tracking-[0.16em] text-ink/40">
-                {featured.location} · {featured.year}
-              </p>
-              <p className="mt-6 max-w-md text-ink/65 leading-relaxed">
-                {featured.excerpt}
-              </p>
-              <span className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-jade px-5 py-3 text-sm font-semibold text-foam transition group-hover:bg-jade-deep">
-                Xem chi tiết
-                <ArrowUpRight
-                  size={16}
-                  className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </span>
             </div>
-          </Link>
-        </div>
-      </section>
+            <p className="text-sm text-ink/50">
+              Hiển thị{" "}
+              <span className="font-medium text-ink">
+                {startIndex + 1}–
+                {Math.min(startIndex + items.length, total)}
+              </span>{" "}
+              trong {total} dự án
+            </p>
+          </div>
 
-      {/* Remaining projects — editorial rows */}
-      <section className="pb-8 md:pb-12">
-        <div className="shell space-y-16 md:space-y-24">
-          {rest.map((project, index) => {
-            const number = String(index + 2).padStart(2, "0");
-            const reverse = index % 2 === 1;
-
-            return (
-              <Link
-                key={project.slug}
-                href={`/du-an/${project.slug}`}
-                className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
-              >
-                <div
-                  className={`relative aspect-[4/5] overflow-hidden rounded-[1.75rem] md:aspect-[5/4] ${
-                    reverse ? "lg:order-2" : ""
-                  }`}
-                >
-                  <Image
-                    src={project.cover}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition duration-[1.1s] ease-out group-hover:scale-[1.04]"
-                    sizes="(max-width:1024px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-ink/0 transition duration-500 group-hover:bg-ink/10" />
-                </div>
-
-                <div className={reverse ? "lg:order-1 lg:text-right" : ""}>
-                  <div
-                    className={`flex items-center gap-3 ${
-                      reverse ? "lg:justify-end" : ""
-                    }`}
-                  >
-                    <span className="font-display text-4xl text-jade/25 md:text-5xl">
-                      {number}
-                    </span>
-                    <span className="h-px flex-1 max-w-[4rem] bg-ink/15" />
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-ink/45">
-                      {project.category}
-                    </p>
-                  </div>
-                  <h2 className="mt-5 font-display text-3xl leading-tight transition group-hover:text-jade md:text-4xl">
-                    {project.title}
-                  </h2>
-                  <p className="mt-3 text-sm uppercase tracking-[0.16em] text-ink/40">
-                    {project.location} · {project.year}
-                  </p>
-                  <p
-                    className={`mt-5 max-w-md text-ink/65 leading-relaxed ${
-                      reverse ? "lg:ml-auto" : ""
-                    }`}
-                  >
-                    {project.excerpt}
-                  </p>
-                  <span
-                    className={`mt-7 inline-flex items-center gap-2 text-sm font-medium text-jade ${
-                      reverse ? "lg:flex-row-reverse" : ""
-                    }`}
-                  >
-                    Khám phá dự án
-                    <ArrowUpRight
-                      size={16}
-                      className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </span>
-                </div>
+          {items.length === 0 ? (
+            <div className="rounded-[1.5rem] bg-mist/60 px-8 py-16 text-center">
+              <p className="font-display text-2xl">Chưa có dự án trên trang này</p>
+              <Link href="/du-an" className="mt-4 inline-block text-jade hover:underline">
+                Về trang đầu
               </Link>
-            );
-          })}
+            </div>
+          ) : (
+            <div className="grid gap-7 sm:grid-cols-2 xl:grid-cols-2">
+              {items.map((project, index) => {
+                const order = startIndex + index + 1;
+                return (
+                  <Link
+                    key={project.slug}
+                    href={`/du-an/${project.slug}`}
+                    className="group flex flex-col overflow-hidden rounded-[1.75rem] bg-mist/50 transition hover:bg-mist"
+                  >
+                    <div className="relative aspect-[5/4] overflow-hidden">
+                      <Image
+                        src={project.cover}
+                        alt={project.title}
+                        fill
+                        className="object-cover transition duration-[1s] ease-out group-hover:scale-[1.04]"
+                        sizes="(max-width:640px) 100vw, 50vw"
+                        priority={page === 1 && index < 2}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent opacity-80 transition group-hover:opacity-90" />
+                      <span className="absolute left-5 top-5 rounded-full border border-foam/25 bg-ink/40 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-foam backdrop-blur-sm">
+                        {String(order).padStart(2, "0")}
+                      </span>
+                      <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-foam text-ink opacity-0 transition group-hover:opacity-100">
+                        <ArrowUpRight size={18} />
+                      </span>
+                    </div>
+
+                    <div className="flex flex-1 flex-col p-6 md:p-7">
+                      <p className="text-[11px] uppercase tracking-[0.18em] text-jade">
+                        {project.category}
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl leading-snug transition group-hover:text-jade md:text-[1.65rem]">
+                        {project.title}
+                      </h3>
+                      <p className="mt-2 text-xs uppercase tracking-[0.14em] text-ink/40">
+                        {project.location} · {project.year}
+                      </p>
+                      <p className="mt-4 line-clamp-2 flex-1 text-sm leading-relaxed text-ink/60">
+                        {project.excerpt}
+                      </p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-jade">
+                        Xem dự án
+                        <ArrowUpRight
+                          size={15}
+                          className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+
+          <ProjectsPagination page={page} totalPages={totalPages} />
         </div>
       </section>
 
       {/* Closing */}
-      <section className="mt-8 bg-jade-deep text-foam">
+      <section className="bg-jade-deep text-foam">
         <div className="shell flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-20">
           <div className="max-w-2xl">
             <p className="text-[11px] uppercase tracking-[0.22em] text-brass">
