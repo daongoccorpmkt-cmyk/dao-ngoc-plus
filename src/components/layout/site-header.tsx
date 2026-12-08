@@ -29,6 +29,7 @@ export function SiteHeader() {
       pathname === "/gioi-thieu" ||
       pathname === "/du-an" ||
       pathname === "/dich-vu" ||
+      pathname === "/quy-trinh" ||
       /^\/du-an\/[^/]+$/.test(pathname)) &&
     !scrolled &&
     !open;
