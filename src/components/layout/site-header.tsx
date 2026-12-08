@@ -27,6 +27,7 @@ export function SiteHeader() {
   const onDarkHero =
     (pathname === "/" ||
       pathname === "/gioi-thieu" ||
+      pathname === "/du-an" ||
       /^\/du-an\/[^/]+$/.test(pathname)) &&
     !scrolled &&
     !open;
