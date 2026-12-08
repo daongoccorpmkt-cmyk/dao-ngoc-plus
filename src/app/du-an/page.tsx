@@ -156,31 +156,6 @@ export default async function ProjectsPage({
           <ProjectsPagination page={page} totalPages={totalPages} />
         </div>
       </section>
-
-      {/* Closing */}
-      <section className="bg-jade-deep text-foam">
-        <div className="shell flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-20">
-          <div className="max-w-2xl">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-brass">
-              Dự án của bạn
-            </p>
-            <h2 className="mt-3 font-display text-3xl md:text-5xl">
-              Sẵn sàng viết tiếp câu chuyện không gian mới?
-            </h2>
-            <p className="mt-4 text-foam/65">
-              Hãy kể về mảnh đất, nhu cầu sống và cảm hứng của bạn — chúng tôi
-              sẽ đồng hành từ bản vẽ đến công trình hoàn thiện.
-            </p>
-          </div>
-          <Link
-            href="/lien-he"
-            className="inline-flex items-center gap-2 rounded-full bg-foam px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-mist"
-          >
-            Trao đổi với chúng tôi
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </section>
     </>
   );
 }
