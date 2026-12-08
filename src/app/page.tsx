@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HomeMarquee } from "@/components/home/marquee";
 import { ProjectSlider } from "@/components/home/project-slider";
+import { TestimonialSlider } from "@/components/home/testimonial-slider";
 import {
   insights,
   processAssurances,
@@ -543,7 +544,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 13. Location / coverage — new */}
+      {/* 13. Testimonials */}
+      <section className="section-space bg-jade-deep/95 text-foam">
+        <div className="shell">
+          <div className="mb-10 max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brass">
+              Khách hàng nói gì
+            </p>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl">
+              Những lời chia sẻ sau hành trình đồng hành
+            </h2>
+            <p className="mt-4 text-foam/65">
+              Phản hồi chân thực từ gia chủ đã cùng chúng tôi kiến tạo không
+              gian sống tại Đà Nẵng.
+            </p>
+          </div>
+          <TestimonialSlider />
+        </div>
+      </section>
+
+      {/* 14. Location / coverage */}
       <section className="border-y border-ink/10 bg-mist/50">
         <div className="shell grid gap-10 py-16 md:grid-cols-[1fr_1.1fr] md:items-center md:py-20">
           <div>
