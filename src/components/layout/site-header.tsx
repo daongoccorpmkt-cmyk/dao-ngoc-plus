@@ -31,6 +31,7 @@ export function SiteHeader() {
       pathname === "/dich-vu" ||
       pathname === "/quy-trinh" ||
       pathname === "/goc-dao-ngoc" ||
+      pathname === "/lien-he" ||
       /^\/du-an\/[^/]+$/.test(pathname)) &&
     !scrolled &&
     !open;

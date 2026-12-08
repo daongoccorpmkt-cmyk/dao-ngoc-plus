@@ -94,19 +94,24 @@ export function ContactForm() {
       </Button>
 
       {status === "success" && (
-        <p className="rounded-md bg-mist px-4 py-3 text-sm text-jade-deep" role="status">
-          Cảm ơn bạn. Thông tin đã được ghi nhận trên bản demo — đội ngũ sẽ liên hệ
-          khi hệ thống gửi thư được kết nối.
+        <p
+          className="rounded-[1rem] bg-mist px-4 py-3 text-sm text-jade-deep"
+          role="status"
+        >
+          Cảm ơn bạn. Thông tin đã được ghi nhận — đội ngũ sẽ liên hệ lại sớm.
         </p>
       )}
       {status === "error" && (
-        <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <p
+          className="rounded-[1rem] bg-red-50 px-4 py-3 text-sm text-red-700"
+          role="alert"
+        >
           Vui lòng điền đầy đủ các trường bắt buộc.
         </p>
       )}
 
-      <p className="text-xs text-ink/50">
-        Thông tin của bạn chỉ được dùng để phản hồi yêu cầu này.
+      <p className="text-xs text-ink/45">
+        Thông tin của bạn chỉ được dùng để phản hồi yêu cầu tư vấn này.
       </p>
     </form>
   );
