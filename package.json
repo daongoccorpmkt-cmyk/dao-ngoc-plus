@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev -p 3457 -H 127.0.0.1",
     "build": "next build",
-    "start": "next start -p 3457 -H 127.0.0.1",
+    "start": "NODE_ENV=production node server.js",
     "lint": "next lint"
   },
   "dependencies": {
