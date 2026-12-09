@@ -24,21 +24,23 @@ export function SiteHeader() {
     setOpen(false);
   }, [pathname]);
 
-  // Static export uses trailingSlash, so normalize before route checks.
-  const path =
-    pathname !== "/" && pathname.endsWith("/")
-      ? pathname.slice(0, -1)
-      : pathname;
+  // Static export uses trailingSlash (/dich-vu/), so normalize paths.
+  const path = (pathname.replace(/\/+$/, "") || "/") as string;
+
+  const darkHeroRoutes = new Set([
+    "/",
+    "/gioi-thieu",
+    "/du-an",
+    "/dich-vu",
+    "/quy-trinh",
+    "/goc-dao-ngoc",
+    "/lien-he",
+  ]);
 
   const onDarkHero =
-    (path === "/" ||
-      path === "/gioi-thieu" ||
-      path === "/du-an" ||
-      path === "/dich-vu" ||
-      path === "/quy-trinh" ||
-      path === "/goc-dao-ngoc" ||
-      path === "/lien-he" ||
-      /^\/du-an\/[^/]+$/.test(path)) &&
+    (darkHeroRoutes.has(path) ||
+      /^\/du-an\/[^/]+$/.test(path) ||
+      /^\/goc-dao-ngoc\/[^/]+$/.test(path)) &&
     !scrolled &&
     !open;
   const onHero = onDarkHero;
