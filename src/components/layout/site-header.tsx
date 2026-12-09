@@ -24,15 +24,21 @@ export function SiteHeader() {
     setOpen(false);
   }, [pathname]);
 
+  // Static export uses trailingSlash, so normalize before route checks.
+  const path =
+    pathname !== "/" && pathname.endsWith("/")
+      ? pathname.slice(0, -1)
+      : pathname;
+
   const onDarkHero =
-    (pathname === "/" ||
-      pathname === "/gioi-thieu" ||
-      pathname === "/du-an" ||
-      pathname === "/dich-vu" ||
-      pathname === "/quy-trinh" ||
-      pathname === "/goc-dao-ngoc" ||
-      pathname === "/lien-he" ||
-      /^\/du-an\/[^/]+$/.test(pathname)) &&
+    (path === "/" ||
+      path === "/gioi-thieu" ||
+      path === "/du-an" ||
+      path === "/dich-vu" ||
+      path === "/quy-trinh" ||
+      path === "/goc-dao-ngoc" ||
+      path === "/lien-he" ||
+      /^\/du-an\/[^/]+$/.test(path)) &&
     !scrolled &&
     !open;
   const onHero = onDarkHero;
@@ -57,8 +63,7 @@ export function SiteHeader() {
             const external = "external" in item && item.external;
             const active =
               !external &&
-              (pathname === item.href ||
-                pathname.startsWith(`${item.href}/`));
+              (path === item.href || path.startsWith(`${item.href}/`));
             const className = cn(
               "text-sm tracking-wide transition-colors",
               onHero
@@ -133,7 +138,7 @@ export function SiteHeader() {
             const external = "external" in item && item.external;
             const className = cn(
               "rounded-md px-3 py-3 text-base",
-              !external && pathname === item.href
+              !external && path === item.href
                 ? "bg-mist text-jade"
                 : "text-ink/80",
             );
