@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function pageHref(basePath: string, page: number) {
-  return page <= 1 ? basePath : `${basePath}?page=${page}`;
+  const root = basePath.endsWith("/") ? basePath.slice(0, -1) : basePath;
+  return page <= 1 ? `${root}/` : `${root}/trang/${page}/`;
 }
 
 export function SitePagination({

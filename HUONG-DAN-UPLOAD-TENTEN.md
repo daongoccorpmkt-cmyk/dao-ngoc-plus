@@ -1,51 +1,35 @@
-# Hướng dẫn upload Đảo Ngọc Plus lên Tenten
+# Hướng dẫn upload Đảo Ngọc Plus lên Tenten (bản static)
 
-File zip đã build sẵn. Bạn chỉ cần upload và bật Node.js App.
+Hosting Tenten shared của bạn không chạy được Next.js 16 bằng Node app (lỗi GLIBC).  
+Vì vậy site được xuất thành **HTML tĩnh** — giao diện giữ nguyên.
 
-## Bước 1 — Upload
+## Bước 1 — Tắt Node app (quan trọng)
 
-1. Đăng nhập cPanel Tenten.
-2. Mở **File Manager**.
-3. Tạo thư mục mới, ví dụ: `dao-ngoc-plus` (có thể đặt trong `home` hoặc `public_html`).
-4. Upload file `dao-ngoc-plus-tenten.zip` vào thư mục đó.
-5. Chuột phải → **Extract** để giải nén.
+1. cPanel → **Setup Node.js App**
+2. Mở app `daongocplus.vn` → bấm **STOP APP**
+3. Có thể **Destroy/Remove** app Node sau (không bắt buộc ngay)
 
-Sau khi giải nén, trong thư mục phải thấy:
+## Bước 2 — Dọn Document Root
 
-- `server.js`
-- `package.json`
-- `.next/`
-- `public/`
+1. Domains → Manage `daongocplus.vn`
+2. Document Root trỏ tới thư mục bạn sẽ upload (vd `notejs.daongocplus.vn`)
+3. File Manager → vào thư mục đó → xóa các file Node cũ nếu còn:
+   - `server.js`, `package.json`, `node_modules`, `.next`, `stderr.log`…
 
-## Bước 2 — Setup Node.js App
+## Bước 3 — Upload zip static
 
-1. cPanel → **Setup Node.js App** → **Create Application**
-2. Điền:
-   - **Node.js version:** 20.x (hoặc mới nhất đang hỗ trợ)
-   - **Application mode:** Production
-   - **Application root:** đường dẫn tới thư mục vừa giải nén (ví dụ `dao-ngoc-plus`)
-   - **Application URL:** chọn tên miền muốn gắn (vd `daongocplus.vn`)
-   - **Application startup file:** `server.js`
-3. Bấm **Create**.
+1. Upload `dao-ngoc-plus-static-tenten.zip`
+2. Extract
+3. Đảm bảo trong Document Root thấy:
+   - `index.html`
+   - thư mục `_next/`
+   - thư mục `du-an/`, `dich-vu/`, `gioi-thieu/`…
+   - `.htaccess`
 
-## Bước 3 — Cài package và chạy
+Nếu giải nén ra thêm 1 folder bọc ngoài, hãy **move toàn bộ nội dung** ra Document Root.
 
-1. Trong app vừa tạo, bấm **Run NPM Install**.
-2. Đợi xong.
-3. Bấm **Restart** / **Start**.
-4. Mở tên miền kiểm tra.
+## Bước 4 — Kiểm tra
 
-## Trỏ tên miền
+Mở `https://daongocplus.vn` (Ctrl+F5).
 
-- Domain mua ở Tenten: chọn domain đó ở **Application URL**.
-- Domain mua chỗ khác: trỏ nameserver/A record về hosting Tenten, rồi gắn domain vào app.
-
-## HTTPS
-
-cPanel → **SSL/TLS Status** → gắn Let’s Encrypt cho domain.
-
-## Lưu ý
-
-- Không cần upload `node_modules` (đã loại khỏi zip).
-- Không chạy lại `npm run build` trên hosting trừ khi bắt buộc (RAM có thể thiếu).
-- Nếu lỗi, Restart app sau khi Run NPM Install.
+Không cần Run NPM Install / Restart Node nữa.
