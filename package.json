@@ -6,7 +6,8 @@
     "dev": "next dev -p 3457 -H 127.0.0.1",
     "build": "next build",
     "start": "NODE_ENV=production node server.js",
-    "lint": "next lint"
+    "lint": "next lint",
+    "release": "npm run build && git add -A out .cpanel.yml && git status"
   },
   "dependencies": {
     "@radix-ui/react-label": "^2.1.17",

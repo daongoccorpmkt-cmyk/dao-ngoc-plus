@@ -15,7 +15,7 @@
 
 # next.js
 /.next/
-/out/
+# /out/ được commit để cPanel deploy static (host không build được Next)
 
 # production
 /build

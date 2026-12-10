@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Dao Ngoc Plus">
+  <g fill="currentColor" transform="translate(4,4)">
+    <path d="M56 2 L110 56 L56 110 L2 56 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M56 46 L90 80 L56 106 L22 80 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="38" y="32" width="12" height="36" rx="1.5"/>
+    <rect x="53" y="20" width="14" height="48" rx="1.5"/>
+    <rect x="70" y="36" width="12" height="32" rx="1.5"/>
+  </g>
+</svg>
