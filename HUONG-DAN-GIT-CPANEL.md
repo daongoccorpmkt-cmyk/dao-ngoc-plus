@@ -2,6 +2,8 @@
 
 Mục tiêu: trên Mac chỉ cần `build` + `push` là website tự cập nhật.
 
+![Setup 1 lan cPanel Git](docs/cpanel-git-setup-once.jpg)
+
 ## Sơ đồ
 
 ```
