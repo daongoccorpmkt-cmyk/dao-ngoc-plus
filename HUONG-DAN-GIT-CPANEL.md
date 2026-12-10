@@ -44,7 +44,7 @@ Trên Tenten, ô **Clone URL bắt buộc** — để trống thì nút **Create
 **Bỏ tick** ô **Create Another** (không bắt buộc).
 
 **Những gì KHÔNG làm:**
-- **Không** đặt Path trùng thư mục website (`nodejs.daongocplus.vn`, `public_html`, …).
+- **Không** đặt Path trùng thư mục website (`notejs.daongocplus.vn`, `public_html`, …).
 - **Không** để trống Clone URL.
 
 ### Bước 5 — Create
@@ -118,7 +118,7 @@ https://daongocplus.vn/git/dao-ngoc-plus.git
 4. Không cần cấu hình thêm: khi Mac `git push cpanel`, file `.cpanel.yml` trong repo sẽ tự copy thư mục `out/` vào:
 
 ```text
-/home/sr079whciq1f/nodejs.daongocplus.vn/
+/home/sr079whciq1f/notejs.daongocplus.vn/
 ```
 
 **Xong A3 khi:** bạn đã thấy được tab Deploy / nút Deploy HEAD Commit.

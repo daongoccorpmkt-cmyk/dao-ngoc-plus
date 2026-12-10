@@ -12,7 +12,7 @@ Vì vậy site được xuất thành **HTML tĩnh** — giao diện giữ nguy�
 ## Bước 2 — Dọn Document Root
 
 1. Domains → Manage `daongocplus.vn`
-2. Document Root trỏ tới thư mục bạn sẽ upload (vd `nodejs.daongocplus.vn`)
+2. Document Root trỏ tới thư mục bạn sẽ upload (vd `notejs.daongocplus.vn`)
 3. File Manager → vào thư mục đó → xóa các file Node cũ nếu còn:
    - `server.js`, `package.json`, `node_modules`, `.next`, `stderr.log`…
 

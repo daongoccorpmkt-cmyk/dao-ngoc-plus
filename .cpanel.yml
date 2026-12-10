@@ -1,6 +1,6 @@
 ---
 deployment:
   tasks:
-    # Document Root thật: nodejs.daongocplus.vn (không phải notejs)
-    - /bin/mkdir -p /home/sr079whciq1f/nodejs.daongocplus.vn
-    - /bin/cp -RF out/. /home/sr079whciq1f/nodejs.daongocplus.vn/
+    # Document Root đúng: notejs.daongocplus.vn
+    - /bin/mkdir -p /home/sr079whciq1f/notejs.daongocplus.vn
+    - /bin/cp -RF out/. /home/sr079whciq1f/notejs.daongocplus.vn/
