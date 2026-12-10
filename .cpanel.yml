@@ -1,6 +1,7 @@
 ---
 deployment:
   tasks:
-    # Document Root đúng: notejs.daongocplus.vn
-    - /bin/mkdir -p /home/sr079whciq1f/notejs.daongocplus.vn
-    - /bin/cp -RF out/. /home/sr079whciq1f/notejs.daongocplus.vn/
+    - export DEPLOYPATH=/home/sr079whciq1f/notejs.daongocplus.vn/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R /home/sr079whciq1f/repositories/dao-ngoc-plus/out/. $DEPLOYPATH
+    - /bin/touch $DEPLOYPATH/deploy-ok.txt
