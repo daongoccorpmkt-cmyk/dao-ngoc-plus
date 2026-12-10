@@ -45,33 +45,45 @@ export default async function InsightDetailPage({
   return (
     <>
       <article>
-        {/* Hero */}
-        <section className="relative overflow-hidden pt-28 md:pt-32">
-          <div className="shell max-w-4xl pb-10">
+        {/* Hero: ảnh bài làm nền mờ + overlay tối — menu chữ sáng đọc được trên mọi bài */}
+        <section className="relative min-h-[72svh] overflow-hidden pt-24 md:min-h-[78svh] md:pt-28">
+          <div className="absolute inset-0" aria-hidden>
+            <Image
+              src={article.image}
+              alt=""
+              fill
+              priority
+              className="scale-110 object-cover blur-xl"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/65 to-ink/85" />
+          </div>
+
+          <div className="shell relative flex min-h-[calc(72svh-6rem)] flex-col justify-end pb-10 pt-16 text-foam md:min-h-[calc(78svh-7rem)] md:pb-14">
             <Link
               href="/goc-dao-ngoc"
-              className="inline-flex text-sm text-ink/55 transition hover:text-jade"
+              className="mb-8 inline-flex w-fit items-center gap-2 rounded-full border border-foam/25 bg-ink/25 px-4 py-2 text-sm text-foam/85 backdrop-blur-sm transition hover:bg-ink/40"
             >
               ← Góc Đảo Ngọc
             </Link>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-jade/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-jade">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-foam/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-foam/90 backdrop-blur-sm">
                 {article.category}
               </span>
-              <span className="text-sm text-ink/45">{site.name}</span>
+              <span className="text-sm text-foam/60">{site.name}</span>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl leading-tight md:text-5xl lg:text-6xl">
+            <h1 className="mt-5 max-w-4xl font-display text-4xl leading-[1.08] tracking-tight md:text-5xl lg:text-6xl">
               {article.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/65 md:text-xl">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foam/75 md:text-xl">
               {article.summary}
             </p>
           </div>
 
-          <div className="shell">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] md:aspect-[21/9]">
+          <div className="shell relative -mb-12 md:-mb-16">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] border border-foam/10 shadow-2xl md:aspect-[21/9]">
               <Image
                 src={article.image}
                 alt={article.imageAlt ?? article.title}
@@ -85,7 +97,7 @@ export default async function InsightDetailPage({
         </section>
 
         {/* Body */}
-        <section className="section-space">
+        <section className="section-space pt-20 md:pt-28">
           <div className="shell">
             <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
               <aside className="hidden lg:block">
