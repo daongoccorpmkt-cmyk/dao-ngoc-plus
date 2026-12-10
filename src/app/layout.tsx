@@ -14,6 +14,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://daongocplus.vn"),
   title: {
     default: `${site.name} — Kiến trúc & Xây dựng`,
     template: `%s — ${site.name}`,
