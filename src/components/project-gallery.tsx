@@ -7,11 +7,15 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 export function ProjectGallery({
   title,
   images,
+  alts,
 }: {
   title: string;
   images: string[];
+  alts?: string[];
 }) {
   const [active, setActive] = useState<number | null>(null);
+  const altAt = (index: number) =>
+    alts?.[index]?.trim() || `${title} — ảnh ${index + 1}`;
 
   useEffect(() => {
     if (active === null) return;
@@ -57,7 +61,7 @@ export function ProjectGallery({
         >
           <Image
             src={hero}
-            alt={`${title} — ảnh 1`}
+            alt={altAt(0)}
             fill
             className="object-cover transition duration-700 group-hover:scale-105"
             sizes="(max-width:768px) 100vw, 66vw"
@@ -79,7 +83,7 @@ export function ProjectGallery({
             >
               <Image
                 src={src}
-                alt={`${title} — ảnh ${index + 2}`}
+                alt={altAt(index + 1)}
                 fill
                 className="object-cover transition duration-700 group-hover:scale-105"
                 sizes="(max-width:768px) 50vw, 33vw"
@@ -99,7 +103,7 @@ export function ProjectGallery({
           >
             <Image
               src={src}
-              alt={`${title} — ảnh ${index + 4}`}
+              alt={altAt(index + 3)}
               fill
               className="object-cover transition duration-700 group-hover:scale-105"
               sizes="(max-width:768px) 100vw, 33vw"
@@ -154,7 +158,7 @@ export function ProjectGallery({
             <div className="relative h-full max-h-[70vh] w-full max-w-5xl">
               <Image
                 src={images[active]}
-                alt={`${title} — ảnh ${active + 1}`}
+                alt={altAt(active)}
                 fill
                 className="object-contain"
                 sizes="90vw"

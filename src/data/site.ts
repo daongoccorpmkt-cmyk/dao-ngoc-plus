@@ -241,11 +241,60 @@ export type Project = {
   year: string;
   cover: string;
   gallery: string[];
+  /** Alt mô tả từng ảnh gallery (cùng thứ tự với gallery) */
+  imageAlts?: string[];
   excerpt: string;
   body: string[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "le-hoang-apartment",
+    title: "Lê Hoàng Apartment",
+    category: "Căn hộ, thiết kế nội thất",
+    location: "Đà Nẵng",
+    year: "2026",
+    cover: "/images/projects/le-hoang-apartment-cover.jpg",
+    gallery: [
+      "/images/projects/le-hoang-apartment-cover.jpg",
+      "/images/projects/le-hoang-apartment-mat-bang-3d.jpg",
+      "/images/projects/le-hoang-apartment-studio-tong-quan.jpg",
+      "/images/projects/le-hoang-apartment-phong-khach.jpg",
+      "/images/projects/le-hoang-apartment-bep-can-a3.jpg",
+      "/images/projects/le-hoang-apartment-khach-bep.jpg",
+      "/images/projects/le-hoang-apartment-bep-can-a1.jpg",
+      "/images/projects/le-hoang-apartment-phong-ngu-a2.jpg",
+      "/images/projects/le-hoang-apartment-phong-ngu-go.jpg",
+      "/images/projects/le-hoang-apartment-phong-tam.jpg",
+      "/images/projects/le-hoang-apartment-rooftop-pool.jpg",
+    ],
+    imageAlts: [
+      "Mặt tiền Lê Hoàng Apartment Đà Nẵng — kiến trúc boutique neoclassical của Đảo Ngọc Plus",
+      "Mặt bằng 3D tầng căn hộ Lê Hoàng Apartment Đà Nẵng với bố cục studio hiện đại",
+      "Nội thất studio Lê Hoàng Apartment — giường, bếp và sofa tông gỗ sáng xanh navy",
+      "Phòng khách – bàn ăn tối giản tại Lê Hoàng Apartment Đà Nẵng với sofa kem và ghế xanh",
+      "Bếp và bàn ăn căn hộ A3 Lê Hoàng Apartment — tủ gỗ sáng, tủ lạnh inox, ghế navy",
+      "Không gian khách – bếp studio Lê Hoàng Apartment với vách lam gỗ và TV treo tường",
+      "Bếp compact căn hộ A1 Lê Hoàng Apartment Đà Nẵng — tủ gỗ, vòi đen, kệ mở",
+      "Phòng ngủ căn hộ A2 Lê Hoàng Apartment — tủ mây tre, giường xám và ánh sáng tự nhiên",
+      "Phòng ngủ nền gỗ Lê Hoàng Apartment với giường platform và vách lam gắn TV",
+      "Phòng tắm terrazzo be Lê Hoàng Apartment — sen mưa đen và bàn đá nổi gỗ",
+      "Sân thượng hồ bơi Lê Hoàng Apartment Đà Nẵng — deck gỗ và không gian thư giãn",
+    ],
+    excerpt:
+      "Lê Hoàng Apartment là công trình căn hộ boutique tại Đà Nẵng — mặt tiền neoclassical thanh lịch kết hợp nội thất studio tối giản, tối ưu từng mét vuông và trải nghiệm sống tiện nghi.",
+    body: [
+      "Lê Hoàng Apartment được Đảo Ngọc Plus thiết kế – triển khai với định hướng căn hộ boutique: diện mạo kiến trúc chỉn chu từ mặt phố, bên trong là hệ không gian studio linh hoạt, dễ vận hành và phù hợp nhu cầu sống hoặc khai thác cho thuê tại Đà Nẵng.",
+      "1. Kiến trúc mặt tiền ấn tượng — Công trình nổi bật với lớp mặt tiền be ấm, hệ cửa kính khung đen và các chi tiết cong – sunburst mang hơi hướng neoclassical hiện đại. Ban công Juliet trồng xanh mềm hóa khối nhà, tạo cảm giác boutique giữa đô thị.",
+      "Tầng trệt dùng đá ốp chân tường và cửa vòm làm điểm nhấn lối vào. Phần mái có sân thượng mở, kết nối tầm nhìn và tiện ích ngoài trời cho cư dân.",
+      "2. Bố cục căn studio tối ưu công năng — Mỗi căn được tổ chức theo mô hình open-plan: ngủ, khách, bếp và bàn ăn liền mạch trên nền gỗ sáng. Gam trắng – gỗ – navy giúp không gian gọn, sáng và dễ phối nội thất.",
+      "Hệ tủ âm tường, bàn đa năng và vách lam gỗ phân vùng nhẹ — giữ sự riêng tư cho khu ngủ mà không làm hẹp tầm nhìn. Các căn A1, A2, A3 được chăm chi tiết bếp, phòng ngủ và vật liệu hoàn thiện đồng bộ.",
+      "3. Nội thất ấm, vật liệu gần gũi — Tủ mây tre, sàn gỗ, đá mặt bếp và vải nệm xanh navy tạo lớp cảm xúc ấm nhưng vẫn hiện đại. Phòng tắm dùng terrazzo be kết hợp sen mưa đen và bàn đá nổi gỗ — sạch sẽ, dễ bảo trì.",
+      "4. Tiện ích sân thượng hồ bơi — Sân thượng bố trí hồ bơi, deck gỗ, khu ngồi và cây xanh bao quanh, mở rộng trải nghiệm sống ngoài căn hộ và tăng giá trị tổng thể dự án.",
+      "Với Lê Hoàng Apartment, Đảo Ngọc Plus hướng đến một sản phẩm căn hộ hoàn chỉnh: đẹp từ mặt tiền, tiện nghi bên trong và có tiện ích chung đủ sức hút cho cả gia chủ lẫn nhà đầu tư tại Đà Nẵng.",
+      "ĐẢO NGỌC PLUS – Từ ý tưởng thiết kế đến công trình hoàn thiện, kiến tạo những không gian sống mang dấu ấn riêng.",
+    ],
+  },
   {
     slug: "to-hieu-apartment",
     title: "Tô Hiệu Apartment",

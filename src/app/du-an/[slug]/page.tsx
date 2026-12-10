@@ -43,7 +43,7 @@ export default async function ProjectDetailPage({
       <section className="relative min-h-[78svh] overflow-hidden pt-20 md:min-h-[88svh]">
         <Image
           src={project.cover}
-          alt={project.title}
+          alt={project.imageAlts?.[0] ?? project.title}
           fill
           priority
           className="object-cover"
@@ -151,7 +151,11 @@ export default async function ProjectDetailPage({
       {/* Gallery */}
       <section className="pb-8 md:pb-12">
         <div className="shell">
-          <ProjectGallery title={project.title} images={project.gallery} />
+          <ProjectGallery
+            title={project.title}
+            images={project.gallery}
+            alts={project.imageAlts}
+          />
         </div>
       </section>
 
