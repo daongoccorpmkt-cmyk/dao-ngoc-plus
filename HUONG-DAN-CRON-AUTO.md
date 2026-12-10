@@ -22,13 +22,20 @@ Sau bước này: mình đẩy GitHub → trong vòng ~1 phút website tự cậ
 1. Mục **Add New Cron Job**
 2. **Common Settings:** chọn **Once Per Minute** (`* * * * *`)  
    (hoặc Every 5 Minutes nếu muốn nhẹ hơn)
-3. Ô **Command** — dán **nguyên dòng** sau:
+3. Nếu đã thêm Cron cũ → bấm **Delete** dòng đó trước.
+4. Ô **Command** — dán **nguyên dòng** sau (có ghi log):
 
 ```bash
-cd /home/sr079whciq1f/repositories/dao-ngoc-plus && /usr/bin/git fetch origin && /usr/bin/git reset --hard origin/main && /bin/cp -RF out/. /home/sr079whciq1f/notejs.daongocplus.vn/
+/bin/bash -lc 'cd /home/sr079whciq1f/repositories/dao-ngoc-plus && (command -v git || true) && git fetch origin && git reset --hard origin/main && cp -RF out/. /home/sr079whciq1f/notejs.daongocplus.vn/ && date -u > /home/sr079whciq1f/notejs.daongocplus.vn/cron-ok.txt' >> /home/sr079whciq1f/cron-dao-ngoc.log 2>&1
 ```
 
-4. Bấm **Add New Cron Job**
+5. Bấm **Add New Cron Job**
+
+### Kiểm tra log (sau 1–2 phút)
+
+File Manager → vào `/home/sr079whciq1f/` → mở file **`cron-dao-ngoc.log`**  
+- Có chữ lỗi (denied / not found / git) → gửi mình ảnh  
+- Không có file log → Cron chưa chạy / lệnh chưa lưu đúng
 
 ---
 
