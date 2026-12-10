@@ -405,7 +405,58 @@ export const projects: Project[] = [
   },
 ];
 
-export const insights = [
+export type Insight = {
+  slug: string;
+  category: string;
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt?: string;
+  /** Ảnh chèn sau đoạn body theo chỉ số (0-based) */
+  inlineImages?: { after: number; src: string; alt: string }[];
+  body: string[];
+};
+
+export const insights: Insight[] = [
+  {
+    slug: "cong-ty-xay-dung-uy-tin-tai-da-nang",
+    category: "Góc chuyên môn",
+    title:
+      "Công Ty Xây Dựng Uy Tín Tại Đà Nẵng: Tiêu Chí Chọn Đúng Nhà Thầu 2026",
+    summary:
+      "Hướng dẫn chọn công ty xây dựng uy tín tại Đà Nẵng: kiểm tra pháp lý, công trình thực tế, dự toán minh bạch, giám sát và bảo hành — cùng checklist để tránh rủi ro khi xây nhà.",
+    image: "/images/insights/cong-ty-xay-dung-uy-tin-da-nang-hero.jpg",
+    imageAlt:
+      "Công trình nhà phố đang hoàn thiện tại Đà Nẵng — minh họa chọn công ty xây dựng uy tín",
+    inlineImages: [
+      {
+        after: 3,
+        src: "/images/insights/tu-van-xay-dung-da-nang.jpg",
+        alt: "Tư vấn thiết kế và dự toán xây nhà với công ty xây dựng uy tín tại Đà Nẵng",
+      },
+      {
+        after: 8,
+        src: "/images/insights/thi-cong-cong-trinh-da-nang.jpg",
+        alt: "Giám sát thi công công trình tại Đà Nẵng — kiểm soát chất lượng nhà thầu uy tín",
+      },
+    ],
+    body: [
+      "Tìm công ty xây dựng uy tín tại Đà Nẵng không chỉ là tìm đơn vị “có thợ”. Đó là chọn đối tác chịu trách nhiệm xuyên suốt chất lượng, tiến độ, ngân sách và an toàn pháp lý của ngôi nhà bạn sẽ sống nhiều năm.",
+      "Thị trường xây dựng Đà Nẵng đa dạng: từ nhà thầu phần thô, đơn vị hoàn thiện đến mô hình thiết kế – thi công trọn gói. Bài viết này giúp bạn nhận diện công ty xây dựng uy tín tại Đà Nẵng bằng tiêu chí cụ thể, checklist thực tế và những lỗi thường gặp khi chọn nhà thầu.",
+      "Từ khóa liên quan nên soi khi so sánh đơn vị: công ty xây dựng Đà Nẵng, nhà thầu xây dựng uy tín, xây nhà trọn gói Đà Nẵng, thiết kế thi công trọn gói, giám sát công trình.",
+      "1. Vì sao cần chọn công ty xây dựng uy tín tại Đà Nẵng? — Khí hậu miền Trung (nắng, mưa, mặn gió biển) đòi hỏi vật liệu và chi tiết kỹ thuật phù hợp. Nhà thầu kém kinh nghiệm địa phương dễ phát sinh thấm dột, ăn mòn, nứt kết cấu hoặc đội vốn giữa chừng. Một công ty xây dựng uy tín tại Đà Nẵng hiểu điều kiện công trường, quy hoạch và thói quen nghiệm thu của gia chủ trong khu vực.",
+      "2. Kiểm tra pháp lý và hồ sơ năng lực trước khi tin lời quảng cáo — Yêu cầu xem Giấy phép kinh doanh, mã số thuế, hồ sơ năng lực (nhân sự chủ chốt, máy móc, đối tác vật liệu) và danh mục công trình đã bàn giao. Đơn vị uy tín sẵn sàng cung cấp thông tin, không né tránh khi bạn hỏi sâu về phạm vi dịch vụ xây dựng Đà Nẵng họ thực nhận.",
+      "3. Xem công trình thực tế — không chỉ ảnh trên mạng — Hãy đến công trình đang thi công hoặc nhà đã bàn giao. Quan sát độ thẳng tường, mạch gạch, chống thấm vệ sinh – ban công, hệ khung cửa, và cách đội ngũ ứng xử trên hiện trường. Công ty xây dựng uy tín tại Đà Nẵng thường chủ động mời bạn đi thực tế thay vì chỉ gửi catalogue.",
+      "4. Dự toán phải tách hạng mục, không “trọn gói mơ hồ” — Báo giá rõ phần thô, hoàn thiện, điện nước, kỹ thuật (nếu có), vật liệu chính và điều kiện phát sinh. So sánh ít nhất 2–3 phương án cùng tiêu chuẩn vật liệu. Nhà thầu uy tín giải thích được vì sao đơn giá cao/thấp, không ép ký nhanh bằng mức giá “rẻ bất thường”.",
+      "5. Quy trình giám sát và đầu mối chịu trách nhiệm — Hỏi rõ: ai điều phối tiến độ hàng tuần? Ai nghiệm thu từng giai đoạn? Báo cáo ảnh/video có định kỳ không? Mô hình một đầu mối (thiết kế – thi công) giúp giảm lệch bản vẽ và thực tế — điểm nhiều gia chủ đánh giá cao khi tìm công ty xây dựng uy tín tại Đà Nẵng theo hướng trọn gói.",
+      "6. Hợp đồng chi tiết: phạm vi – tiến độ – thanh toán – bảo hành — Ghi rõ khối lượng công việc, lịch thanh toán theo mốc nghiệm thu, trách nhiệm bảo hành kết cấu và hoàn thiện, cách xử lý phát sinh. Tránh hợp đồng chỉ vài trang chung chung. Công ty xây dựng uy tín chấp nhận điều khoản rõ ràng vì họ tự tin vào quy trình.",
+      "7. Checklist nhanh trước khi chọn nhà thầu xây dựng Đà Nẵng — (1) Có pháp lý và công trình tham chiếu? (2) Đã xem hiện trường thật? (3) Dự toán tách hạng mục? (4) Có timeline và người phụ trách tên tuổi? (5) Bảo hành viết trong hợp đồng? (6) Thái độ tư vấn có giải thích kỹ thuật thay vì chỉ chốt giá?",
+      "8. Dấu hiệu cần thận trọng — Ép cọc giữ chỗ lớn; báo giá thấp hơn thị trường rõ rệt nhưng không chỉ rõ vật liệu; không cho xem công trình; đổi người phụ trách liên tục; hứa “xong nhanh – rẻ – đẹp tuyệt đối” mà thiếu hồ sơ. Những tín hiệu này thường đi cùng rủi ro khi làm việc với đơn vị kém uy tín.",
+      "9. Đảo Ngọc Plus đồng hành như thế nào? — Đảo Ngọc Plus là đơn vị thiết kế & xây dựng tại Đà Nẵng, làm việc theo hướng minh bạch dự toán, một đầu mối chịu trách nhiệm và hoàn thiện có kiểm soát. Bạn có thể xem danh mục dự án thực tế trên website, trao đổi nhu cầu đất/nhà ở và nhận định hướng giải pháp trước khi quyết định.",
+      "Nếu bạn đang tìm công ty xây dựng uy tín tại Đà Nẵng cho nhà phố, villa hoặc căn hộ, hãy bắt đầu bằng cuộc tư vấn ngắn: mang theo thông tin lô đất, nhu cầu sử dụng và ngân sách dự kiến. Đội ngũ sẽ giúp bạn khoanh vùng hạng mục ưu tiên để tránh phát sinh không cần thiết.",
+      "Kết luận: Công ty xây dựng uy tín tại Đà Nẵng là đơn vị chứng minh được pháp lý, công trình thực tế, dự toán rõ và quy trình giám sát – bảo hành viết thành văn. Dùng checklist trong bài để so sánh khách quan; ưu tiên nhà thầu sẵn sàng giải thích kỹ thuật và đưa bạn đi xem hiện trường trước khi ký hợp đồng.",
+    ],
+  },
   {
     slug: "kinh-nghiem-lua-chon-cong-ty-xay-dung",
     category: "Góc chuyên môn",

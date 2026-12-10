@@ -20,6 +20,16 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.summary,
+    openGraph: {
+      title: article.title,
+      description: article.summary,
+      images: [{ url: article.image, alt: article.imageAlt ?? article.title }],
+      type: "article",
+      locale: "vi_VN",
+    },
+    alternates: {
+      canonical: `/goc-dao-ngoc/${article.slug}`,
+    },
   };
 }
 
@@ -64,7 +74,7 @@ export default async function InsightDetailPage({
             <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] md:aspect-[21/9]">
               <Image
                 src={article.image}
-                alt={article.title}
+                alt={article.imageAlt ?? article.title}
                 fill
                 priority
                 className="object-cover"
@@ -106,17 +116,30 @@ export default async function InsightDetailPage({
               <div className="space-y-6 text-[1.08rem] leading-[1.9] text-ink/75">
                 {article.body.map((paragraph, index) => {
                   const isNumbered = /^\d+\.\s/.test(paragraph);
-                  if (isNumbered) {
-                    return (
-                      <p
-                        key={paragraph.slice(0, 48)}
-                        className="rounded-2xl bg-mist/50 px-5 py-4 text-ink/80"
-                      >
-                        {paragraph}
+                  const isHeadingSplit = isNumbered && paragraph.includes(" — ");
+                  const inline = article.inlineImages?.filter(
+                    (img) => img.after === index
+                  );
+                  const block = isHeadingSplit ? (
+                    <div
+                      key={paragraph.slice(0, 48)}
+                      className="rounded-2xl bg-mist/50 px-5 py-4 text-ink/80"
+                    >
+                      <h2 className="font-display text-xl text-ink md:text-2xl">
+                        {paragraph.split(" — ")[0]}
+                      </h2>
+                      <p className="mt-3">
+                        {paragraph.split(" — ").slice(1).join(" — ")}
                       </p>
-                    );
-                  }
-                  return (
+                    </div>
+                  ) : isNumbered ? (
+                    <p
+                      key={paragraph.slice(0, 48)}
+                      className="rounded-2xl bg-mist/50 px-5 py-4 text-ink/80"
+                    >
+                      {paragraph}
+                    </p>
+                  ) : (
                     <p
                       key={paragraph.slice(0, 48)}
                       className={
@@ -127,6 +150,33 @@ export default async function InsightDetailPage({
                     >
                       {paragraph}
                     </p>
+                  );
+
+                  if (!inline?.length) return block;
+
+                  return (
+                    <div key={paragraph.slice(0, 48)} className="space-y-6">
+                      {block}
+                      {inline.map((img) => (
+                        <figure
+                          key={img.src}
+                          className="overflow-hidden rounded-[1.25rem]"
+                        >
+                          <div className="relative aspect-[16/9]">
+                            <Image
+                              src={img.src}
+                              alt={img.alt}
+                              fill
+                              className="object-cover"
+                              sizes="(max-width:1024px) 100vw, 720px"
+                            />
+                          </div>
+                          <figcaption className="mt-2 text-sm text-ink/45">
+                            {img.alt}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
                   );
                 })}
 
