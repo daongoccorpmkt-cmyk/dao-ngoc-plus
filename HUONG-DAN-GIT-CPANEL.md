@@ -29,27 +29,51 @@ Làm lần lượt **A1 → A2 → A3**. Không cần làm webhook.
 1. Trong trang Git Version Control, nhìn góc phải / phía trên.
 2. Bấm nút **Create** (hoặc **Create Repository**).
 
-### Bước 4 — Điền form (chỉ 2 ô này)
+### Bước 4 — Điền form (3 ô)
+
+Trên Tenten, ô **Clone URL bắt buộc** — để trống thì nút **Create** sẽ xám, không bấm được. Đó là đúng, không phải lỗi máy.
 
 ![Form tạo repo](docs/cpanel-a1-create-repo.jpg)
 
-Điền **y hệt** như sau:
+| Ô trên form | Điền gì |
+|---|---|
+| **Clone URL** | URL GitHub của project (xem mục **A0** bên dưới) — phải bắt đầu bằng `https://` |
+| **Repository Path** | `repositories/dao-ngoc-plus` (phần sau `/home/sr079whciq1f/` — bạn đã đúng) |
+| **Repository Name** | `dao-ngoc-plus` (đã đúng) |
 
-| Ô trên form | Gõ gì | Ghi chú |
-|---|---|---|
-| **Repository Name** | `dao-ngoc-plus` | Tên hiển thị |
-| **Repository Path** | `repositories/dao-ngoc-plus` | Thư mục chứa Git trên server |
+**Bỏ tick** ô **Create Another** (không bắt buộc).
 
 **Những gì KHÔNG làm:**
 - **Không** đặt Path trùng thư mục website (`notejs.daongocplus.vn`, `public_html`, …).
-- **Không** cần Clone URL từ ngoài (đây là tạo repo trống trên cPanel).
-- Nếu form có ô **Clone URL** và bắt buộc: chọn kiểu **Create a new repository** / tạo mới (không clone từ GitHub).
+- **Không** để trống Clone URL.
 
 ### Bước 5 — Create
-1. Bấm nút **Create**.
-2. Đợi vài giây đến khi thấy repo `dao-ngoc-plus` xuất hiện trong danh sách.
+1. Khi Clone URL đã có `https://...` và hết ô đỏ → nút **Create** sáng lên.
+2. Bấm **Create**.
+3. Đợi vài giây đến khi thấy repo `dao-ngoc-plus` trong danh sách.
 
 **Xong A1 khi:** trong danh sách Git có dòng `dao-ngoc-plus`.
+
+---
+
+## A0. Lấy Clone URL (bắt buộc trước A1) — dùng GitHub
+
+cPanel **không cho tạo repo trống**. Phải clone từ một Git ở ngoài. Origin/Cursor thường private nên **cách dễ nhất là GitHub miễn phí**:
+
+1. Vào https://github.com → đăng nhập / đăng ký.
+2. Bấm **New repository**.
+3. **Repository name:** `dao-ngoc-plus`
+4. Chọn **Public** (để cPanel clone không cần mật khẩu).
+5. **Không** tick Add README (để trống cũng được).
+6. Bấm **Create repository**.
+7. Copy URL dạng:
+   ```text
+   https://github.com/TEN_GITHUB_CUA_BAN/dao-ngoc-plus.git
+   ```
+8. Quay lại form cPanel → dán URL đó vào ô **Clone URL**.
+9. Path / Name giữ như trên → bấm **Create**.
+
+> Sau khi tạo xong trên cPanel, trên Mac sẽ `git remote add github ...` và `git push github main` (mình hướng dẫn tiếp ở Phần B).
 
 ---
 
