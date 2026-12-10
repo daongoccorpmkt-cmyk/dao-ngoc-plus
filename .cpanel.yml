@@ -1,10 +1,6 @@
 ---
 deployment:
   tasks:
-    # Document Root của daongocplus.vn
-    - export DEPLOYPATH=/home/sr079whciq1f/notejs.daongocplus.vn/
-    - /bin/mkdir -p $DEPLOYPATH
-    # Xóa nội dung cũ (giữ .well-known nếu có SSL)
-    - /bin/bash -c 'shopt -s dotglob nullglob; for f in "$DEPLOYPATH"*; do case "$f" in *"/.well-known") ;; *) /bin/rm -rf "$f" ;; esac; done'
-    # Copy bản static đã build
-    - /bin/cp -RF out/. $DEPLOYPATH
+    # Copy static site into Document Root (absolute paths — tránh lỗi shell tách lệnh)
+    - /bin/mkdir -p /home/sr079whciq1f/notejs.daongocplus.vn
+    - /bin/cp -RF out/. /home/sr079whciq1f/notejs.daongocplus.vn/
