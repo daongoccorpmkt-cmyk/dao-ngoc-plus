@@ -218,6 +218,17 @@ export function SiteFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-3 border-t border-foam/10 py-6 text-xs text-foam/45 sm:flex-row sm:items-center sm:justify-between">
           <span>{site.copyright}</span>
+          <span className="sm:text-center">
+            Designed by{" "}
+            <a
+              href="https://www.facebook.com/xe.cuteen/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foam/70 underline-offset-2 transition hover:text-foam hover:underline"
+            >
+              Sinh Doãn Lê
+            </a>
+          </span>
           <span className="sm:text-right">{site.footerNote}</span>
         </div>
       </div>
