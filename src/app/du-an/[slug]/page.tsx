@@ -18,9 +18,26 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Dự án" };
+  const title = project.seoTitle ?? project.title;
+  const description = project.seoDescription ?? project.excerpt;
   return {
-    title: project.title,
-    description: project.excerpt,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      images: [
+        {
+          url: project.cover,
+          alt: project.imageAlts?.[0] ?? project.title,
+        },
+      ],
+      type: "article",
+      locale: "vi_VN",
+    },
+    alternates: {
+      canonical: `/du-an/${project.slug}/`,
+    },
   };
 }
 
@@ -49,7 +66,8 @@ export default async function ProjectDetailPage({
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/70" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/70 to-transparent" />
 
         <div className="shell relative flex min-h-[calc(78svh-5rem)] flex-col justify-end pb-12 pt-24 text-foam md:min-h-[calc(88svh-5rem)] md:pb-16">
           <Link

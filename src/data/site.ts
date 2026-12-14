@@ -245,9 +245,54 @@ export type Project = {
   imageAlts?: string[];
   excerpt: string;
   body: string[];
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "biet-thu-marina",
+    title: "Biệt thự Marina",
+    category: "Villa, biệt thự",
+    location: "Đà Nẵng",
+    year: "2026",
+    cover: "/images/projects/biet-thu-marina-cover.jpg",
+    gallery: [
+      "/images/projects/biet-thu-marina-cover.jpg",
+      "/images/projects/biet-thu-marina-phong-ngu-go.jpg",
+      "/images/projects/biet-thu-marina-san-vuon.jpg",
+      "/images/projects/biet-thu-marina-phong-lam-viec.jpg",
+      "/images/projects/biet-thu-marina-phong-ngu-master.jpg",
+      "/images/projects/biet-thu-marina-phong-ngu-ban-cong.jpg",
+      "/images/projects/biet-thu-marina-phong-ngu-tranh.jpg",
+      "/images/projects/biet-thu-marina-phong-tam.jpg",
+    ],
+    imageAlts: [
+      "Nội thất biệt thự Marina Đà Nẵng — phòng ngủ master có lò sưởi và ghế thư giãn, thiết kế Đảo Ngọc Plus",
+      "Phòng ngủ biệt thự Marina với vách gỗ sáng, bàn trang điểm đá và khu làm việc liền kề",
+      "Sân vườn biệt thự Marina — sàn gỗ, ghế mây và tiểu cảnh cây xanh nhìn vào phòng khách",
+      "Phòng làm việc biệt thự Marina với kệ trưng bày, bàn gỗ và ghế công thái học",
+      "Phòng ngủ master biệt thự Marina tông kem, đầu giường bọc nỉ và đèn bàn thủy tinh",
+      "Phòng ngủ biệt thự Marina mở ra ban công kính, tường gỗ và đèn thả đồng",
+      "Phòng ngủ biệt thự Marina với tranh mosaic, lò sưởi kính và ghế mây cạnh cửa sổ",
+      "Phòng tắm biệt thự Marina đá xám, bồn tắm độc lập và vách kính sen đứng",
+    ],
+    seoTitle: "Biệt thự Marina Đà Nẵng — Thiết kế nội thất villa",
+    seoDescription:
+      "Biệt thự Marina tại Đà Nẵng do Đảo Ngọc Plus thiết kế nội thất: phòng ngủ master, sân vườn, phòng làm việc và phòng tắm đá. Xem hình ảnh và giải pháp không gian.",
+    excerpt:
+      "Biệt thự Marina là công trình villa tại Đà Nẵng, nơi nội thất hiện đại gặp vật liệu ấm — gỗ, đá và ánh sáng gián tiếp — để tạo không gian nghỉ ngơi riêng tư, sang và dễ sống.",
+    body: [
+      "Biệt thự Marina được Đảo Ngọc Plus thiết kế nội thất theo hướng villa hiện đại: đường nét gọn, vật liệu thật và từng phòng có công năng rõ. Từ phòng ngủ master đến sân vườn, không gian ưu tiên sự yên tĩnh, ánh sáng dịu và cảm giác ở lâu dài tại Đà Nẵng.",
+      "1. Phòng ngủ master là trung tâm nghỉ ngơi — Các phòng ngủ dùng đầu giường bọc nỉ, chăn ga tông kem – nâu và đèn bàn thủy tinh. Vách gỗ sáng kết hợp đá tối tạo chiều sâu mà vẫn giữ sự ấm. Một số phòng bố trí lò sưởi âm tường và ghế thư giãn, biến góc ngủ thành nơi đọc sách và nghỉ ngơi buổi tối.",
+      "Phòng mở ra ban công kính đón ánh sáng tự nhiên, rèm voan và rèm dày giúp điều tiết nắng miền Trung. Tủ và bàn trang điểm được bố trí gọn để lối đi thông thoáng.",
+      "2. Sân vườn nối nội thất với thiên nhiên — Sân lát gỗ, ghế mây và tiểu cảnh đá – cây xanh tạo khoảng nghỉ ngoài trời. Cửa kính lớn nhìn thẳng vào phòng khách, giúp villa thoáng và gắn với vườn trong sinh hoạt hằng ngày.",
+      "3. Phòng làm việc riêng, đủ sáng và tập trung — Phòng làm việc tách khỏi khu ngủ, với kệ trưng bày có đèn, bàn gỗ và ghế công thái học. Mảng tường gỗ và tượng trang trí giữ không khí trang trọng nhưng không nặng nề — phù hợp làm việc tại nhà trong biệt thự.",
+      "4. Phòng tắm đá, sạch và dễ bảo trì — Phòng tắm dùng đá xám vân lớn, bồn tắm độc lập và khu sen đứng sau vách kính. Ánh sáng âm trần và cửa sổ có rèm giữ sự riêng tư, đồng thời đủ sáng cho sinh hoạt.",
+      "Với Biệt thự Marina, Đảo Ngọc Plus hướng đến thiết kế nội thất biệt thự vừa thẩm mỹ vừa dùng được mỗi ngày: phòng ngủ ấm, sân vườn thoáng, góc làm việc yên và phòng tắm hoàn thiện chỉn chu.",
+      "ĐẢO NGỌC PLUS – Từ ý tưởng thiết kế đến công trình hoàn thiện, kiến tạo những không gian sống mang dấu ấn riêng.",
+    ],
+  },
   {
     slug: "le-hoang-apartment",
     title: "Lê Hoàng Apartment",
