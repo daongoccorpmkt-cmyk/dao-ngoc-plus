@@ -20,6 +20,10 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description: site.description,
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
