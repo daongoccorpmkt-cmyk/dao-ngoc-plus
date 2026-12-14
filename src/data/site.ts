@@ -464,6 +464,53 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "thiet-ke-noi-that-nha-pho-da-nang",
+    category: "Góc chuyên môn",
+    title:
+      "Thiết Kế Nội Thất Nhà Phố Đà Nẵng Theo Từng Không Gian",
+    summary:
+      "Gợi ý thiết kế nội thất nhà phố Đà Nẵng theo từng không gian: phòng khách, bếp, phòng ngủ, phòng tắm và khoảng lấy sáng — tối ưu công năng cho nhà ống.",
+    image: "/images/insights/thiet-ke-noi-that-nha-pho-da-nang.jpg",
+    imageAlt:
+      "Phòng khách nhà phố hiện đại tại Đà Nẵng với gỗ sáng, sofa kem và ánh sáng tự nhiên",
+    inlineImages: [
+      {
+        after: 3,
+        src: "/images/insights/noi-that-phong-khach-nha-pho.jpg",
+        alt: "Không gian khách liền bếp nhà phố — bàn ăn gỗ và ánh sáng từ khoảng mở",
+      },
+      {
+        after: 5,
+        src: "/images/insights/noi-that-bep-nha-pho-da-nang.jpg",
+        alt: "Bếp nhà phố Đà Nẵng với tủ gỗ sáng, mặt đá và cửa sổ lấy sáng",
+      },
+      {
+        after: 7,
+        src: "/images/insights/noi-that-phong-ngu-nha-pho.jpg",
+        alt: "Phòng ngủ nhà phố có tủ âm tường, giường tông be và ánh sáng dịu",
+      },
+    ],
+    body: [
+      "Thiết kế nội thất nhà phố Đà Nẵng cần đi từ hình dạng nhà ống: mặt tiền hẹp, chiều sâu lớn, nhiều tầng và ánh sáng thường chỉ vào được từ trước, sau hoặc giếng trời. Nếu chỉ chọn đồ đẹp mà bỏ qua lối đi, chỗ để đồ và hướng nắng, không gian sẽ bí và nhanh xuống cấp trong khí hậu ẩm nóng.",
+      "Bài viết này chia giải pháp theo từng không gian, để gia chủ hình dung rõ nên ưu tiên gì khi thiết kế nội thất nhà phố tại Đà Nẵng. Từ khóa liên quan gồm thiết kế nội thất Đà Nẵng, nội thất nhà ống, thiết kế nhà phố và bố trí công năng nhà ở.",
+      "Nguyên tắc chung: giữ trục đi lại thẳng, đưa tủ vào tường, dùng màu sáng để nhà hẹp trông rộng hơn, và chọn vật liệu dễ lau trong môi trường ẩm. Mỗi phòng nên có một việc chính, tránh nhồi nhiều chức năng vào cùng một góc.",
+      "1. Phòng khách và phòng ăn — Nên đặt liền nhau để tiết kiệm diện tích, nhưng vẫn phân vùng bằng thảm, đèn hoặc kệ thấp. Sofa gọn, bàn trà không chắn lối lên cầu thang. Bàn ăn dài vừa đủ số người thường dùng; ghế có thể xếp gọn khi không tiếp khách.",
+      "Ánh sáng phòng khách nên kết hợp đèn trần, đèn hắt và một điểm nhấn. Với nhà phố quay hướng nắng gắt, rèm hai lớp giúp dịu sáng mà vẫn giữ được gió.",
+      "2. Bếp và khu phụ — Bếp chữ I hoặc chữ L hợp với nhà ngang hẹp. Tủ trên sát trần để tăng chỗ chứa. Mặt bàn đá hoặc vật liệu ít thấm nước dễ vệ sinh hơn. Bồn rửa đặt gần cửa sổ hoặc gần trục thông gió để giảm mùi và hơi ẩm.",
+      "Khu giặt và kho nhỏ nên nằm cuối trục bếp, không cắt ngang lối đi chính. Ổ cắm, máy hút mùi và chỗ để tủ lạnh cần tính từ lúc thiết kế, tránh đục sửa sau khi hoàn thiện.",
+      "3. Phòng ngủ — Ưu tiên giường có lối đi hai bên nếu phòng đủ rộng; nếu hẹp, để một lối đi và dùng tủ âm tường. Đầu giường không nên chắn cửa sổ. Màu chăn ga trung tính giúp phòng nhỏ sáng hơn.",
+      "Phòng ngủ trẻ em nên có bàn học gần nguồn sáng tự nhiên và kệ thấp vừa tầm. Phòng ngủ master có thể thêm bàn trang điểm nhỏ, nhưng không nên làm hẹp lối mở tủ.",
+      "4. Phòng tắm — Nhà phố thường có phòng tắm nhỏ, nên dùng vách kính, lavabo gọn và tủ treo. Nền chống trơn, thoát nước tốt và thông gió là điều kiện cần ở Đà Nẵng. Gương lớn giúp phòng tắm sáng và trông rộng hơn.",
+      "Chống thấm phải làm trước khi ốp lát. Nội thất phòng tắm chỉ bền khi lớp chống thấm và độ dốc sàn đã đúng.",
+      "5. Cầu thang, hành lang và chỗ lấy sáng — Cầu thang là trục xương sống của nhà phố. Lan can thoáng, đèn bậc và khoảng trống dưới thang có thể thành tủ hoặc góc đọc sách. Giếng trời hoặc ô kính trên cao đưa sáng xuống các tầng giữa nhà.",
+      "Hành lang không nên đặt tủ đứng chắn lối. Đèn cảm biến hoặc đèn hắt chân tường giúp đi lại buổi tối an toàn.",
+      "6. Ban công và khoảng đệm — Ban công nhà phố Đà Nẵng chịu nắng và mưa nhiều. Nên chọn sàn chống thấm, cây chịu nắng và chỗ ngồi gọn. Cửa kính mở hết khổ giúp phòng phía trong thoáng hơn.",
+      "7. Checklist trước khi chốt thiết kế nội thất nhà phố — Đo đúng hiện trạng. Chốt số người ở và thói quen sinh hoạt. Xác định chỗ để xe, giày dép, đồ dùng theo mùa. Thống nhất vật liệu theo ngân sách. Xem phối cảnh từng phòng trước khi sản xuất nội thất.",
+      "Đảo Ngọc Plus thiết kế nội thất theo công năng từng phòng, đồng bộ với kiến trúc và điều kiện thi công thực tế tại Đà Nẵng. Nếu bạn đang chuẩn bị hoàn thiện nhà phố, hãy chuẩn bị mặt bằng, số tầng và nhu cầu từng thành viên để buổi trao đổi đi vào giải pháp cụ thể.",
+      "Kết luận: Thiết kế nội thất nhà phố Đà Nẵng hiệu quả khi từng không gian được giải đúng việc của nó — khách và ăn liền mạch, bếp đủ chứa, ngủ yên, tắm khô thoáng, và ánh sáng đi được vào giữa nhà. Làm theo từng phòng sẽ dễ kiểm soát chi phí hơn là chọn nội thất theo cảm tính.",
+    ],
+  },
+  {
     slug: "cong-ty-xay-dung-uy-tin-tai-da-nang",
     category: "Góc chuyên môn",
     title:
