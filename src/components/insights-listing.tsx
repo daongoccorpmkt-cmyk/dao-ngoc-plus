@@ -94,7 +94,7 @@ export function InsightsListing({ page }: { page: number }) {
                   <div className="relative aspect-[16/11] lg:aspect-auto lg:min-h-[380px]">
                     <Image
                       src={featured.image}
-                      alt={featured.title}
+                      alt={featured.imageAlt ?? featured.title}
                       fill
                       className="object-cover transition duration-[1s] ease-out group-hover:scale-[1.03]"
                       sizes="(max-width:1024px) 100vw, 55vw"
@@ -138,7 +138,7 @@ export function InsightsListing({ page }: { page: number }) {
                         <div className="relative aspect-[16/10] overflow-hidden">
                           <Image
                             src={article.image}
-                            alt={article.title}
+                            alt={article.imageAlt ?? article.title}
                             fill
                             className="object-cover transition duration-[1s] ease-out group-hover:scale-[1.04]"
                             sizes="(max-width:640px) 100vw, 50vw"

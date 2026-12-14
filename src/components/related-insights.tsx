@@ -33,7 +33,7 @@ export function RelatedInsights({ currentSlug }: { currentSlug: string }) {
               <div className="relative aspect-[16/10]">
                 <Image
                   src={article.image}
-                  alt={article.title}
+                  alt={article.imageAlt ?? article.title}
                   fill
                   className="object-cover transition duration-700 group-hover:scale-105"
                   sizes="(max-width:768px) 100vw, 50vw"

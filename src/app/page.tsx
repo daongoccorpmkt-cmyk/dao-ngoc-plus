@@ -128,8 +128,8 @@ export default function HomePage() {
                   </div>
                   <div className="relative hidden h-36 w-28 shrink-0 overflow-hidden rounded-2xl border-4 border-foam shadow-xl md:block lg:h-40 lg:w-32">
                     <Image
-                      src="/images/projects/yen-khe-cover.jpg"
-                      alt="Chi tiết công trình Villa Yên Khê"
+                      src="/images/projects/villa-yen-khe-2-da-nang.jpg"
+                      alt="Villa Yên Khê 2 tại Đà Nẵng, ảnh đại diện biệt thự hiện đại"
                       fill
                       className="object-cover"
                       sizes="128px"
@@ -296,7 +296,7 @@ export default function HomePage() {
             <div className="relative aspect-[16/10] md:aspect-[21/9]">
               <Image
                 src={featured.cover}
-                alt={featured.title}
+                alt={featured.imageAlts?.[0] ?? featured.title}
                 fill
                 className="object-cover transition duration-700 group-hover:scale-[1.03]"
                 sizes="100vw"

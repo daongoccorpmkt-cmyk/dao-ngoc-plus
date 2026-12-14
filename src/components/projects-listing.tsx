@@ -98,7 +98,7 @@ export function ProjectsListing({ page }: { page: number }) {
                     <div className="relative aspect-[5/4] overflow-hidden">
                       <Image
                         src={project.cover}
-                        alt={project.title}
+                        alt={project.imageAlts?.[0] ?? project.title}
                         fill
                         className="object-cover transition duration-[1s] ease-out group-hover:scale-[1.04]"
                         sizes="(max-width:640px) 100vw, 50vw"

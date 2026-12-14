@@ -116,7 +116,7 @@ export function InsightSlider({ articles = insights }: { articles?: Insight[] })
               <div className="relative aspect-[4/3] sm:aspect-auto sm:min-h-[180px]">
                 <Image
                   src={article.image}
-                  alt={article.title}
+                  alt={article.imageAlt ?? article.title}
                   fill
                   className="object-cover transition duration-700 group-hover:scale-105"
                   sizes="180px"

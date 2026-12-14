@@ -18,12 +18,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getInsight(slug);
   if (!article) return { title: "Góc Đảo Ngọc" };
+  const title = article.seoTitle ?? article.title;
+  const description = article.seoDescription ?? article.summary;
   return {
-    title: article.title,
-    description: article.summary,
+    title,
+    description,
     openGraph: {
-      title: article.title,
-      description: article.summary,
+      title,
+      description,
       images: [{ url: article.image, alt: article.imageAlt ?? article.title }],
       type: "article",
       locale: "vi_VN",
