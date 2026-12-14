@@ -5,9 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 import { processAssurances, services, site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Dịch vụ",
+  title: "Dịch vụ thiết kế kiến trúc, nội thất và thi công tại Đà Nẵng",
   description:
-    "Một đầu mối, một hành trình trọn vẹn — thiết kế kiến trúc, nội thất, thi công trọn gói và cải tạo công trình.",
+    "Dịch vụ của Đảo Ngọc Plus tại Đà Nẵng: thiết kế kiến trúc, thiết kế nội thất, thi công trọn gói và cải tạo công trình theo một đầu mối.",
+  alternates: { canonical: "/dich-vu/" },
 };
 
 export default function ServicesPage() {

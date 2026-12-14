@@ -11,9 +11,10 @@ import {
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Liên hệ",
+  title: "Liên hệ tư vấn thiết kế và xây dựng tại Đà Nẵng",
   description:
-    "Bắt đầu một cuộc trò chuyện. Hãy kể về dự án của bạn với Đảo Ngọc Plus.",
+    "Liên hệ Đảo Ngọc Plus tại 422 Đường 2/9, Đà Nẵng để tư vấn thiết kế kiến trúc, nội thất hoặc thi công trọn gói.",
+  alternates: { canonical: "/lien-he/" },
 };
 
 const socialIcons = {

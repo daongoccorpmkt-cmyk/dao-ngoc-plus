@@ -13,9 +13,10 @@ import {
 } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Giới thiệu",
+  title: "Giới thiệu công ty thiết kế xây dựng tại Đà Nẵng",
   description:
-    "Câu chuyện thương hiệu Đảo Ngọc Plus — sứ mệnh, tầm nhìn, giá trị cốt lõi, dịch vụ và lý do khách hàng tin chọn.",
+    "Đảo Ngọc Plus là đơn vị thiết kế kiến trúc, nội thất và thi công tại Đà Nẵng. Xem sứ mệnh, giá trị làm việc và cách đội ngũ đồng hành cùng gia chủ.",
+  alternates: { canonical: "/gioi-thieu/" },
 };
 
 export default function AboutPage() {

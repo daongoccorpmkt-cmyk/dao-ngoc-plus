@@ -5,9 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 import { processAssurances, processSteps, site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Quy trình",
+  title: "Quy trình thiết kế và thi công trọn gói",
   description:
-    "Rõ ràng trong từng bước, an tâm suốt hành trình — quy trình minh bạch của Đảo Ngọc Plus.",
+    "Quy trình làm việc của Đảo Ngọc Plus: lắng nghe nhu cầu, định hình thiết kế, triển khai hồ sơ và thi công có kiểm soát đến khi bàn giao.",
+  alternates: { canonical: "/quy-trinh/" },
 };
 
 export default function ProcessPage() {

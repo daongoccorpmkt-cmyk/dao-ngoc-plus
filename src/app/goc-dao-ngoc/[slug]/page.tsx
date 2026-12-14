@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { RelatedInsights } from "@/components/related-insights";
 import { getInsight, insights, site } from "@/data/site";
 
@@ -28,7 +29,7 @@ export async function generateMetadata({
       locale: "vi_VN",
     },
     alternates: {
-      canonical: `/goc-dao-ngoc/${article.slug}`,
+      canonical: `/goc-dao-ngoc/${article.slug}/`,
     },
   };
 }
@@ -42,8 +43,53 @@ export default async function InsightDetailPage({
   const article = getInsight(slug);
   if (!article) notFound();
 
+  const pageUrl = `https://daongocplus.vn/goc-dao-ngoc/${article.slug}/`;
+
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.summary,
+          image: `https://daongocplus.vn${article.image}`,
+          inLanguage: "vi-VN",
+          mainEntityOfPage: pageUrl,
+          author: { "@type": "Organization", name: site.name },
+          publisher: {
+            "@type": "Organization",
+            name: site.name,
+            url: "https://daongocplus.vn/",
+          },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Trang chủ",
+              item: "https://daongocplus.vn/",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Góc Đảo Ngọc",
+              item: "https://daongocplus.vn/goc-dao-ngoc/",
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: article.title,
+              item: pageUrl,
+            },
+          ],
+        }}
+      />
       <article>
         {/* Hero: ảnh bài làm nền mờ + overlay tối — menu chữ sáng đọc được trên mọi bài */}
         <section className="relative min-h-[72svh] overflow-hidden pt-24 md:min-h-[78svh] md:pt-28">
@@ -191,6 +237,30 @@ export default async function InsightDetailPage({
                     </div>
                   );
                 })}
+
+                <nav
+                  aria-label="Liên kết liên quan"
+                  className="rounded-[1.25rem] border border-ink/10 px-5 py-4 text-base"
+                >
+                  <p className="font-medium text-ink">Xem thêm tại Đảo Ngọc Plus</p>
+                  <ul className="mt-3 space-y-2">
+                    <li>
+                      <Link href="/dich-vu/" className="text-jade underline-offset-4 hover:underline">
+                        Dịch vụ thiết kế kiến trúc, nội thất và thi công tại Đà Nẵng
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/du-an/" className="text-jade underline-offset-4 hover:underline">
+                        Dự án đã thực hiện tại Đà Nẵng
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/lien-he/" className="text-jade underline-offset-4 hover:underline">
+                        Liên hệ tư vấn công trình
+                      </Link>
+                    </li>
+                  </ul>
+                </nav>
 
                 <div className="mt-12 flex flex-wrap items-center gap-4 rounded-[1.5rem] bg-jade-deep px-6 py-6 text-foam">
                   <div className="flex-1">

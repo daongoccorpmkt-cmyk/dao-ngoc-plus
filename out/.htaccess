@@ -5,6 +5,14 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
+  # One preferred address for search engines
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://daongocplus.vn%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.daongocplus\.vn$ [NC]
+  RewriteRule ^ https://daongocplus.vn%{REQUEST_URI} [R=301,L]
+
   # Keep existing files/folders
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
