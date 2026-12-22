@@ -573,6 +573,67 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "thiet-ke-nha-pho-da-nang",
+    category: "Góc chuyên môn",
+    title: "Thiết kế nhà phố Đà Nẵng: mặt bằng, lấy sáng và khí hậu",
+    seoTitle: "Thiết kế nhà phố Đà Nẵng",
+    summary:
+      "Thiết kế nhà phố Đà Nẵng cần chốt công năng, chia tầng, giếng trời và giải pháp chống nắng mưa trước khi thi công.",
+    seoDescription:
+      "Thiết kế nhà phố Đà Nẵng theo mặt bằng, chia tầng, lấy sáng, mặt tiền và chống thấm. Xem những việc gia chủ cần chốt trước khi làm hồ sơ thi công.",
+    image: "/images/insights/thiet-ke-nha-pho-da-nang.jpg",
+    imageAlt:
+      "Mặt tiền nhà phố hiện đại tại Đà Nẵng với đá sáng, lam gỗ và ban công cây xanh",
+    inlineImages: [
+      {
+        after: 7,
+        src: "/images/insights/ban-cong-lam-chan-nang-nha-pho-da-nang.jpg",
+        alt: "Ban công nhà phố có lam gỗ chắn nắng, lan can kính và chậu cây",
+      },
+      {
+        after: 9,
+        src: "/images/insights/gieng-troi-nha-pho-da-nang.jpg",
+        alt: "Giếng trời và cầu thang giữa nhà phố, ánh sáng đi xuống các tầng",
+      },
+      {
+        after: 11,
+        src: "/images/insights/tang-tret-nha-pho-ket-hop-kinh-doanh.jpg",
+        alt: "Tầng trệt nhà phố mở bằng cửa kính, phía trong có cầu thang lên các tầng ở",
+      },
+      {
+        after: 13,
+        src: "/images/insights/phong-khach-thiet-ke-nha-pho-da-nang.jpg",
+        alt: "Phòng khách nhà phố sáng, cửa kính mở ra ban công và nội thất gỗ sáng",
+      },
+      {
+        after: 15,
+        src: "/images/insights/san-thuong-nha-pho-da-nang.jpg",
+        alt: "Sân thượng nhà phố lát gạch sáng, có giàn che và bồn cây",
+      },
+    ],
+    body: [
+      "Thiết kế nhà phố Đà Nẵng phải bắt đầu từ lô đất thật. Mặt tiền thường hẹp, chiều sâu lớn, nhà xây sát hai bên, ánh sáng chủ yếu vào từ phía trước, phía sau hoặc khoảng mở giữa nhà. Nếu chỉ chọn mặt tiền đẹp mà chưa tính lối đi, chỗ để xe, giếng trời và hướng nắng, ngôi nhà sẽ bí, nóng và khó sửa sau khi đã đổ mái.",
+      "Bài này nói về phần kiến trúc: cách chốt nhu cầu, chia tầng, lấy sáng, xử lý mặt tiền và chuẩn bị hồ sơ. Phần bố trí đồ đạc trong từng phòng nằm ở bài thiết kế nội thất nhà phố Đà Nẵng. Một phương án tốt không cần nhiều chi tiết trang trí. Nhà cần đi lại thuận, từng tầng có việc rõ, và các hạng mục chịu nắng mưa miền Trung được tính từ lúc lên bản vẽ.",
+      "1. Chốt nhu cầu trước khi vẽ mặt bằng — Gia chủ nên ghi rõ số người ở, số phòng ngủ bắt buộc, nhu cầu để xe, và việc nhà chỉ để ở hay có kết hợp kinh doanh. Nhà ba người khác nhà có ông bà hoặc người làm việc tại nhà. Nếu chưa chốt các ý này, bản vẽ dễ phải sửa nhiều lần.",
+      "Nên mang theo kích thước lô đất, hướng nhà, số tầng dự kiến và ảnh hiện trạng. Kiến trúc sư cần biết chỗ nào bị che, chỗ nào nhìn ra đường, và lối vào đang nằm ở đâu. Ngân sách cũng nên được nói theo nhóm việc: phần thô, hoàn thiện, điện nước và nội thất. Giếng trời, thang máy hay mặt tiền nhiều kính đều làm thay đổi dự toán.",
+      "2. Chia tầng theo cách ở — Nhà phố thường dành tầng trệt cho khách, bếp và chỗ để xe. Các tầng trên là phòng ngủ. Sân thượng dùng để phơi hoặc ngồi ngoài trời. Cách chia này chỉ hợp lý khi từng tầng vẫn đủ sáng và lối thang không cắt ngang phòng chính.",
+      "Với nhà ngang khoảng 4 đến 6 mét, không nên nhồi quá nhiều phòng trên một tầng. Phòng ngủ cần chỗ mở tủ. Phòng tắm nên gần trục cấp thoát nước. Nếu có người lớn tuổi, nên tính một phòng ngủ ở tầng thấp, hoặc chuẩn bị sẵn vị trí thang máy dù chưa lắp ngay. Việc này khó làm thêm sau khi đã xây xong kết cấu.",
+      "3. Mặt tiền phải chịu nắng, mưa và gió — Mặt tiền vừa là diện mạo, vừa là lớp che cho bên trong. Đà Nẵng có nắng gắt và mưa lớn. Cửa kính giúp nhà sáng, nhưng hướng nắng gắt cần lam, ô văng hoặc ban công để giảm nóng. Lam chỉ hiệu quả khi đặt đúng hướng nắng.",
+      "Ban công nên có độ dốc thoát nước và chỗ đặt cục nóng điều hòa. Cây xanh làm mềm mặt đứng, nhưng chậu phải có đường thoát để không thấm sàn. Vật liệu mặt tiền nên dễ lau. Nhà nằm trong một dãy nên nhịp cửa sổ và cao độ tầng cần vừa với các nhà bên cạnh, đồng thời không làm phòng bên trong tối đi.",
+      "4. Giếng trời và cầu thang quyết định nhà có thoáng hay không — Nhà ống sâu thường thiếu sáng ở giữa. Giếng trời đặt gần cầu thang giúp ánh sáng và gió đi xuống các tầng. Giếng trời không cần thật lớn, nhưng phải đủ để tầng giữa không tối vào ban ngày. Nếu che kín bằng mái đặc, lợi ích lấy sáng sẽ mất.",
+      "Cầu thang là trục đi lại của cả nhà. Bậc thang cần đều, chiếu nghỉ đủ rộng, lan can an toàn cho trẻ nhỏ. Khoảng dưới thang có thể làm tủ, nhưng không nên thành góc ẩm. Cửa sổ bên hông thường bị hạn chế khi nhà sát tường, nên phòng giữa nhà cần mở về phía giếng trời. Bếp và phòng tắm cần thông gió riêng để hơi ẩm không đọng lại.",
+      "5. Tầng trệt cần tách lối ở nếu có kinh doanh — Nhiều nhà phố vừa ở vừa bán hàng. Tầng trệt khi đó cần lối vào rõ cho khách và một lối riêng lên tầng ở. Nếu dùng chung một cửa, sinh hoạt sẽ bất tiện. Chỗ để xe máy cần tính lối dắt xe, tránh để xe chắn cửa. Nền tầng trệt nên cao hơn vỉa hè để hạn chế nước mưa tràn vào.",
+      "Dự án ShopHouse FPT Đà Nẵng là một nhà phố ba tầng, tầng trệt mở bằng cửa kính và các tầng trên dùng để ở. Xem một công trình thật giúp gia chủ hình dung mặt tiền và cách chia khối rõ hơn bản vẽ.",
+      "6. Các tầng ở cần yên, sáng và đủ chỗ dùng — Phòng khách thường gắn với ban công phía trước. Cửa kính mở hết khổ giúp phòng thoáng, rèm hai lớp giúp dịu nắng. Phòng ngủ nên nằm ở vị trí yên hơn nếu nhà sát đường xe nhiều, nhưng vẫn phải có cửa lấy sáng.",
+      "Bếp nên gần trục thông gió và có chỗ thải khói. Phòng tắm mỗi tầng nên xếp gần nhau theo chiều đứng để ống nước đi thẳng. Nội thất chỉ nên chốt sau khi mặt bằng kiến trúc đã ổn, vì tủ, giường và bàn ăn phụ thuộc vào cửa, cột và lối thang.",
+      "7. Sân thượng và chống thấm phải có trong thiết kế — Sân thượng nhà phố Đà Nẵng chịu mưa nhiều. Sàn cần độ dốc, phễu thu nước và lớp chống thấm làm đúng quy trình. Nếu dùng để ngồi, cần lan can đủ cao và một phần mái che. Mái bằng dễ làm sân thượng nhưng đòi hỏi chống thấm kỹ.",
+      "Chống thấm không chỉ ở sân thượng. Sàn vệ sinh, ban công, cổ ống và chân tường ngoài đều dễ thấm. Các vị trí này phải có trong bản vẽ và dự toán. Sửa thấm sau khi nhà đã hoàn thiện thường tốn hơn làm đúng từ đầu.",
+      "8. Hồ sơ cần đủ để thi công và xin phép — Hồ sơ nhà phố thường gồm mặt bằng các tầng, mặt đứng, mặt cắt, điện nước và ghi chú vật liệu chính. Phối cảnh giúp hình dung, nhưng thi công cần bản vẽ kích thước. Hồ sơ xin phép phải khớp số tầng, chiều cao và khoảng lùi của khu đất.",
+      "Trước khi khởi công, nên xem lại vị trí cầu thang, cao độ nền, hướng cửa, giếng trời và các điểm chống thấm. Sửa trên bản vẽ rẻ hơn đục phá khi nhà đã lên tầng. Khi chọn đơn vị thiết kế, hãy hỏi họ đã làm nhà phố tại Đà Nẵng chưa và xin xem hồ sơ tương tự.",
+      "Thiết kế nhà phố Đà Nẵng hiệu quả khi mặt bằng đi trước hình thức. Nhà cần chia tầng theo người ở, lấy sáng vào giữa nhà, che nắng ở mặt tiền và chống thấm từ mái xuống ban công. Đảo Ngọc Plus thiết kế và xây dựng tại Đà Nẵng theo trình tự đó. Nếu bạn đang chuẩn bị làm nhà phố, hãy chuẩn bị kích thước lô đất, số tầng, số người ở và nhu cầu kinh doanh nếu có.",
+    ],
+  },
+  {
     slug: "thiet-ke-noi-that-nha-pho-da-nang",
     category: "Góc chuyên môn",
     title: "Thiết kế nội thất nhà phố Đà Nẵng theo từng không gian",
