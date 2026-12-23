@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleContactBlock } from "@/components/article-contact-block";
 import { ProjectGallery } from "@/components/project-gallery";
 import { RelatedProjects } from "@/components/related-projects";
 import { getProject, projects } from "@/data/site";
@@ -161,6 +162,10 @@ export default async function ProjectDetailPage({
                   </p>
                 );
               })}
+            </div>
+
+            <div className="mt-10 border-t border-ink/10 pt-10">
+              <ArticleContactBlock />
             </div>
           </div>
         </div>

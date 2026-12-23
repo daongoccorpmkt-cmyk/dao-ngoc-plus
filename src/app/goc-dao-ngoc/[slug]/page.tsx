@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
+import { ArticleContactBlock } from "@/components/article-contact-block";
 import { RelatedInsights } from "@/components/related-insights";
 import { getInsight, insights, site } from "@/data/site";
 
@@ -239,6 +240,8 @@ export default async function InsightDetailPage({
                     </div>
                   );
                 })}
+
+                <ArticleContactBlock />
 
                 <nav
                   aria-label="Liên kết liên quan"
