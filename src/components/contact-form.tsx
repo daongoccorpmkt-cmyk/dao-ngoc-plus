@@ -8,10 +8,14 @@ import { Textarea } from "@/components/ui/textarea";
 
 const types = ["Nhà ở", "Nội thất", "Cải tạo", "Thương mại"];
 
-export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+const CONTACT_ENDPOINT = "/contact.php";
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+export function ContactForm() {
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "success" | "error" | "server_error"
+  >("idle");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -25,12 +29,48 @@ export function ContactForm() {
       return;
     }
 
-    setStatus("success");
-    form.reset();
+    setStatus("sending");
+
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+        credentials: "same-origin",
+      });
+
+      let payload: { ok?: boolean } = {};
+      try {
+        payload = (await response.json()) as { ok?: boolean };
+      } catch {
+        payload = {};
+      }
+
+      if (response.ok && payload.ok) {
+        setStatus("success");
+        form.reset();
+        return;
+      }
+
+      setStatus("server_error");
+    } catch {
+      setStatus("server_error");
+    }
   }
 
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      <div className="hidden" aria-hidden="true">
+        <Label htmlFor="company">Công ty</Label>
+        <Input
+          id="company"
+          name="company"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">Họ và tên *</Label>
@@ -89,8 +129,13 @@ export function ContactForm() {
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full sm:w-auto">
-        Gửi yêu cầu tư vấn ↗
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full sm:w-auto"
+        disabled={status === "sending"}
+      >
+        {status === "sending" ? "Đang gửi…" : "Gửi yêu cầu tư vấn ↗"}
       </Button>
 
       {status === "success" && (
@@ -98,7 +143,8 @@ export function ContactForm() {
           className="rounded-[1rem] bg-mist px-4 py-3 text-sm text-jade-deep"
           role="status"
         >
-          Cảm ơn bạn. Thông tin đã được ghi nhận — đội ngũ sẽ liên hệ lại sớm.
+          Cảm ơn bạn. Yêu cầu đã được gửi tới email Đảo Ngọc Plus — đội ngũ
+          sẽ liên hệ lại sớm.
         </p>
       )}
       {status === "error" && (
@@ -109,9 +155,26 @@ export function ContactForm() {
           Vui lòng điền đầy đủ các trường bắt buộc.
         </p>
       )}
+      {status === "server_error" && (
+        <p
+          className="rounded-[1rem] bg-red-50 px-4 py-3 text-sm text-red-700"
+          role="alert"
+        >
+          Chưa gửi được yêu cầu. Vui lòng gọi{" "}
+          <a href="tel:0901956222" className="font-medium underline">
+            0901 956 222
+          </a>{" "}
+          hoặc email{" "}
+          <a href="mailto:daongocplus@gmail.com" className="font-medium underline">
+            daongocplus@gmail.com
+          </a>
+          .
+        </p>
+      )}
 
       <p className="text-xs text-ink/45">
-        Thông tin của bạn chỉ được dùng để phản hồi yêu cầu tư vấn này.
+        Thông tin được gửi tới email daongocplus@gmail.com để phản hồi yêu cầu
+        tư vấn.
       </p>
     </form>
   );
