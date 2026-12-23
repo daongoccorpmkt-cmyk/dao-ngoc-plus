@@ -1,13 +1,9 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Form liên hệ daongocplus.vn — gửi mail qua PHP mail() trên cPanel.
- * Trên hosting: tạo hộp thư lien-he@daongocplus.vn (Email Accounts) để From hợp lệ.
- */
-const CONTACT_TO = 'daongocplus@gmail.com';
-const CONTACT_FROM = 'lien-he@daongocplus.vn';
-const CONTACT_FROM_NAME = 'Đảo Ngọc Plus Website';
+require_once __DIR__ . '/contact-mailer.php';
+
+$config = contact_load_mail_config();
 
 header('Content-Type: application/json; charset=UTF-8');
 
@@ -30,7 +26,6 @@ function contact_field(string $key): string
     return is_string($value) ? trim($value) : '';
 }
 
-/** Honeypot — bot điền thì bỏ qua nhưng trả ok. */
 if (contact_field('company') !== '') {
     echo json_encode(['ok' => true]);
     exit;
@@ -79,18 +74,44 @@ $body .= "---\n";
 $body .= 'Thời gian (server): ' . date('Y-m-d H:i:s') . "\n";
 $body .= 'IP: ' . ($_SERVER['REMOTE_ADDR'] ?? '') . "\n";
 
-$headers = "MIME-Version: 1.0\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-$headers .= 'From: ' . CONTACT_FROM_NAME . ' <' . CONTACT_FROM . ">\r\n";
-if ($email !== '') {
-    $headers .= "Reply-To: {$name} <{$email}>\r\n";
-} else {
-    $headers .= 'Reply-To: ' . CONTACT_TO . "\r\n";
+$replyEmail = $email;
+$headers = contact_build_headers($config, $name, $replyEmail);
+
+contact_log_lead([
+    'name' => $name,
+    'phone' => $phone,
+    'email' => $email,
+    'type' => $type,
+    'message' => $message,
+    'ip' => $_SERVER['REMOTE_ADDR'] ?? '',
+]);
+
+$primaryTo = (string) $config['to'];
+$sentPrimary = contact_deliver_message(
+    $config,
+    $primaryTo,
+    $subject,
+    $body,
+    $headers,
+    $name,
+    $replyEmail
+);
+
+$sentCopy = true;
+$domainCopy = (string) ($config['to_domain_copy'] ?? '');
+if ($domainCopy !== '' && $domainCopy !== $primaryTo) {
+    $sentCopy = contact_deliver_message(
+        $config,
+        $domainCopy,
+        $subject,
+        $body,
+        $headers,
+        $name,
+        $replyEmail
+    );
 }
 
-$sent = @mail(CONTACT_TO, $subject, $body, $headers, '-f' . CONTACT_FROM);
-
-if (!$sent) {
+if (!$sentPrimary && !$sentCopy) {
     http_response_code(500);
     echo json_encode(['ok' => false, 'error' => 'mail_failed']);
     exit;

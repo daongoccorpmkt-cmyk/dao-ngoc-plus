@@ -1,6 +1,12 @@
 Options -Indexes
 DirectoryIndex index.html
 
+<IfModule mod_authz_core.c>
+  <FilesMatch "^contact-(leads|mail-debug)\.log$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /

@@ -25,6 +25,4 @@ npm start
 - `src/components` — header, footer, form liên hệ, gallery dự án
 - `public/images` — ảnh công trình và dịch vụ
 
-Form liên hệ gửi tới `daongocplus@gmail.com` qua `public/contact.php` trên hosting cPanel.
-
-Trên Tenten/cPanel, tạo hộp thư `lien-he@daongocplus.vn` (Email Accounts) để địa chỉ gửi (`From`) hợp lệ. Sau mỗi lần build, file `out/contact.php` được deploy cùng website.
+Form liên hệ gửi tới `daongocplus@gmail.com` qua `public/contact.php` (SMTP cPanel). Xem chi tiết cấu hình mail và hộp thư `lien-he@daongocplus.vn` trong [HUONG-DAN-FORM-MAIL.md](./HUONG-DAN-FORM-MAIL.md).

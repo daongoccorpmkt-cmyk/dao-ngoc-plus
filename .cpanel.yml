@@ -2,6 +2,15 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/sr079whciq1f/notejs.daongocplus.vn/
+    - export REPOROOT=/home/sr079whciq1f/repositories/dao-ngoc-plus
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R /home/sr079whciq1f/repositories/dao-ngoc-plus/out/. $DEPLOYPATH
+    - |
+      if test -f "$DEPLOYPATH/contact-mail-config.php"; then
+        /bin/cp "$DEPLOYPATH/contact-mail-config.php" /tmp/daongocplus-contact-mail-config.php.bak
+      fi
+    - /bin/cp -R $REPOROOT/out/. $DEPLOYPATH
+    - |
+      if test -f /tmp/daongocplus-contact-mail-config.php.bak; then
+        /bin/cp /tmp/daongocplus-contact-mail-config.php.bak "$DEPLOYPATH/contact-mail-config.php"
+      fi
     - /bin/touch $DEPLOYPATH/deploy-ok.txt
