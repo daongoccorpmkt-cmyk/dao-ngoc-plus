@@ -644,6 +644,71 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "thiet-ke-biet-thu-da-nang",
+    category: "Góc chuyên môn",
+    title: "Thiết kế biệt thự Đà Nẵng: mặt bằng, sân vườn và khí hậu",
+    seoTitle: "Thiết kế biệt thự Đà Nẵng",
+    summary:
+      "Thiết kế biệt thự Đà Nẵng cần chốt mặt bằng, hướng nhà, mặt tiền, sân vườn và chống thấm trước khi thi công.",
+    seoDescription:
+      "Thiết kế biệt thự Đà Nẵng theo mặt bằng, ban công, phòng khách mở sân, chống thấm và hồ sơ thi công. Việc gia chủ nên chốt trước khi làm bản vẽ.",
+    image: "/images/insights/thiet-ke-biet-thu-da-nang.jpg",
+    imageAlt:
+      "Mặt tiền biệt thự hiện đại tại Đà Nẵng với ban công kính, cây xanh và đèn hắt",
+    inlineImages: [
+      {
+        after: 7,
+        src: "/images/insights/ban-cong-cay-xanh-biet-thu-da-nang.jpg",
+        alt: "Ban công biệt thự tại Đà Nẵng có cây xanh, kính và đèn hắt, che nắng cho phòng bên trong",
+      },
+      {
+        after: 9,
+        src: "/images/insights/mat-tien-biet-thu-da-nang.jpg",
+        alt: "Mặt tiền biệt thự hiện đại tại Đà Nẵng với lam che nắng, ban công và cây trên từng tầng",
+      },
+      {
+        after: 11,
+        src: "/images/insights/phong-khach-thiet-ke-biet-thu-da-nang.jpg",
+        alt: "Phòng khách biệt thự Đà Nẵng mở sang bếp, dùng gỗ, đá và ánh sáng hắt",
+      },
+      {
+        after: 13,
+        src: "/images/insights/san-vuon-biet-thu-da-nang.jpg",
+        alt: "Sân vườn biệt thự tại Đà Nẵng với sàn gỗ, ghế thư giãn và cửa kính nhìn vào phòng khách",
+      },
+      {
+        after: 15,
+        src: "/images/insights/phong-ngu-biet-thu-da-nang.jpg",
+        alt: "Phòng ngủ master biệt thự Đà Nẵng tông kem, đầu giường bọc vải và đèn bàn",
+      },
+    ],
+    body: [
+      "Thiết kế biệt thự Đà Nẵng phải bắt đầu từ lô đất và cách gia đình sẽ ở lâu dài. Biệt thự thường rộng hơn nhà phố, có sân, ban công hoặc hồ bơi, và nhiều phòng hơn. Nếu chỉ chọn hình khối đẹp mà chưa tính hướng nắng, chỗ để xe, kết nối sân vườn và hồ sơ xin phép, công trình dễ nóng, thấm hoặc phải sửa khi đã thi công.",
+      "Bài này nói về kiến trúc biệt thự tại Đà Nẵng: chốt nhu cầu, mặt bằng, mặt tiền, sân vườn và hồ sơ thi công. Khác nhà phố hẹp theo chiều sâu, biệt thự cần cân bằng riêng tư, ánh sáng và khoảng xanh từ bản vẽ đầu.",
+      "1. Chốt nhu cầu trước khi vẽ mặt bằng — Gia chủ nên ghi rõ số người ở, số phòng ngủ bắt buộc, nhu cầu phòng làm việc, và việc có hồ bơi hay sân BBQ hay không. Biệt thự để ở lâu dài khác biệt thự nghỉ dưỡng hoặc cho thuê. Mục đích khác nhau thì cách chia phòng cũng khác.",
+      "Nên mang theo kích thước lô đất, hướng nhà, ảnh hiện trạng và quy định khu vực nếu có. Ngân sách tách phần thô, hoàn thiện, điện nước, sân vườn và nội thất. Hồ bơi, thang máy hay mái che sân lớn đều làm thay đổi dự toán.",
+      "2. Mặt bằng và hướng nhà — Biệt thự tại Đà Nẵng thường dành tầng trệt cho phòng khách, bếp và khu tiếp khách. Phòng ngủ có thể nằm tầng trên hoặc tách một wing riêng. Khu bếp và sân trong nên thông gió tốt mà không để mùi lan khắp nhà.",
+      "Hướng nhà ảnh hưởng nắng và gió. Phòng khách có thể hướng sân vườn, phòng ngủ chính nên yên hơn. Lối ô tô không nên cắt ngang sân. Lô đất dốc cần tính cao độ và thoát nước ngay trên mặt bằng.",
+      "3. Mặt tiền, ban công và che nắng — Mặt tiền vừa thể hiện phong cách, vừa bảo vệ bên trong. Đà Nẵng có nắng gắt và mưa lớn. Cửa kính lớn cần lam, mái hiên hoặc ban công có mái che. Lam chỉ hiệu quả khi đặt đúng hướng nắng.",
+      "Ban công cần thoát nước, lan can an toàn và chỗ đặt điều hòa. Cây trên ban công giảm nhiệt, nhưng chậu phải thoát nước để không thấm sàn. Vật liệu ngoài trời nên bền với mưa và muối biển nếu nhà gần ven biển.",
+      "Villa Sơn Thủy Đông tại Đà Nẵng là ví dụ mặt tiền nhiều tầng có lam, ban công và cây trên từng tầng. Xem công trình thật giúp hình dung cách chia khối rõ hơn bản vẽ.",
+      "4. Phòng khách, bếp và kết nối sân — Phòng khách biệt thự thường rộng hơn nhà phố và có thể mở sang bếp, bàn ăn hoặc sân trong qua cửa kính. Cách này đưa cây xanh vào tầm nhìn và giúp sinh hoạt ban ngày gọn trong một khu.",
+      "Bếp gần trục thông gió, đủ tủ và mặt bếp. Phòng ăn có thể nằm giữa bếp và phòng khách. Nên giữ lối đi rõ từ cửa chính đến cầu thang, tránh sofa hay bàn ăn chắn hết trục di chuyển.",
+      "Villa Mỹ Khê 7 có phòng khách mở sang bếp, dùng gỗ, đá và đèn hắt để các khu liền mạch nhưng vẫn phân tầng. Đó là hướng thường gặp với biệt thự hiện đại tại Đà Nẵng.",
+      "5. Sân vườn, sân thượng và hồ bơi — Sân vườn là điểm khác biệt so với nhà phố. Có thể là chỗ chơi, BBQ, bể bơi hoặc tiểu cảnh. Nên tách khu khô và ướt, có lối đi lát đá hoặc gỗ.",
+      "Hồ bơi nếu có phải tính bể, máy lọc và chống thấm từ lúc lên mặt bằng. Sân thượng cần mái che một phần, lan can đủ cao và độ dốc thoát nước trên bản vẽ.",
+      "Biệt thự Marina có sân vườn lát gỗ, ghế thư giãn và cây xanh nối phòng khách qua cửa kính. Khoảng ngoài trời như vậy tạo chỗ nghỉ mà không cần ra xa nhà.",
+      "6. Phòng ngủ và khu riêng tư — Phòng ngủ chính thường có phòng tắm kèm. Khu khách nên cách xa khu ngủ. Phòng con hoặc phòng khách có thể gom một wing để dễ quản lý tiếng ồn.",
+      "Phòng tắm master cần thông gió và chống thấm kỹ. Nền chống trơn và vách kính tách khu tắm đứng nên có sớm trên bản vẽ. Tủ âm tường giữ diện tích phòng ngủ gọn.",
+      "7. Chống thấm, thông gió và vật liệu — Mái, ban công, sân thượng, phòng tắm và chân tường ngoài đều dễ thấm tại Đà Nẵng. Chống thấm phải ghi trong hồ sơ và nghiệm thu từng giai đoạn.",
+      "Vật liệu ngoại thất nên bền, dễ bảo trì. Kính và khung phải chịu gió. Thông gió qua cửa sổ đối diện giúp nhà mát hơn, giảm chạy điều hòa cả ngày.",
+      "8. Hồ sơ thi công — Hồ sơ biệt thự gồm mặt bằng, mặt đứng, mặt cắt, kết cấu, điện nước và ghi chú vật liệu. Hồ sơ xin phép phải khớp số tầng, chiều cao và lùi lô đất.",
+      "Trước khởi công, rà lại cầu thang, hồ bơi, cốt nền và điểm chống thấm. Khi chọn đơn vị thiết kế biệt thự tại Đà Nẵng, xem villa đã bàn giao và hỏi ai giám sát kỹ thuật khi xây.",
+      "Villa Yên Khê 2, Biệt thự Marina và Villa Sơn Thủy Đông trên website minh họa mặt tiền, phòng khách, phòng ngủ và sân vườn. So với nhà phố, hãy đọc thêm bài thiết kế nhà phố Đà Nẵng để thấy khác biệt cách chia lô.",
+      "Thiết kế biệt thự Đà Nẵng hiệu quả khi mặt bằng đi trước hình thức: chốt nhu cầu, bố trí phòng khách và sân, che nắng ở mặt tiền, chống thấm ở mái và ban công. Đảo Ngọc Plus thiết kế và xây dựng villa tại Đà Nẵng theo trình tự đó. Nếu bạn chuẩn bị làm biệt thự, hãy mang kích thước lô, hướng nhà, số phòng ngủ và ngân sách dự kiến để tư vấn đi vào từng hạng mục.",
+    ],
+  },
+  {
     slug: "thiet-ke-nha-pho-da-nang",
     category: "Góc chuyên môn",
     title: "Thiết kế nhà phố Đà Nẵng: mặt bằng, lấy sáng và khí hậu",
