@@ -21,6 +21,8 @@ echo json_encode(
         'ok' => $result['ok'],
         'error' => $result['error'],
         'host_used' => $result['host'] ?? $config['smtp_host'],
+        'port_used' => $result['port'] ?? $config['smtp_port'],
+        'encryption_used' => $result['encryption'] ?? $config['smtp_encryption'],
         'smtp_host_config' => $config['smtp_host'],
         'smtp_port' => $config['smtp_port'],
         'smtp_user' => $config['smtp_user'],

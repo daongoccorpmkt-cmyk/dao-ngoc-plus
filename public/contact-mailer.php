@@ -11,13 +11,16 @@ function contact_load_mail_config(): array
         'from_name' => 'Đảo Ngọc Plus Website',
         'use_smtp' => true,
         'smtp_host' => 'localhost',
-        'smtp_port' => 465,
-        'smtp_encryption' => 'ssl',
+        'smtp_port' => 587,
+        'smtp_encryption' => 'tls',
         'smtp_user' => 'lien-he@daongocplus.vn',
         'smtp_pass' => '',
         /** Hosting shared thường lỗi SSL khi verify chứng chỉ mail.* */
         'smtp_verify_ssl' => false,
         'selftest_secret' => '',
+        /** SMTP hết cách → thử mail() gửi nội bộ tới @daongocplus.vn (Exim cPanel). */
+        'fallback_mail_local' => true,
+        'mail_domain' => 'daongocplus.vn',
     ];
 
     $configFile = __DIR__ . '/contact-mail-config.php';
@@ -107,9 +110,54 @@ function contact_smtp_is_connect_error(string $error): bool
 {
     $lower = strtolower($error);
     return str_contains($lower, 'getaddrinfo')
-        || str_contains($lower, 'connect:')
+        || str_contains($lower, 'connect')
         || str_contains($lower, 'connection refused')
         || str_contains($lower, 'timed out');
+}
+
+function contact_smtp_is_auth_error(string $error): bool
+{
+    $lower = strtolower($error);
+    return str_contains($lower, 'auth_pass')
+        || str_contains($lower, 'auth_user')
+        || str_contains($lower, 'auth:');
+}
+
+/**
+ * @return list<array{port: int, encryption: string}>
+ */
+function contact_smtp_profiles(array $config): array
+{
+    $configuredPort = (int) $config['smtp_port'];
+    $configuredEnc = strtolower((string) $config['smtp_encryption']);
+
+    $candidates = [
+        [$configuredPort, $configuredEnc],
+        [587, 'tls'],
+        [465, 'ssl'],
+        [26, 'ssl'],
+        [26, 'tls'],
+        [25, 'none'],
+    ];
+
+    $profiles = [];
+    $seen = [];
+    foreach ($candidates as [$port, $encryption]) {
+        $key = $port . '|' . $encryption;
+        if (isset($seen[$key])) {
+            continue;
+        }
+        $seen[$key] = true;
+        $profiles[] = ['port' => $port, 'encryption' => $encryption];
+    }
+
+    return $profiles;
+}
+
+function contact_recipient_on_mail_domain(string $to, array $config): bool
+{
+    $domain = strtolower((string) ($config['mail_domain'] ?? 'daongocplus.vn'));
+    return str_ends_with(strtolower($to), '@' . $domain);
 }
 
 /**
@@ -124,25 +172,42 @@ function contact_send_via_smtp(
     string $replyToEmail
 ): array {
     $last = ['ok' => false, 'via' => 'smtp', 'error' => 'smtp unavailable'];
+    $lastAuth = null;
+
     foreach (contact_smtp_hosts_to_try($config) as $host) {
-        $tryConfig = $config;
-        $tryConfig['smtp_host'] = $host;
-        $last = contact_smtp_send_once(
-            $tryConfig,
-            $to,
-            $subjectEncoded,
-            $body,
-            $replyToName,
-            $replyToEmail
-        );
-        if ($last['ok']) {
-            return $last;
-        }
-        if (!contact_smtp_is_connect_error($last['error'])) {
+        foreach (contact_smtp_profiles($config) as $profile) {
+            $tryConfig = $config;
+            $tryConfig['smtp_host'] = $host;
+            $tryConfig['smtp_port'] = $profile['port'];
+            $tryConfig['smtp_encryption'] = $profile['encryption'];
+
+            $last = contact_smtp_send_once(
+                $tryConfig,
+                $to,
+                $subjectEncoded,
+                $body,
+                $replyToName,
+                $replyToEmail
+            );
+
+            if ($last['ok']) {
+                return $last;
+            }
+
+            if (contact_smtp_is_connect_error($last['error'])) {
+                continue;
+            }
+
+            if (contact_smtp_is_auth_error($last['error'])) {
+                $lastAuth = $last;
+                continue;
+            }
+
             return $last;
         }
     }
-    return $last;
+
+    return $lastAuth ?? $last;
 }
 
 /**
@@ -192,7 +257,8 @@ function contact_smtp_send_once(
         return [
             'ok' => false,
             'via' => 'smtp',
-            'error' => 'connect (' . $host . '): ' . $errstr . ' (' . $errno . ')',
+            'error' => 'connect (' . $host . ':' . $port . ' ' . $encryption . '): '
+                . $errstr . ' (' . $errno . ')',
         ];
     }
 
@@ -252,8 +318,9 @@ function contact_smtp_send_once(
     }
 
     $write('AUTH LOGIN');
-    if (!$expect($read(), [334])) {
-        return $fail('auth', '');
+    $authIntro = $read();
+    if (!$expect($authIntro, [334])) {
+        return $fail('auth', $authIntro);
     }
 
     $write(base64_encode($user));
@@ -334,6 +401,19 @@ function contact_deliver_message(
         if ($smtpResult['ok']) {
             return $smtpResult;
         }
+
+        if (
+            !empty($config['fallback_mail_local'])
+            && contact_recipient_on_mail_domain($to, $config)
+        ) {
+            $mailResult = contact_send_via_mail($config, $to, $subjectEncoded, $body, $headers);
+            if ($mailResult['ok']) {
+                $mailResult['via'] = 'mail_local';
+                $mailResult['error'] = 'smtp_failed:' . $smtpResult['error'];
+                return $mailResult;
+            }
+        }
+
         return $smtpResult;
     }
 
@@ -353,21 +433,33 @@ function contact_smtp_selftest(array $config): array
     }
 
     $last = ['ok' => false, 'error' => 'smtp unavailable'];
+    $lastAuth = null;
+
     foreach (contact_smtp_hosts_to_try($config) as $host) {
-        $try = $config;
-        $try['smtp_host'] = $host;
-        $last = contact_smtp_selftest_on_host($try);
-        if ($last['ok']) {
+        foreach (contact_smtp_profiles($config) as $profile) {
+            $try = $config;
+            $try['smtp_host'] = $host;
+            $try['smtp_port'] = $profile['port'];
+            $try['smtp_encryption'] = $profile['encryption'];
+            $last = contact_smtp_selftest_on_host($try);
             $last['host'] = $host;
-            return $last;
-        }
-        $last['host'] = $host;
-        if (!contact_smtp_is_connect_error((string) ($last['error'] ?? ''))) {
+            $last['port'] = $profile['port'];
+            $last['encryption'] = $profile['encryption'];
+            if ($last['ok']) {
+                return $last;
+            }
+            if (contact_smtp_is_connect_error((string) ($last['error'] ?? ''))) {
+                continue;
+            }
+            if (contact_smtp_is_auth_error((string) ($last['error'] ?? ''))) {
+                $lastAuth = $last;
+                continue;
+            }
             return $last;
         }
     }
 
-    return $last;
+    return $lastAuth ?? $last;
 }
 
 /**

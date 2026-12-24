@@ -49,7 +49,17 @@ Deploy sau này **giữ file này** (đã cấu hình trong `.cpanel.yml`).
 
 **Lỗi `getaddrinfo for mail.daongocplus.vn`:** hosting không tìm thấy tên `mail.` — trong `contact-mail-config.php` đặt `'smtp_host' => 'localhost'`, hoặc **Zone Editor** thêm bản ghi **A** `mail` trỏ IP server.
 
-Trong **cPanel → Email Accounts → Connect Devices** với `lien-he@`, copy **Outgoing Server** và **Port** vào `smtp_host` / `smtp_port` / `smtp_encryption` (`ssl` = 465, `tls` = 587).
+Trong **cPanel → Email Accounts → `lien-he@` → Connect Devices / Set up mail client**:
+
+1. Copy **Outgoing Server** → `smtp_host` (thường `localhost` hoặc `mail.daongocplus.vn`).
+2. Copy **Port** + loại mã hoá:
+   - **465** → `'smtp_encryption' => 'ssl'`
+   - **587** → `'smtp_encryption' => 'tls'`
+3. `smtp_user` = `lien-he@daongocplus.vn`, `smtp_pass` = mật khẩu hộp thư (nếu quên: **Manage** → **Change Password**).
+
+Lỗi **`auth_pass`** = sai mật khẩu trong `contact-mail-config.php`, không phải lỗi form.
+
+Sau deploy mới, nếu SMTP vẫn lỗi, hệ thống có thể gửi nội bộ tới `lien-he@` bằng `mail()` (forward vẫn đẩy sang Gmail).
 
 ## File liên quan
 
