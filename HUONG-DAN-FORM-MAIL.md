@@ -61,6 +61,19 @@ Lỗi **`auth_pass`** = sai mật khẩu trong `contact-mail-config.php`, không
 
 Sau deploy mới, nếu SMTP vẫn lỗi, hệ thống có thể gửi nội bộ tới `lien-he@` bằng `mail()` (forward vẫn đẩy sang Gmail).
 
+## Mail vào Spam Gmail?
+
+Gửi qua `lien-he@daongocplus.vn` là đúng; Gmail lọc spam khi domain chưa xác thực đầy đủ.
+
+Trên **cPanel**:
+
+1. **Email → Email Deliverability** (Khả năng gửi mail) → chọn domain **`daongocplus.vn`**.
+2. Bật / sửa **DKIM** và **SPF** theo nút **Repair** / **Install** (cài bản ghi DNS).
+3. Chờ DNS cập nhật (thường vài giờ đến 24h).
+4. Trong Gmail: mở một thư form → **Không phải thư rác** → tùy chọn **Luôn chuyển các tin từ ... vào Hộp thư đến** (nếu có).
+
+Tuỳ chọn sau: thêm **DMARC** khi SPF + DKIM đã xanh trong Email Deliverability.
+
 ## File liên quan
 
 - `public/contact.php` — nhận form
