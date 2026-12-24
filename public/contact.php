@@ -78,6 +78,7 @@ $replyEmail = $email;
 $headers = contact_build_headers($config, $name, $replyEmail);
 
 contact_log_lead([
+    'event' => 'submission',
     'name' => $name,
     'phone' => $phone,
     'email' => $email,
@@ -87,7 +88,7 @@ contact_log_lead([
 ]);
 
 $primaryTo = (string) $config['to'];
-$sentPrimary = contact_deliver_message(
+$primaryResult = contact_deliver_message(
     $config,
     $primaryTo,
     $subject,
@@ -97,10 +98,12 @@ $sentPrimary = contact_deliver_message(
     $replyEmail
 );
 
-$sentCopy = true;
+$copyAttempted = false;
+$copyResult = ['ok' => false, 'via' => 'skip', 'error' => ''];
 $domainCopy = (string) ($config['to_domain_copy'] ?? '');
 if ($domainCopy !== '' && $domainCopy !== $primaryTo) {
-    $sentCopy = contact_deliver_message(
+    $copyAttempted = true;
+    $copyResult = contact_deliver_message(
         $config,
         $domainCopy,
         $subject,
@@ -111,9 +114,26 @@ if ($domainCopy !== '' && $domainCopy !== $primaryTo) {
     );
 }
 
-if (!$sentPrimary && !$sentCopy) {
+contact_log_lead([
+    'event' => 'delivery',
+    'name' => $name,
+    'phone' => $phone,
+    'primary_to' => $primaryTo,
+    'primary_ok' => $primaryResult['ok'],
+    'primary_via' => $primaryResult['via'],
+    'primary_error' => $primaryResult['error'],
+    'copy_to' => $domainCopy,
+    'copy_ok' => $copyResult['ok'],
+    'copy_error' => $copyResult['error'],
+]);
+
+if (!$primaryResult['ok'] && (!$copyAttempted || !$copyResult['ok'])) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'mail_failed']);
+    echo json_encode([
+        'ok' => false,
+        'error' => 'mail_failed',
+        'detail' => $primaryResult['error'] ?: $copyResult['error'],
+    ]);
     exit;
 }
 

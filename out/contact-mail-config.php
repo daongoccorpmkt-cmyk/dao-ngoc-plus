@@ -6,8 +6,8 @@ declare(strict_types=1);
  * File này được giữ khi deploy (không bị ghi đè nếu đã chỉnh trên hosting).
  */
 return [
-    'to' => 'daongocplus@gmail.com',
-    'to_domain_copy' => 'lien-he@daongocplus.vn',
+    'to' => 'lien-he@daongocplus.vn',
+    'to_domain_copy' => '',
     'from_email' => 'lien-he@daongocplus.vn',
     'from_name' => 'Đảo Ngọc Plus Website',
     'use_smtp' => true,
@@ -16,4 +16,6 @@ return [
     'smtp_encryption' => 'ssl',
     'smtp_user' => 'lien-he@daongocplus.vn',
     'smtp_pass' => '',
+    'smtp_verify_ssl' => false,
+    'selftest_secret' => '',
 ];

@@ -6,9 +6,9 @@ Trên cPanel, hàm `mail()` đôi khi trả về thành công nhưng thư không
 
 Website đã xử lý:
 
-1. **Lưu dự phòng** mọi lượt gửi vào `contact-leads.log` trên hosting (không truy cập được từ web).
-2. **Gửi qua SMTP** khi đã cấu hình mật khẩu trong `contact-mail-config.php`.
-3. **Gửi thêm bản sao** tới `lien-he@daongocplus.vn` (nên forward sang Gmail).
+1. **Lưu dự phòng** mọi lượt gửi vào `contact-leads.log` trên hosting (không mở được từ web), kèm dòng `delivery` (thành công / lỗi SMTP).
+2. **Gửi qua SMTP** tới **`lien-he@daongocplus.vn`** (không gửi thẳng Gmail — dễ bị chặn). Bạn đã **forward** `lien-he` → `daongocplus@gmail.com`.
+3. Nếu `smtp_pass` sai, form có thể báo **lỗi gửi** thay vì báo thành công giả.
 
 ## Cấu hình trên cPanel (làm một lần)
 
@@ -40,7 +40,14 @@ Deploy sau này **giữ file này** (đã cấu hình trong `.cpanel.yml`).
 
 1. Gửi thử form tại https://daongocplus.vn/lien-he/
 2. Kiểm tra Gmail (kể cả **Spam**).
-3. Nếu vẫn chưa có mail, mở `contact-leads.log` trên hosting để xem khách đã gửi gì.
+3. Mở `contact-leads.log` — dòng `"event":"delivery"` có `primary_ok: true` là SMTP đã gửi được.
+4. **Test SMTP (tuỳ chọn):** trong `contact-mail-config.php` đặt `'selftest_secret' => 'abc123'`, mở  
+   `https://daongocplus.vn/contact-mail-selftest.php?key=abc123`  
+   → `ok: true` là đăng nhập SMTP đúng. Xóa `selftest_secret` sau khi test.
+
+### SMTP vẫn lỗi?
+
+Trong **cPanel → Email Accounts → Connect Devices** (Thiết bị kết nối) với `lien-he@`, copy **Outgoing Server** và **Port** vào `smtp_host` / `smtp_port` / `smtp_encryption` (`ssl` cho 465, `tls` cho 587).
 
 ## File liên quan
 

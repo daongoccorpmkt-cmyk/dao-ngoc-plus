@@ -4,8 +4,9 @@ declare(strict_types=1);
 function contact_load_mail_config(): array
 {
     $defaults = [
-        'to' => 'daongocplus@gmail.com',
-        'to_domain_copy' => 'lien-he@daongocplus.vn',
+        /** Nhận qua hộp domain; đã forward → Gmail trên cPanel. */
+        'to' => 'lien-he@daongocplus.vn',
+        'to_domain_copy' => '',
         'from_email' => 'lien-he@daongocplus.vn',
         'from_name' => 'Đảo Ngọc Plus Website',
         'use_smtp' => true,
@@ -14,6 +15,9 @@ function contact_load_mail_config(): array
         'smtp_encryption' => 'ssl',
         'smtp_user' => 'lien-he@daongocplus.vn',
         'smtp_pass' => '',
+        /** Hosting shared thường lỗi SSL khi verify chứng chỉ mail.* */
+        'smtp_verify_ssl' => false,
+        'selftest_secret' => '',
     ];
 
     $configFile = __DIR__ . '/contact-mail-config.php';
@@ -71,16 +75,21 @@ function contact_send_via_mail(
     string $subjectEncoded,
     string $body,
     string $headers
-): bool
-{
+): array {
     $fromEmail = (string) $config['from_email'];
     @ini_set('sendmail_from', $fromEmail);
 
-    return @mail($to, $subjectEncoded, $body, $headers, '-f' . $fromEmail);
+    $ok = @mail($to, $subjectEncoded, $body, $headers, '-f' . $fromEmail);
+
+    return [
+        'ok' => $ok,
+        'via' => 'mail',
+        'error' => $ok ? '' : 'mail() returned false',
+    ];
 }
 
 /**
- * SMTP AUTH LOGIN (SSL 465 hoặc STARTTLS 587).
+ * @return array{ok: bool, via: string, error: string}
  */
 function contact_send_via_smtp(
     array $config,
@@ -89,7 +98,7 @@ function contact_send_via_smtp(
     string $body,
     string $replyToName,
     string $replyToEmail
-): bool {
+): array {
     $host = (string) $config['smtp_host'];
     $port = (int) $config['smtp_port'];
     $encryption = strtolower((string) $config['smtp_encryption']);
@@ -97,9 +106,10 @@ function contact_send_via_smtp(
     $pass = (string) $config['smtp_pass'];
     $fromEmail = (string) $config['from_email'];
     $fromName = (string) $config['from_name'];
+    $verifySsl = !empty($config['smtp_verify_ssl']);
 
     if ($pass === '') {
-        return false;
+        return ['ok' => false, 'via' => 'smtp', 'error' => 'smtp_pass empty'];
     }
 
     $remote = $encryption === 'ssl'
@@ -110,19 +120,23 @@ function contact_send_via_smtp(
         $remote,
         $errno,
         $errstr,
-        20,
+        25,
         STREAM_CLIENT_CONNECT,
         stream_context_create([
             'ssl' => [
-                'verify_peer' => true,
-                'verify_peer_name' => true,
-                'allow_self_signed' => false,
+                'verify_peer' => $verifySsl,
+                'verify_peer_name' => $verifySsl,
+                'allow_self_signed' => !$verifySsl,
             ],
         ])
     );
 
     if ($socket === false) {
-        return false;
+        return [
+            'ok' => false,
+            'via' => 'smtp',
+            'error' => 'connect: ' . $errstr . ' (' . $errno . ')',
+        ];
     }
 
     $read = static function () use ($socket): string {
@@ -140,75 +154,75 @@ function contact_send_via_smtp(
         fwrite($socket, $command . "\r\n");
     };
 
-    $expect = static function (string $response, array $codes) use ($read): bool {
+    $expect = static function (string $response, array $codes): bool {
         $code = (int) substr($response, 0, 3);
         return in_array($code, $codes, true);
     };
 
+    $fail = static function (string $step, string $response) use ($socket): array {
+        fclose($socket);
+        $snippet = trim(preg_replace('/\s+/', ' ', $response) ?? $response);
+        if (strlen($snippet) > 200) {
+            $snippet = substr($snippet, 0, 200) . '…';
+        }
+        return ['ok' => false, 'via' => 'smtp', 'error' => $step . ': ' . $snippet];
+    };
+
     $banner = $read();
     if (!$expect($banner, [220])) {
-        fclose($socket);
-        return false;
+        return $fail('banner', $banner);
     }
 
     $write('EHLO daongocplus.vn');
     $ehlo = $read();
     if (!$expect($ehlo, [250])) {
-        fclose($socket);
-        return false;
+        return $fail('ehlo', $ehlo);
     }
 
     if ($encryption === 'tls') {
         $write('STARTTLS');
         if (!$expect($read(), [220])) {
-            fclose($socket);
-            return false;
+            return $fail('starttls', '');
         }
         if (!stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
             fclose($socket);
-            return false;
+            return ['ok' => false, 'via' => 'smtp', 'error' => 'starttls crypto failed'];
         }
         $write('EHLO daongocplus.vn');
         if (!$expect($read(), [250])) {
-            fclose($socket);
-            return false;
+            return $fail('ehlo_tls', '');
         }
     }
 
     $write('AUTH LOGIN');
     if (!$expect($read(), [334])) {
-        fclose($socket);
-        return false;
+        return $fail('auth', '');
     }
 
     $write(base64_encode($user));
     if (!$expect($read(), [334])) {
-        fclose($socket);
-        return false;
+        return $fail('auth_user', '');
     }
 
     $write(base64_encode($pass));
-    if (!$expect($read(), [235])) {
-        fclose($socket);
-        return false;
+    $authResp = $read();
+    if (!$expect($authResp, [235])) {
+        return $fail('auth_pass', $authResp);
     }
 
     $write('MAIL FROM:<' . $fromEmail . '>');
     if (!$expect($read(), [250])) {
-        fclose($socket);
-        return false;
+        return $fail('mail_from', '');
     }
 
     $write('RCPT TO:<' . $to . '>');
     if (!$expect($read(), [250, 251])) {
-        fclose($socket);
-        return false;
+        return $fail('rcpt_to', '');
     }
 
     $write('DATA');
     if (!$expect($read(), [354])) {
-        fclose($socket);
-        return false;
+        return $fail('data', '');
     }
 
     $message = '';
@@ -228,16 +242,18 @@ function contact_send_via_smtp(
 
     fwrite($socket, $message);
     if (!$expect($read(), [250])) {
-        fclose($socket);
-        return false;
+        return $fail('body', '');
     }
 
     $write('QUIT');
     fclose($socket);
 
-    return true;
+    return ['ok' => true, 'via' => 'smtp', 'error' => ''];
 }
 
+/**
+ * @return array{ok: bool, via: string, error: string}
+ */
 function contact_deliver_message(
     array $config,
     string $to,
@@ -246,12 +262,104 @@ function contact_deliver_message(
     string $headers,
     string $replyToName,
     string $replyToEmail
-): bool {
-    if (!empty($config['use_smtp']) && (string) $config['smtp_pass'] !== '') {
-        if (contact_send_via_smtp($config, $to, $subjectEncoded, $body, $replyToName, $replyToEmail)) {
-            return true;
+): array {
+    $smtpConfigured = !empty($config['use_smtp']) && (string) $config['smtp_pass'] !== '';
+
+    if ($smtpConfigured) {
+        $smtpResult = contact_send_via_smtp(
+            $config,
+            $to,
+            $subjectEncoded,
+            $body,
+            $replyToName,
+            $replyToEmail
+        );
+        if ($smtpResult['ok']) {
+            return $smtpResult;
         }
+        return $smtpResult;
     }
 
     return contact_send_via_mail($config, $to, $subjectEncoded, $body, $headers);
+}
+
+/**
+ * Kiểm tra SMTP tới (AUTH, không gửi DATA). Dùng contact-mail-selftest.php.
+ *
+ * @return array{ok: bool, error: string}
+ */
+function contact_smtp_selftest(array $config): array
+{
+    $host = (string) $config['smtp_host'];
+    $port = (int) $config['smtp_port'];
+    $encryption = strtolower((string) $config['smtp_encryption']);
+    $user = (string) $config['smtp_user'];
+    $pass = (string) $config['smtp_pass'];
+    $verifySsl = !empty($config['smtp_verify_ssl']);
+
+    if ($pass === '') {
+        return ['ok' => false, 'error' => 'smtp_pass empty'];
+    }
+
+    $remote = $encryption === 'ssl'
+        ? 'ssl://' . $host . ':' . $port
+        : 'tcp://' . $host . ':' . $port;
+
+    $socket = @stream_socket_client(
+        $remote,
+        $errno,
+        $errstr,
+        25,
+        STREAM_CLIENT_CONNECT,
+        stream_context_create([
+            'ssl' => [
+                'verify_peer' => $verifySsl,
+                'verify_peer_name' => $verifySsl,
+                'allow_self_signed' => !$verifySsl,
+            ],
+        ])
+    );
+
+    if ($socket === false) {
+        return ['ok' => false, 'error' => 'connect: ' . $errstr . ' (' . $errno . ')'];
+    }
+
+    $read = static function () use ($socket): string {
+        $data = '';
+        while (($line = fgets($socket, 515)) !== false) {
+            $data .= $line;
+            if (isset($line[3]) && $line[3] === ' ') {
+                break;
+            }
+        }
+        return $data;
+    };
+
+    $write = static function (string $command) use ($socket): void {
+        fwrite($socket, $command . "\r\n");
+    };
+
+    $banner = $read();
+    if ((int) substr($banner, 0, 3) !== 220) {
+        fclose($socket);
+        return ['ok' => false, 'error' => 'banner'];
+    }
+
+    $write('EHLO daongocplus.vn');
+    $read();
+
+    $write('AUTH LOGIN');
+    $read();
+    $write(base64_encode($user));
+    $read();
+    $write(base64_encode($pass));
+    $authResp = $read();
+
+    fclose($socket);
+
+    if ((int) substr($authResp, 0, 3) === 235) {
+        return ['ok' => true, 'error' => ''];
+    }
+
+    return ['ok' => false, 'error' => 'auth: ' . trim($authResp)];
 }
