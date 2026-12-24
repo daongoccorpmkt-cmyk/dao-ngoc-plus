@@ -10,7 +10,7 @@ function contact_load_mail_config(): array
         'from_email' => 'lien-he@daongocplus.vn',
         'from_name' => 'Đảo Ngọc Plus Website',
         'use_smtp' => true,
-        'smtp_host' => 'mail.daongocplus.vn',
+        'smtp_host' => 'localhost',
         'smtp_port' => 465,
         'smtp_encryption' => 'ssl',
         'smtp_user' => 'lien-he@daongocplus.vn',
@@ -89,9 +89,66 @@ function contact_send_via_mail(
 }
 
 /**
+ * @return list<string>
+ */
+function contact_smtp_hosts_to_try(array $config): array
+{
+    $primary = (string) $config['smtp_host'];
+    $hosts = [$primary];
+    foreach (['localhost', '127.0.0.1', 'mail.daongocplus.vn', 'daongocplus.vn'] as $candidate) {
+        if ($candidate !== $primary && !in_array($candidate, $hosts, true)) {
+            $hosts[] = $candidate;
+        }
+    }
+    return $hosts;
+}
+
+function contact_smtp_is_connect_error(string $error): bool
+{
+    $lower = strtolower($error);
+    return str_contains($lower, 'getaddrinfo')
+        || str_contains($lower, 'connect:')
+        || str_contains($lower, 'connection refused')
+        || str_contains($lower, 'timed out');
+}
+
+/**
  * @return array{ok: bool, via: string, error: string}
  */
 function contact_send_via_smtp(
+    array $config,
+    string $to,
+    string $subjectEncoded,
+    string $body,
+    string $replyToName,
+    string $replyToEmail
+): array {
+    $last = ['ok' => false, 'via' => 'smtp', 'error' => 'smtp unavailable'];
+    foreach (contact_smtp_hosts_to_try($config) as $host) {
+        $tryConfig = $config;
+        $tryConfig['smtp_host'] = $host;
+        $last = contact_smtp_send_once(
+            $tryConfig,
+            $to,
+            $subjectEncoded,
+            $body,
+            $replyToName,
+            $replyToEmail
+        );
+        if ($last['ok']) {
+            return $last;
+        }
+        if (!contact_smtp_is_connect_error($last['error'])) {
+            return $last;
+        }
+    }
+    return $last;
+}
+
+/**
+ * @return array{ok: bool, via: string, error: string}
+ */
+function contact_smtp_send_once(
     array $config,
     string $to,
     string $subjectEncoded,
@@ -135,7 +192,7 @@ function contact_send_via_smtp(
         return [
             'ok' => false,
             'via' => 'smtp',
-            'error' => 'connect: ' . $errstr . ' (' . $errno . ')',
+            'error' => 'connect (' . $host . '): ' . $errstr . ' (' . $errno . ')',
         ];
     }
 
@@ -290,16 +347,40 @@ function contact_deliver_message(
  */
 function contact_smtp_selftest(array $config): array
 {
+    $pass = (string) $config['smtp_pass'];
+    if ($pass === '') {
+        return ['ok' => false, 'error' => 'smtp_pass empty'];
+    }
+
+    $last = ['ok' => false, 'error' => 'smtp unavailable'];
+    foreach (contact_smtp_hosts_to_try($config) as $host) {
+        $try = $config;
+        $try['smtp_host'] = $host;
+        $last = contact_smtp_selftest_on_host($try);
+        if ($last['ok']) {
+            $last['host'] = $host;
+            return $last;
+        }
+        $last['host'] = $host;
+        if (!contact_smtp_is_connect_error((string) ($last['error'] ?? ''))) {
+            return $last;
+        }
+    }
+
+    return $last;
+}
+
+/**
+ * @return array{ok: bool, error: string}
+ */
+function contact_smtp_selftest_on_host(array $config): array
+{
     $host = (string) $config['smtp_host'];
     $port = (int) $config['smtp_port'];
     $encryption = strtolower((string) $config['smtp_encryption']);
     $user = (string) $config['smtp_user'];
     $pass = (string) $config['smtp_pass'];
     $verifySsl = !empty($config['smtp_verify_ssl']);
-
-    if ($pass === '') {
-        return ['ok' => false, 'error' => 'smtp_pass empty'];
-    }
 
     $remote = $encryption === 'ssl'
         ? 'ssl://' . $host . ':' . $port
@@ -321,7 +402,7 @@ function contact_smtp_selftest(array $config): array
     );
 
     if ($socket === false) {
-        return ['ok' => false, 'error' => 'connect: ' . $errstr . ' (' . $errno . ')'];
+        return ['ok' => false, 'error' => 'connect (' . $host . '): ' . $errstr . ' (' . $errno . ')'];
     }
 
     $read = static function () use ($socket): string {
@@ -342,7 +423,7 @@ function contact_smtp_selftest(array $config): array
     $banner = $read();
     if ((int) substr($banner, 0, 3) !== 220) {
         fclose($socket);
-        return ['ok' => false, 'error' => 'banner'];
+        return ['ok' => false, 'error' => 'banner (' . $host . ')'];
     }
 
     $write('EHLO daongocplus.vn');
@@ -361,5 +442,5 @@ function contact_smtp_selftest(array $config): array
         return ['ok' => true, 'error' => ''];
     }
 
-    return ['ok' => false, 'error' => 'auth: ' . trim($authResp)];
+    return ['ok' => false, 'error' => 'auth (' . $host . '): ' . trim($authResp)];
 }

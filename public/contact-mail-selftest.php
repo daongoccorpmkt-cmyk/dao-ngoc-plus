@@ -20,7 +20,8 @@ echo json_encode(
     [
         'ok' => $result['ok'],
         'error' => $result['error'],
-        'smtp_host' => $config['smtp_host'],
+        'host_used' => $result['host'] ?? $config['smtp_host'],
+        'smtp_host_config' => $config['smtp_host'],
         'smtp_port' => $config['smtp_port'],
         'smtp_user' => $config['smtp_user'],
         'pass_configured' => (string) $config['smtp_pass'] !== '',

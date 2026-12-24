@@ -12,7 +12,7 @@ return [
     'from_email' => 'lien-he@daongocplus.vn',
     'from_name' => 'Đảo Ngọc Plus Website',
     'use_smtp' => true,
-    'smtp_host' => 'mail.daongocplus.vn',
+    'smtp_host' => 'localhost',
     'smtp_port' => 465,
     'smtp_encryption' => 'ssl',
     'smtp_user' => 'lien-he@daongocplus.vn',

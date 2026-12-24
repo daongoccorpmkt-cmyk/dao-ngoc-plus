@@ -47,7 +47,9 @@ Deploy sau này **giữ file này** (đã cấu hình trong `.cpanel.yml`).
 
 ### SMTP vẫn lỗi?
 
-Trong **cPanel → Email Accounts → Connect Devices** (Thiết bị kết nối) với `lien-he@`, copy **Outgoing Server** và **Port** vào `smtp_host` / `smtp_port` / `smtp_encryption` (`ssl` cho 465, `tls` cho 587).
+**Lỗi `getaddrinfo for mail.daongocplus.vn`:** hosting không tìm thấy tên `mail.` — trong `contact-mail-config.php` đặt `'smtp_host' => 'localhost'`, hoặc **Zone Editor** thêm bản ghi **A** `mail` trỏ IP server.
+
+Trong **cPanel → Email Accounts → Connect Devices** với `lien-he@`, copy **Outgoing Server** và **Port** vào `smtp_host` / `smtp_port` / `smtp_encryption` (`ssl` = 465, `tls` = 587).
 
 ## File liên quan
 
