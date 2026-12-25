@@ -692,6 +692,68 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "cai-tao-nha-pho-da-nang",
+    category: "Góc chuyên môn",
+    title:
+      "Cải tạo nhà phố tại Đà Nẵng: khảo sát, thứ tự thi công và chi phí",
+    seoTitle: "Cải tạo nhà phố tại Đà Nẵng",
+    summary:
+      "Cải tạo nhà phố tại Đà Nẵng cần khảo sát kết cấu, kế hoạch ở tạm, chống thấm và hồ sơ rõ trước khi đục tường. Xem thứ tự thi công và các khoản dễ phát sinh.",
+    seoDescription:
+      "Cải tạo nhà phố tại Đà Nẵng: khảo sát hiện trạng, tháo dỡ, gia cố, thông gió, chống thấm và hoàn thiện. Thứ tự thi công và chi phí gia chủ nên chốt trước.",
+    image: "/images/insights/cai-tao-nha-pho-da-nang.jpg",
+    imageAlt:
+      "Mặt tiền nhà phố tại Đà Nẵng trước và sau hướng cải tạo, ban công và tường trắng",
+    inlineImages: [
+      {
+        after: 7,
+        src: "/images/insights/khao-sat-cai-tao-nha-pho-da-nang.jpg",
+        alt: "Khảo sát hiện trạng và trao đổi hồ sơ trước khi cải tạo nhà phố tại Đà Nẵng",
+      },
+      {
+        after: 9,
+        src: "/images/insights/thi-cong-cai-tao-nha-pho-da-nang.jpg",
+        alt: "Thi công cải tạo nhà phố tại Đà Nẵng với giàn giáo và đội thợ trên hiện trường",
+      },
+      {
+        after: 11,
+        src: "/images/insights/mo-mat-bang-cai-tao-nha-pho-da-nang.jpg",
+        alt: "Mở giếng trời và cầu thang khi cải tạo nhà phố, lấy sáng vào giữa nhà ống",
+      },
+      {
+        after: 13,
+        src: "/images/insights/chong-tham-cai-tao-nha-pho-da-nang.jpg",
+        alt: "Sân thượng nhà phố sau cải tạo với chống thấm, mái che và thoát nước tại Đà Nẵng",
+      },
+      {
+        after: 15,
+        src: "/images/insights/hoan-thien-sau-cai-tao-nha-pho-da-nang.jpg",
+        alt: "Bếp và phòng ăn nhà phố hoàn thiện sau cải tạo với tủ gỗ và giếng trời cây xanh",
+      },
+    ],
+    body: [
+      "Cải tạo nhà phố tại Đà Nẵng khác xây mới: gia chủ giữ khung nhà cũ, thay đổi mặt bằng, điện nước và hoàn thiện trong khi vẫn lo chuyện ở hoặc kinh doanh. Nhà ống sát hàng xóm, nền có thể yếu, mái và sân thượng đã từng thấm — nếu đục tường mà chưa khảo sát kết cấu và chưa có thứ tự thi công, chi phí và thời gian thường vượt dự kiến.",
+      "Bài này nói về cách tiếp cận cải tạo nhà phố: chốt mục tiêu, khảo sát, tháo dỡ an toàn, mở mặt bằng, chống thấm cho khí hậu miền Trung và nghiệm thu bàn giao. Phạm vi chi phí xây dựng trọn gói được tách trong bài chi phí xây nhà trọn gói tại Đà Nẵng.",
+      "1. Khi nào nên cải tạo thay vì xây mới — Cải tạo hợp khi khung bê tông còn tốt, lộ giới và quy hoạch cho phép giữ tầng số, hoặc ngân sách không đủ đập xây lại. Nếu tường nghiêng, cột nứt sâu, móng sụt hoặc nhà quá cũ so với nhu cầu an toàn cháy nổ, kiến trúc sư kết cấu có thể khuyên xây mới sẽ rẻ và an toàn hơn về lâu dài.",
+      "Gia chủ nên liệt kê rõ: muốn đổi mặt bằng thế nào, thêm phòng hay chỉ hoàn thiện lại, có nâng tầng hay mở sân thượng không, và tầng trệt có kinh doanh không. Câu trả lời quyết định phần nào được đục, phần nào phải gia cố.",
+      "2. Khảo sát hiện trạng trước khi ký hợp đồng — Khảo sát gồm đo thực tế, chụp ảnh hiện trường, kiểm tra kết cấu (cột, dầm, sàn), vị trí ống cũ, thoát nước và điểm thấm. Với nhà phố Đà Nẵng, cần xem mái, sân thượng, ban công và phòng tắm — nơi mưa gió và nắng tác động nhiều nhất.",
+      "Nên hỏi đơn vị thi công có xử lý giấy phép cải tạo hay không, ai chịu trách nhiệm kỹ thuật và cách báo phát sinh. Hợp đồng tốt ghi rõ hạng mục bao gồm, hạng mục tách riêng và mức hoàn thiện vật liệu.",
+      "3. Kế hoạch ở tạm và bảo vệ hàng xóm — Cải tạo nhà phố ít khi “đóng cửa một tháng là xong”. Nhiều gia đình ở lại một phần nhà hoặc thuê trọ gần đó. Cần chia pha: khu nào tháo trước, khu nào ở tạm, lối đi riêng cho đội thợ và chỗ để vật tư.",
+      "Che chắn tường sát nhà bên, giảm bụi và rung khi đục. Thông báo hàng xóm lịch thi công phần nặng (đục sàn, ép cọc nếu có). Đà Nẵng mùa mưa kéo dài — lịch đục mái và chống thấm nên tránh ngày mưa lớn nếu có thể.",
+      "4. Thứ tự thi công hợp lý — Thường theo trình tự: che chắn → tháo dỡ (trần, tường, ống cũ) → gia cố (nếu có) → thay điện nước âm tường → xử lý chống thấm mái/ban công → trát ốp → lắp cửa, thiết bị → sơn, nội thất. Đổi thứ tự, ví dụ sơn trước khi sửa mái, dễ phải làm lại.",
+      "Pha thô và pha hoàn thiện nên nghiệm thu từng đợt. Ẩm trên tường phải khô trước khi sơn. Ống nước ngầm phải thử áp lực trước khi đóng tường.",
+      "5. Mở mặt bằng, giếng trời và thông gió — Nhiều nhà phố cũ tối ở giữa. Cải tạo thường mở giếng trời nhỏ hoặc khoét cầu thang để ánh sáng và gió đi xuống. Việc này đục đến dầm sàn — bắt buộc có bản vẽ kết cấu, không tự ý khoét.",
+      "Mở phòng khách ra ban công, đổi vị trí bếp hoặc gộp phòng ngủ đều ảnh hưởng ống thoát và tải sàn. Mặt bằng mới phải vẽ trước, thi công theo bản vẽ, tránh “làm tới đâu tính tới đó”.",
+      "6. Chống thấm và vật liệu ngoài trời — Cải tạo mà không xử lý thấm là lãng phí. Mái, sân thượng, cổ ống, ban công và phòng tắm cần lớp chống thấm đúng quy trình, có nghiệm thu ngấm nước nếu cần. Nền sân thượng phải có độ dốc về phễu.",
+      "Vật liệu mặt tiền nên chọn loại bền, dễ sửa cục bộ. Kính và khung nhôm cần chịu gió. Nhà gần biển Đà Nẵng nên tính muối biển với kim loại và sơn ngoại thất.",
+      "7. Hoàn thiện và nội thất — Sau phần thô ổn, mới tới tủ bếp, tủ áo, sàn gỗ hoặc đá và đèn. Nội thất đặt hàng sớm nhưng lắp sau khi sơn xong và sàn đã bảo vệ. Bếp — phòng ăn — phòng khách nên thống nhất vật liệu và màu để không gian liền mạch.",
+      "Cải tạo là dịp sửa cả đường điện âm, ổ cắm đủ dùng và chiếu sáng hắt — những thứ khó làm thêm khi đã hoàn thiện. Nếu làm nội thất trọn gói, nên cùng một đơn vị với kiến trúc để tủ và cột không vướng nhau.",
+      "8. Chi phí và kiểm soát phát sinh — Chi phí cải tạo phụ thuộc mức đục đập, có gia cố hay không, và hạng mục hoàn thiện. Khoản hay phát sinh: phát hiện thép cột yếu, ống cống tắc phải đổi tuyến, thấm lan rộng phải bóc lớp cũ, nâng cấp vật liệu giữa chừng.",
+      "Để kiểm soát, gia chủ nên: báo giá theo hạng mục, giữ % dự phòng hợp lý, mọi thay đổi phải có bảng bổ sung ký trước khi làm. Tham khảo thêm kinh nghiệm chọn nhà thầu xây dựng tại Đà Nẵng khi so sánh đơn vị cải tạo.",
+      "Cải tạo nhà phố tại Đà Nẵng thành công khi khảo sát đủ, thứ tự thi công rõ, chống thấm làm đúng pha và hồ sơ được cập nhật theo hiện trường. Đảo Ngọc Plus thực hiện cải tạo công trình, thiết kế lại mặt bằng và thi công trọn gói với một đầu mối. Nếu bạn có nhà phố cần nâng cấp, hãy chuẩn bị ảnh hiện trạng, sổ đỏ hoặc thông tin lô đất và danh sách việc muốn thay đổi để được tư vấn khảo sát.",
+    ],
+  },
+  {
     slug: "thiet-ke-biet-thu-da-nang",
     category: "Góc chuyên môn",
     title: "Thiết kế biệt thự Đà Nẵng: mặt bằng, sân vườn và khí hậu",
