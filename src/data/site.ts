@@ -755,6 +755,67 @@ export type Insight = {
 
 export const insights: Insight[] = [
   {
+    slug: "thiet-ke-shophouse-da-nang",
+    category: "Góc chuyên môn",
+    title:
+      "Thiết kế shophouse Đà Nẵng: tầng trệt kinh doanh và tầng trên ở",
+    seoTitle: "Thiết kế shophouse Đà Nẵng",
+    summary:
+      "Thiết kế shophouse tại Đà Nẵng cần tách lối kinh doanh và lối ở, mặt tiền kính an toàn, thông gió tầng trệt và hồ sơ phù hợp quy định.",
+    seoDescription:
+      "Thiết kế shophouse Đà Nẵng: mặt tiền, chia tầng, lối vào riêng, thông gió tầng trệt và phòng ngủ phía trên. Việc gia chủ nên chốt trước khi thi công.",
+    image: "/images/insights/thiet-ke-shophouse-da-nang.jpg",
+    imageAlt:
+      "Mặt tiền shophouse FPT Đà Nẵng ba tầng, đá sáng, lam gỗ và ban công kính",
+    inlineImages: [
+      {
+        after: 7,
+        src: "/images/insights/tang-tret-shophouse-kinh-doanh-da-nang.jpg",
+        alt: "Tầng trệt shophouse mở cửa kính lớn, phía trong cầu thang lên khu ở các tầng trên",
+      },
+      {
+        after: 9,
+        src: "/images/insights/phong-khach-shophouse-da-nang.jpg",
+        alt: "Phòng khách tầng trên shophouse Đà Nẵng với tivi, kệ gỗ và vách lam",
+      },
+      {
+        after: 11,
+        src: "/images/insights/loi-vao-rieng-shophouse-da-nang.jpg",
+        alt: "Lối từ phòng khách shophouse sang khu lavabo và phòng chức năng, tách luồng khách",
+      },
+      {
+        after: 13,
+        src: "/images/insights/phong-tho-shophouse-da-nang.jpg",
+        alt: "Phòng thờ nhà shophouse Đà Nẵng gọn, tường gỗ và bàn thờ",
+      },
+      {
+        after: 15,
+        src: "/images/insights/phong-tam-shophouse-da-nang.jpg",
+        alt: "Phòng tắm shophouse có sen và cửa sổ lấy sáng, ốp đá sáng",
+      },
+    ],
+    body: [
+      "Thiết kế shophouse tại Đà Nẵng là bài toán nhà phố vừa kinh doanh vừa ở. Tầng trệt mở ra đường để bán hàng, tiếp khách hoặc văn phòng nhỏ; các tầng trên là sinh hoạt gia đình. Nếu không tách lối đi, thông gió và âm thanh, việc bán hàng sẽ ảnh hưởng giấc ngủ và quyền riêng tư. Nếu mặt tiền toàn kính mà không có cửa phụ và kho bãi, an ninh và vận hành cũng khó.",
+      "Bài này nói về shophouse nhà phố (không phải căn shophouse trong khu đô thị thương mại quy hoạch riêng): cách chia tầng, mặt tiền, lối vào, phòng chức năng và chuẩn bị thi công. Dự án ShopHouse FPT Đà Nẵng trên website minh họa một phương án ba tầng tầng trệt mở, tầng trên ở.",
+      "1. Chốt mô hình kinh doanh trước khi vẽ — Gia chủ cần rõ tầng trệt bán gì: thực phẩm, quán nhỏ, showroom hay văn phòng. Mỗi loại cần mặt bằng, điện nước và mùi khác nhau. Quán ăn cần bếp, thoát mùi và cống dầu mỡ; showroom cần không gian mở và đèn trưng bày.",
+      "Ghi số người ở, số phòng ngủ và giờ hoạt động kinh doanh. Shophouse mở ban ngày khác quán mở tới khuya. Yêu cầu này quyết định cách chống ồn và cách chia phòng ngủ tầng trên.",
+      "2. Tách lối khách và lối ở — Tầng trệt nên có cửa chính cho khách và một lối riêng lên nhà (cầu thang trong hoặc cửa hông). Dùng chung một cửa khiến khách và đồ hàng đi qua khu sinh hoạt. Cầu thang đặt sau khối kinh doanh hoặc sát vách trong giúp lên tầng ở không đi qua quầy.",
+      "Nếu lô hẹp, có thể dùng cửa phụ có khóa hoặc tầng hai làm sảnh vào nhà. Phương án phải vẽ trên mặt bằng, không chỉ cam kết miệng khi thi công.",
+      "3. Mặt tiền kính, an ninh và che nắng — Shophouse Đà Nẵng thường dùng cửa kính lớn để trưng bày. Cần cổng cuốn hoặc cửa sắt đứng bên trong để khóa ngoài giờ. Kính hướng nắng gắt cần mái hiên, lam hoặc phim chống nóng để tầng trệt không bị nóng bán hàng.",
+      "Ban công tầng hai trở lên vẫn cần lan an và thoát nước. Mặt tiền nhà nằm trong dãy phố nên cao độ cửa và nhịp cửa sổ nên hài hòa hàng xóm.",
+      "4. Tầng trệt: điện tải, kho và vệ sinh công cộng — Kinh doanh cần điện đủ công suất cho máy lạnh, tủ đông, bảng hiệu. Nên dự trù ổ cắm và tuyến điện riêng cho thiết bị lớn. Kho nhỏ để hàng nên nằm cuối lô hoặc dưới cầu thang, không chắn lối thoát.",
+      "Nhà vệ sinh cho khách đặt gần khu bán, tách khu bếp và khu ăn gia đình nếu có. Sàn tầng trệt cao hơn vỉa hè một bậc để hạn chế nước mưa tràn vào.",
+      "5. Tầng trên: phòng khách, ngủ và phòng thờ — Các tầng trên là không gian yên. Phòng khách có thể là nơi gia đình sinh hoạt ban ngày khi tầng trệt bận. Vách lam gỗ, kệ tivi và sofa gọn phù hợp nhà ống.",
+      "Phòng thờ nên yên, gần phòng ngủ hoặc đầu cầu thang, không đối diện cửa chính kinh doanh. Diện tích nhỏ vẫn có thể làm gọn bằng tủ và vách gỗ. Phòng ngủ cần cửa sổ và kính cách âm nếu đường phố ồn.",
+      "6. Phòng tắm, giặt và thông gió — Nhà ở phía trên cần đủ phòng tắm theo số người. Ống nước nên xếp gần nhau theo chiều đọc để dễ bảo trì. Phòng tắm có cửa sổ hoặc giếng trời nhỏ giúp khô khu vệ sinh — quan trọng ở Đà Nẵng.",
+      "Khu giặt có thể đặt sân thượng hoặc tầng kỹ thuật, có thoát nước và ống thoát máy giặt. Tránh đặt giặt phơi trước mặt tiền kinh doanh.",
+      "7. Chống thấm, PCCC và xin phép — Shophouse vừa ở vừa kinh doanh thường phải đúng quy định sử dụng đất và phòng cháy. Cửa thoát hiểm, lối đi và vật liệu lan cháy cần được tư vấn khi thiết kế. Mái, ban công và sàn vệ sinh phải chống thấm đúng quy trình.",
+      "Hồ sơ xin phép phải khớp mặt bằng thi công: số tầng, công năng tầng trệt và cửa mở. Thay đổi sau khi cấp phép có thể bị yêu cầu chỉnh lại.",
+      "8. Thi công và vận hành sau bàn giao — Khi thi công, nên hoàn thành phần thô và chống thấm trước khi lắp kính mặt tiền. Lắp cửa kính sớm dễ vỡ và khó làm mái. Gia chủ nên có lịch bảo trì: thoát nước tầng trệt, vệ sinh cống mỡ, kiểm tra khóa cửa.",
+      "Thiết kế shophouse Đà Nẵng hiệu quả khi mặt bằng đặt lối và công năng trước mặt tiền đẹp: tách kinh doanh và ở, mặt tiền vừa sáng vừa an toàn, tầng trên đủ yên cho gia đình. Đảo Ngọc Plus thiết kế và thi công nhà phố kết hợp kinh doanh tại Đà Nẵng; xem thêm dự án ShopHouse FPT và bài thiết kế nhà phố Đà Nẵng. Chuẩn bị loại hình kinh doanh, giờ mở cửa và số phòng ngủ trước buổi tư vấn.",
+    ],
+  },
+  {
     slug: "cai-tao-nha-pho-da-nang",
     category: "Góc chuyên môn",
     title:
